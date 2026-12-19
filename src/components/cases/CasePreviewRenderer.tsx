@@ -24,7 +24,6 @@ import { DesignShowcasePreview } from "./previews/DesignShowcasePreview";
 
 // Verticals 03–08 custom previews
 import BlackIceIframePreview from "./previews/BlackIceIframePreview";
-import LowcodeBubblePreview from "./previews/LowcodeBubblePreview";
 import NookleadCRMPreview from "./previews/NookleadCRMPreview";
 import MetricFlowPreview from "./previews/MetricFlowPreview";
 import EmplyPreview from "./previews/EmplyPreview";
@@ -33,24 +32,16 @@ import VaultAPIPreview from "./previews/VaultAPIPreview";
 import N8nPortfolioPreview from "./previews/N8nPortfolioPreview";
 import HealthBridgePreview from "./previews/HealthBridgePreview";
 import EduFlowPreview from "./previews/EduFlowPreview";
-import QuickMarketPreview from "./previews/QuickMarketPreview";
-import ValidaKitPreview from "./previews/ValidaKitPreview";
 import SmartDeskPreview from "./previews/SmartDeskPreview";
 import InsightAIPreview from "./previews/InsightAIPreview";
 import IACorporativaPreview from "./previews/IACorporativaPreview";
-import GaleriaTelasPreview, { type GaleriaTelasProps } from "./previews/GaleriaTelasPreview";
+import GaleriaTelasPreview from "./previews/GaleriaTelasPreview";
+import { GALERIAS } from "@/data/galerias";
 
-const GALERIAS: Record<string, GaleriaTelasProps> = {
-  "site-latem-telas": { slug: "latem", titulo: "Lá Tem", dominio: "latematacadista.com.br", telas: ["Início", "Catálogo", "Produto", "Login", "Área do cliente", "Painel de gestão"] },
-  "app-nookpet-telas": { slug: "nookpet", titulo: "Nookpet", dominio: "nookpet", aparelho: "celular", telas: ["Início", "Destaques", "Serviços", "Mais serviços", "Contato"] },
-  "saas-nooktrack-telas": { slug: "nooktrack", titulo: "NookTrack", dominio: "nooktrack.com.br", telas: ["Site", "Login", "Visão geral", "Mapa", "Histórico", "Alertas"] },
-  "saas-erp-telas": { slug: "erp-industrial", titulo: "ERP Industrial", dominio: "erp industrial", telas: ["Login", "Painel", "Produção", "Pedidos", "Expedição", "Motorista"] },
-  "ecommerce-blackice-telas": { slug: "blackice", titulo: "Black Ice", dominio: "blackiceconfeccoes.com.br", telas: ["Início", "Coleção", "Produto", "Carrinho", "Login", "Painel da loja"] },
-};
 
 
 interface Props {
-  caseType: string;   // "site" | "app" | "saas" | "baas" | "n8n" | "design" | "lowcode" | "ai"
+  caseType: string;   // "site" | "app" | "saas" | "baas" | "n8n" | "design" | "ai" | "erp"
   variant: number;    // 0 ou 1
 }
 
@@ -99,9 +90,6 @@ export function CasePreviewRenderer({ caseType, variant }: Props) {
   // Design / UI-UX (old 06 — kept for reference)
   if (data.id === "design-a") return <HealthBridgePreview />;
   if (data.id === "design-b") return <EduFlowPreview />;
-
-  // Low-code (07)
-  if (data.id === "lowcode-bubble") return <LowcodeBubblePreview />;
 
   // IA (08)
   if (data.id === "ai-a") return <SmartDeskPreview />;

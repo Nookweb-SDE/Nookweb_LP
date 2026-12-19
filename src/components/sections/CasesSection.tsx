@@ -7,6 +7,7 @@ const CasePreviewRenderer = lazy(
     .then(m => ({ default: m.CasePreviewRenderer }))
 );
 import { CASE_PREVIEWS } from "@/data/casePreviews";
+import { CASES } from "@/data/casesMenu";
 
 /* ═══════════════════════════════════════════════
    CONCEITO: "INTELLIGENCE DOSSIER"
@@ -43,82 +44,6 @@ const P = {
    Alinhado às 8 categorias do Hero Carousel
    (HERO_CAROUSEL_ITEMS em src/data/heroCarousel.ts)
 ──────────────────────────────────────────────── */
-/* Tipos de solução — genéricos e escaláveis (sem nichos fixos) */
-const CASES = [
-  {
-    id: 1, num: "01", cat: "Sites",
-    title: "Sites de Alta Conversão",
-    tagline: "Landings que convertem",
-    result: "+240%", resultLabel: "Taxa de conversão",
-    desc: "One-page premium com animações GSAP, prova social dinâmica e A/B testing. Tipo: landing de alto impacto — entrega leads qualificados em 48h do launch.",
-    tags: ["React", "GSAP", "Analytics", "SEO"],
-    visual: "site",
-  },
-  {
-    id: 2, num: "02", cat: "Apps",
-    title: "Aplicativos Mobile",
-    tagline: "Nativo iOS + Android",
-    result: "4wk",   resultLabel: "Do wireframe ao ar",
-    desc: "Tipo: app mobile nativo — autenticação, geolocalização e push. Validação de mercado antes do investimento total.",
-    tags: ["Flutter", "Firebase", "Maps API"],
-    visual: "app",
-  },
-  {
-    id: 3, num: "03", cat: "SaaS",
-    title: "Plataformas SaaS",
-    tagline: "Fintech, logística, educação, saúde, B2B",
-    result: "12k",   resultLabel: "Usuários/mês",
-    desc: "SaaS para múltiplos segmentos — fintech, logística, educação, saúde, marketplaces B2B, CRM interno, automação de vendas e painéis operacionais. Arquitetura multi-tenant, billing white-label e analytics em tempo real. Do conceito à escala em 8 semanas.",
-    tags: ["Next.js", "Supabase", "Stripe", "AWS"],
-    visual: "saas",
-  },
-  {
-    id: 4, num: "04", cat: "BaaS",
-    title: "BaaS & Infraestrutura",
-    tagline: "APIs e compliance",
-    result: "99.9%", resultLabel: "Uptime garantido",
-    desc: "Tipo: infra bancária — KYC, transações, webhooks e painel de compliance. Deploy em AWS com SLA enterprise.",
-    tags: ["Node.js", "AWS Lambda", "Stripe", "KYC"],
-    visual: "baas",
-  },
-  {
-    id: 5, num: "05", cat: "N8N",
-    title: "Automações N8N Reais",
-    tagline: "BaaS · ETL diário · Blog com IA",
-    result: "−80%",  resultLabel: "Tempo manual",
-    desc: "Tipo: orquestração n8n com 3 casos reais: (1) fluxo de BaaS com certificado por ambiente, (2) automação ETL de carga diária com split de entidades e persistência, e (3) pipeline de blog com IA (conteúdo + imagem + watermark + resposta por webhook).",
-    tags: ["N8N", "BaaS", "ETL", "OpenAI", "DALL-E", "Webhook"],
-    visual: "n8n",
-  },
-  {
-    id: 6, num: "06", cat: "E-commerce",
-    title: "E-commerce",
-    tagline: "Lojas que vendem de verdade",
-    result: "3×",   resultLabel: "Conversão",
-    desc: "Loja completa com catálogo, carrinho, checkout e pagamentos integrados. Do design ao deploy em produção.",
-    tags: ["React", "Medusa", "Asaas", "Stripe", "Docker"],
-    visual: "ecommerce",
-  },
-  {
-    id: 7, num: "07", cat: "No-code",
-    title: "No-code",
-    tagline: "MVP em semanas",
-    result: "6wk",  resultLabel: "Time to market",
-    desc: "Tipo: validação rápida — Airtable, Bubble, Glide. Protótipos funcionais sem contratar equipe de desenvolvimento.",
-    tags: ["Airtable", "Bubble", "Glide", "Notion"],
-    visual: "lowcode",
-  },
-  {
-    id: 8, num: "08", cat: "IA",
-    title: "IA Corporativa Local",
-    tagline: "On-premise · RAG · Self-service",
-    result: "0%",   resultLabel: "Dado sensível em cloud",
-    desc: "IA generativa dentro da empresa: LLM local (Ollama), base de conhecimento própria com RAG, relatórios em português que viram SQL e dashboard. Privacidade e controle operacional totais.",
-    tags: ["Ollama", "RAG", "Supabase", "LangChain"],
-    visual: "ai-corporativa",
-  },
-];
-
 const N8N_VARIANT_CONTENT = [
   {
     desc: "Tipo: pipeline de blog com IA — gatilho por webhook, geração de conteúdo com assistente de IA, criação de imagem (DALL-E), aplicação de watermark/composição e resposta automatizada.",

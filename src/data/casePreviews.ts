@@ -240,7 +240,6 @@ export const CASE_PREVIEWS: CasePreviewMap = {
   /* ═══ 03. PLATAFORMAS SAAS — Multi-vertical ═══ */
   saas: [
     { id: "saas-nooktrack-telas", clientName: "NookTrack", clientTagline: "SaaS de rastreamento — telas reais", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] },
-    { id: "saas-erp-telas", clientName: "ERP Industrial", clientTagline: "Gestão de fábrica — telas reais", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] },
     {
       id: "saas-nooklead-crm",
       clientName: "Nooklead CRM",
@@ -396,16 +395,6 @@ export const CASE_PREVIEWS: CasePreviewMap = {
     },
   ],
 
-  /* ═══ 07. LOW-CODE ═══ */
-  lowcode: [
-    {
-      id: "lowcode-bubble",
-      clientName: "Group Fluxos — Bubble",
-      clientTagline: "Sistema de gestão de ideias low-code",
-      template: "iframe",
-    },
-  ],
-
   /* ═══ 08. IA INTEGRADA ═══ */
   ai: [
     {
@@ -442,6 +431,10 @@ export const CASE_PREVIEWS: CasePreviewMap = {
       palette: { bg: "#0a0e14", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#F5F0E8", textMuted: "#94A3B8", card: "#141414", border: "rgba(255,255,255,0.06)" },
       sections: [],
     },
+  ],
+  /* ═══ 08. ERP INDUSTRIAL ═══ */
+  erp: [
+    { id: "saas-erp-telas", clientName: "ERP Industrial", clientTagline: "Gestão de fábrica — telas reais", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] },
   ],
   "ai-corporativa": [
     {
