@@ -203,11 +203,14 @@ export const CASE_PREVIEWS: CasePreviewMap = {
       palette: { bg: "#0a0a0a", accent: "#f59e0b", accentSoft: "rgba(245,158,11,0.12)", text: "#ffffff", textMuted: "#9ca3af", card: "#111111", border: "rgba(255,255,255,0.08)" },
       sections: [],
     };
-    return [contpix, foodie, minimal, latem, nooklead, case1Brillance, grupowr2];
+    const latemTelas: CasePreviewData = { id: "site-latem-telas", clientName: "Lá Tem", clientTagline: "Catálogo de atacado — telas reais", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] };
+    // contpix e nooklead: sites fora do ar (iframe quebrado), fora da rotação
+    return [latemTelas, foodie, minimal, latem, case1Brillance, grupowr2];
   })(),
 
   /* ═══ 02. APLICATIVOS MOBILE ═══ */
   app: [
+    { id: "app-nookpet-telas", clientName: "Nookpet", clientTagline: "Marketplace pet — telas reais", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] },
     {
       id: "app-sportconnect",
       clientName: "AppConnect Pro",
@@ -236,6 +239,8 @@ export const CASE_PREVIEWS: CasePreviewMap = {
 
   /* ═══ 03. PLATAFORMAS SAAS — Multi-vertical ═══ */
   saas: [
+    { id: "saas-nooktrack-telas", clientName: "NookTrack", clientTagline: "SaaS de rastreamento — telas reais", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] },
+    { id: "saas-erp-telas", clientName: "ERP Industrial", clientTagline: "Gestão de fábrica — telas reais", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] },
     {
       id: "saas-nooklead-crm",
       clientName: "Nooklead CRM",
@@ -329,7 +334,7 @@ export const CASE_PREVIEWS: CasePreviewMap = {
       clientName: "N8N Cases",
       clientTagline: "Fluxo de BaaS com certificado",
       template: "dashboard",
-      palette: { bg: "#101317", accent: "#FF4500", accentSoft: "rgba(255,69,0,0.12)", text: "#F9FAFB", textMuted: "#9CA3AF", card: "#111827", border: "rgba(255,255,255,0.08)" },
+      palette: { bg: "#101317", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#F9FAFB", textMuted: "#9CA3AF", card: "#111827", border: "rgba(255,255,255,0.08)" },
       sections: [],
     },
     {
@@ -337,7 +342,7 @@ export const CASE_PREVIEWS: CasePreviewMap = {
       clientName: "N8N Cases",
       clientTagline: "Automação ETL de carga diária",
       template: "dashboard",
-      palette: { bg: "#101317", accent: "#FF4500", accentSoft: "rgba(255,69,0,0.12)", text: "#F9FAFB", textMuted: "#9CA3AF", card: "#111827", border: "rgba(255,255,255,0.08)" },
+      palette: { bg: "#101317", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#F9FAFB", textMuted: "#9CA3AF", card: "#111827", border: "rgba(255,255,255,0.08)" },
       sections: [],
     },
     {
@@ -345,7 +350,7 @@ export const CASE_PREVIEWS: CasePreviewMap = {
       clientName: "N8N Cases",
       clientTagline: "Fluxo de automação de blog com IA",
       template: "dashboard",
-      palette: { bg: "#101317", accent: "#FF4500", accentSoft: "rgba(255,69,0,0.12)", text: "#F9FAFB", textMuted: "#9CA3AF", card: "#111827", border: "rgba(255,255,255,0.08)" },
+      palette: { bg: "#101317", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#F9FAFB", textMuted: "#9CA3AF", card: "#111827", border: "rgba(255,255,255,0.08)" },
       sections: [],
     },
   ],
@@ -382,6 +387,7 @@ export const CASE_PREVIEWS: CasePreviewMap = {
 
   /* ═══ 06b. E-COMMERCE ═══ */
   ecommerce: [
+    { id: "ecommerce-blackice-telas", clientName: "Black Ice", clientTagline: "Loja virtual — telas reais", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] },
     {
       id: "ecommerce-blackice",
       clientName: "Black Ice Confecções",
@@ -433,7 +439,7 @@ export const CASE_PREVIEWS: CasePreviewMap = {
       clientName: "IA Corporativa Local",
       clientTagline: "On-premise · RAG · Relatórios self-service",
       template: "dashboard",
-      palette: { bg: "#0a0e14", accent: "#FF4500", accentSoft: "rgba(255,69,0,0.12)", text: "#F5F0E8", textMuted: "#94A3B8", card: "#141414", border: "rgba(255,255,255,0.06)" },
+      palette: { bg: "#0a0e14", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#F5F0E8", textMuted: "#94A3B8", card: "#141414", border: "rgba(255,255,255,0.06)" },
       sections: [],
     },
   ],
@@ -443,7 +449,7 @@ export const CASE_PREVIEWS: CasePreviewMap = {
       clientName: "IA Corporativa Local",
       clientTagline: "On-premise · RAG · Relatórios self-service",
       template: "dashboard",
-      palette: { bg: "#0a0e14", accent: "#FF4500", accentSoft: "rgba(255,69,0,0.12)", text: "#F5F0E8", textMuted: "#94A3B8", card: "#141414", border: "rgba(255,255,255,0.06)" },
+      palette: { bg: "#0a0e14", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#F5F0E8", textMuted: "#94A3B8", card: "#141414", border: "rgba(255,255,255,0.06)" },
       sections: [],
     },
   ],

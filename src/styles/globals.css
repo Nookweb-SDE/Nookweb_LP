@@ -2,8 +2,8 @@
 
 :root {
   --hero-bg: #000000;
-  --hero-orange: #FF4500;
-  --hero-orange2: #FF6D00;
+  --hero-orange: #3ECF8E;
+  --hero-orange2: #00C573;
   --hero-cream: #F5F0E8;
 }
 
@@ -56,7 +56,7 @@
   100% { background-position: 200% 0; }
 }
 .footer-shimmer-text {
-  background: linear-gradient(90deg, #FF4500, #FF6D00, #e8e8e8, #FF4500);
+  background: linear-gradient(90deg, #3ECF8E, #00C573, #e8e8e8, #3ECF8E);
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -145,7 +145,7 @@
   overflow: visible;
   will-change: transform;
   /* Borda gradiente animada laranja puro */
-  background: linear-gradient(135deg, #FF4500, #FF6D00, rgba(200,75,47,0.4), #FF6D00, #FF4500);
+  background: linear-gradient(135deg, #3ECF8E, #00C573, rgba(0,187,104,0.4), #00C573, #3ECF8E);
   background-size: 300% 300%;
   animation: hero-orbit-border 5s ease-in-out infinite;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
@@ -200,7 +200,7 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #FF4500;
+  background: #3ECF8E;
   flex-shrink: 0;
   animation: dot-pulse 2.2s ease-in-out infinite;
 }
@@ -509,7 +509,7 @@ video {
 
 /* ── Seção IA Corporativa Local (Hero + Side Tabs) ── */
 .ia-section {
-  --ia-accent: #FF4500;
+  --ia-accent: #3ECF8E;
   --ia-bg: #0D0D0D;
   --ia-card-bg: #161616;
   --ia-border: #2a2a2a;
@@ -645,7 +645,7 @@ video {
   font-size: 200px;
   font-weight: 700;
   font-style: italic;
-  color: rgba(255, 69, 0, 0.06);
+  color: rgba(62, 207, 142, 0.06);
   line-height: 1;
   pointer-events: none;
   transition: opacity 0.3s;
@@ -719,7 +719,7 @@ video {
   transition: background 0.3s, transform 0.2s;
 }
 .ia-cta-primary:hover {
-  background: #e03e00;
+  background: #00BB68;
   transform: translateY(-1px);
   color: #fff;
 }

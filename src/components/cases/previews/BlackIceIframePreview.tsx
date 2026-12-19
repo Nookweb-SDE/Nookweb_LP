@@ -44,7 +44,7 @@ export default function BlackIceIframePreview() {
           overflowX: "hidden",
           overscrollBehavior: "contain",
           scrollbarWidth: "thin",
-          scrollbarColor: "rgba(255,69,0,0.3) transparent",
+          scrollbarColor: "rgba(62,207,142,0.3) transparent",
         } as React.CSSProperties}
         onWheel={e => e.stopPropagation()}
         onTouchMove={e => e.stopPropagation()}

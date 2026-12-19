@@ -38,6 +38,16 @@ import ValidaKitPreview from "./previews/ValidaKitPreview";
 import SmartDeskPreview from "./previews/SmartDeskPreview";
 import InsightAIPreview from "./previews/InsightAIPreview";
 import IACorporativaPreview from "./previews/IACorporativaPreview";
+import GaleriaTelasPreview, { type GaleriaTelasProps } from "./previews/GaleriaTelasPreview";
+
+const GALERIAS: Record<string, GaleriaTelasProps> = {
+  "site-latem-telas": { slug: "latem", titulo: "Lá Tem", dominio: "latematacadista.com.br", telas: ["Início", "Catálogo", "Produto", "Login", "Área do cliente", "Painel de gestão"] },
+  "app-nookpet-telas": { slug: "nookpet", titulo: "Nookpet", dominio: "nookpet", aparelho: "celular", telas: ["Início", "Destaques", "Serviços", "Mais serviços", "Contato"] },
+  "saas-nooktrack-telas": { slug: "nooktrack", titulo: "NookTrack", dominio: "nooktrack.com.br", telas: ["Site", "Login", "Visão geral", "Mapa", "Histórico", "Alertas"] },
+  "saas-erp-telas": { slug: "erp-industrial", titulo: "ERP Industrial", dominio: "erp industrial", telas: ["Login", "Painel", "Produção", "Pedidos", "Expedição", "Motorista"] },
+  "ecommerce-blackice-telas": { slug: "blackice", titulo: "Black Ice", dominio: "blackiceconfeccoes.com.br", telas: ["Início", "Coleção", "Produto", "Carrinho", "Login", "Painel da loja"] },
+};
+
 
 interface Props {
   caseType: string;   // "site" | "app" | "saas" | "baas" | "n8n" | "design" | "lowcode" | "ai"
@@ -51,6 +61,8 @@ export function CasePreviewRenderer({ caseType, variant }: Props) {
   const data = cases[variant] ?? cases[0];
 
   // Sites (01) — Case 1 Brillance (GitHub case1_landingpage) + Foodie + Minimal
+  const galeria = GALERIAS[data.id];
+  if (galeria) return <GaleriaTelasPreview {...galeria} />;
   if (data.id === "site-case1-brillance") return <MonospheraPreview />;
   if (data.id === "site-foodie") return <FoodieWagonPreview />;
   if (data.id === "site-minimal-hero") return <MinimalAnimatedHeroPreview />;

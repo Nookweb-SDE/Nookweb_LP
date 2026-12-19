@@ -96,7 +96,7 @@ export function Navbar() {
               <motion.span
                 className="absolute left-0 bottom-0 h-[2px] w-full block origin-left"
                 style={{
-                  background: textLight ? 'var(--hero-orange, #FF4500)' : 'var(--accent-primary, currentColor)',
+                  background: textLight ? 'var(--hero-orange, #3ECF8E)' : 'var(--accent-primary, currentColor)',
                 }}
                 initial={{ scaleX: 0 }}
                 whileHover={{ scaleX: 1 }}
@@ -185,7 +185,7 @@ export function Navbar() {
                 <Link
                   key={link.to}
                   to={link.to}
-                  className={`min-h-[44px] flex items-center px-3 rounded-lg ${textLight ? 'text-white hover:text-[#FF4500] hover:bg-white/10' : 'text-heavy hover:text-accent-primary hover:bg-heavy/5'}`}
+                  className={`min-h-[44px] flex items-center px-3 rounded-lg ${textLight ? 'text-white hover:text-[#3ECF8E] hover:bg-white/10' : 'text-heavy hover:text-accent-primary hover:bg-heavy/5'}`}
                   onClick={() => setMobileOpen(false)}
                 >
                   {t('nav', link.key)}

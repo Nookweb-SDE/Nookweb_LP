@@ -5,8 +5,8 @@ import { LiquidMetalButton } from '@/components/ui/LiquidMetalButton'
    PALETA NOOKWEB
 ════════════════════════════════ */
 const P = {
-  orange: '#FF4500',
-  orangeAlt: '#FF6D00',
+  orange: '#3ECF8E',
+  orangeAlt: '#00C573',
   silver: '#c0c0c0',
   silverB: 'rgba(192,192,192,0.35)',
   metal: '#1a1a1c',
@@ -50,7 +50,7 @@ function Cube3D({ size = 60, hov }: { size?: number; hov?: boolean }) {
         }}
       >
         <div style={face(`translateZ(${h}px)`, `linear-gradient(135deg,${P.orange},${P.orangeAlt})`)} />
-        <div style={face(`translateZ(-${h}px) rotateY(180deg)`, `linear-gradient(135deg,rgba(200,75,47,.4),${P.silver}33)`)} />
+        <div style={face(`translateZ(-${h}px) rotateY(180deg)`, `linear-gradient(135deg,rgba(0,187,104,.4),${P.silver}33)`)} />
         <div style={face(`translateX(-${h}px) rotateY(-90deg)`, `linear-gradient(135deg,${P.silver}88,${P.orange}88)`)} />
         <div style={face(`translateX(${h}px)  rotateY(90deg)`, `linear-gradient(135deg,${P.orange}99,${P.silver}66)`)} />
         <div style={face(`translateY(-${h}px) rotateX(90deg)`, `linear-gradient(135deg,#e8e8e8,${P.orange}77)`)} />
@@ -332,23 +332,23 @@ export function ServicosSection() {
         }
         .serv-row::before {
           content:''; position:absolute; left:0;top:0;bottom:0;width:100%;
-          background:linear-gradient(90deg,rgba(255,69,0,.04),transparent 50%);
+          background:linear-gradient(90deg,rgba(62,207,142,.04),transparent 50%);
           opacity:0; transition:opacity .4s ease;
         }
         .serv-row:hover::before{opacity:1;}
-        .serv-row:hover{padding-left:14px;border-bottom-color:rgba(255,69,0,.2);}
+        .serv-row:hover{padding-left:14px;border-bottom-color:rgba(62,207,142,.2);}
         .serv-row:hover .serv-row-bar{transform:scaleY(1);}
-        .serv-row:hover .serv-row-num{color:#FF4500;}
+        .serv-row:hover .serv-row-num{color:#3ECF8E;}
         .serv-row:hover .serv-row-icon{opacity:1;transform:scale(1.1) rotate(-5deg);}
         .serv-row:hover .serv-row-sub{opacity:1;transform:translateX(0);}
         .serv-row:hover .serv-row-arrow{opacity:1;transform:translateX(0);}
 
-        .serv-row-bar{position:absolute;left:0;top:20%;bottom:20%;width:2px;background:#FF4500;transform:scaleY(0);transform-origin:center;transition:transform .4s cubic-bezier(.23,1,.32,1);border-radius:1px;}
+        .serv-row-bar{position:absolute;left:0;top:20%;bottom:20%;width:2px;background:#3ECF8E;transform:scaleY(0);transform-origin:center;transition:transform .4s cubic-bezier(.23,1,.32,1);border-radius:1px;}
         .serv-row-num{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.1em;color:rgba(192,192,192,.5);min-width:26px;transition:color .4s;}
         .serv-row-icon{opacity:.4;flex-shrink:0;transition:all .45s cubic-bezier(.23,1,.32,1);}
         .serv-row-title{font-family:'Instrument Serif',serif;font-size:clamp(18px,2.4vw,26px);color:#1C1A16;line-height:1.15;font-weight:400;transition:all .4s ease;}
-        .serv-row-sub{font-family:'Space Mono',monospace;font-size:9px;color:#FF4500;text-transform:uppercase;letter-spacing:.14em;opacity:0;transform:translateX(-6px);transition:all .45s cubic-bezier(.23,1,.32,1);margin-top:3px;}
-        .serv-row-arrow{font-size:16px;color:#FF4500;opacity:0;transform:translateX(-10px);transition:all .45s cubic-bezier(.23,1,.32,1);flex-shrink:0;}
+        .serv-row-sub{font-family:'Space Mono',monospace;font-size:9px;color:#3ECF8E;text-transform:uppercase;letter-spacing:.14em;opacity:0;transform:translateX(-6px);transition:all .45s cubic-bezier(.23,1,.32,1);margin-top:3px;}
+        .serv-row-arrow{font-size:16px;color:#3ECF8E;opacity:0;transform:translateX(-10px);transition:all .45s cubic-bezier(.23,1,.32,1);flex-shrink:0;}
 
         .serv-detail-in{animation:detailIn .4s cubic-bezier(.23,1,.32,1) both;}
         .serv-tag-in{animation:tagIn .3s ease both;opacity:0;}
@@ -434,7 +434,7 @@ export function ServicosSection() {
         </p>
 
         <div style={{ maxWidth: 200, margin: '20px auto 0', opacity: entered ? 1 : 0, transition: 'opacity 1s ease .65s' }}>
-          <div style={{ height: 1, background: 'linear-gradient(90deg,transparent,rgba(192,192,192,.5),rgba(255,69,0,.15),rgba(192,192,192,.5),transparent)', backgroundSize: '200% 100%', animation: 'shimmer 4s linear infinite' }} />
+          <div style={{ height: 1, background: 'linear-gradient(90deg,transparent,rgba(192,192,192,.5),rgba(62,207,142,.15),rgba(192,192,192,.5),transparent)', backgroundSize: '200% 100%', animation: 'shimmer 4s linear infinite' }} />
         </div>
       </div>
 
@@ -487,7 +487,7 @@ export function ServicosSection() {
                 width: 180,
                 height: 180,
                 transform: 'translate(-50%,-50%)',
-                background: svc ? `radial-gradient(circle,rgba(255,69,0,.07) 0%,transparent 70%)` : `radial-gradient(circle,rgba(192,192,192,.04) 0%,transparent 70%)`,
+                background: svc ? `radial-gradient(circle,rgba(62,207,142,.07) 0%,transparent 70%)` : `radial-gradient(circle,rgba(192,192,192,.04) 0%,transparent 70%)`,
                 transition: 'all .8s ease',
                 borderRadius: '50%',
                 filter: 'blur(35px)',

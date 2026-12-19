@@ -4,7 +4,7 @@ import { Container } from '@/components/ui/Container'
 import { services } from '@/data/services'
 import { useI18n } from '@/lib/i18n'
 
-const ORANGE = '#FF4500'
+const ORANGE = '#3ECF8E'
 
 const ICONS: Record<string, JSX.Element> = {
   sites: (
@@ -106,7 +106,7 @@ export function ServicosIndex() {
                   transition={{ duration: 0.18 }}
                 >
                   {/* Número */}
-                  <span className="font-mono text-2xl sm:text-3xl font-black leading-none pt-1 text-[#1C1A16]/15 group-hover:text-[#FF4500] transition-colors duration-300">
+                  <span className="font-mono text-2xl sm:text-3xl font-black leading-none pt-1 text-[#1C1A16]/15 group-hover:text-[#3ECF8E] transition-colors duration-300">
                     {String(i + 1).padStart(3, '0')}
                   </span>
 
@@ -118,7 +118,7 @@ export function ServicosIndex() {
                         style={{ color: ORANGE }}>
                         {ICONS[s.slug]}
                       </span>
-                      <h2 className="font-sans text-xl sm:text-2xl lg:text-3xl font-semibold text-[#1C1A16] group-hover:text-[#FF4500] transition-colors duration-200 leading-snug">
+                      <h2 className="font-sans text-xl sm:text-2xl lg:text-3xl font-semibold text-[#1C1A16] group-hover:text-[#3ECF8E] transition-colors duration-200 leading-snug">
                         {t('servicesData', SLUG_KEY[s.slug]?.name as any) || s.name}
                       </h2>
                     </div>
@@ -173,7 +173,7 @@ export function ServicosIndex() {
           </div>
           <Link
             to="/contato"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-[#FF4500] text-white text-sm font-mono uppercase tracking-widest rounded-lg hover:bg-[#FF6D00] transition-colors duration-200"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-[#3ECF8E] text-[#161616] text-sm font-mono uppercase tracking-widest rounded-lg hover:bg-[#00C573] transition-colors duration-200"
           >
             {t('servicos', 'cta')}
           </Link>

@@ -132,7 +132,7 @@ export function LiquidMetalIconButton({
               fontFamily: "'DM Sans', sans-serif",
               fontSize: '14px',
               fontWeight: 500,
-              color: highlighted ? '#FF4500' : '#e8e8e8',
+              color: highlighted ? '#3ECF8E' : '#e8e8e8',
               lineHeight: 1,
               textShadow: '0 1px 2px rgba(0,0,0,0.6), 0 0 1px rgba(0,0,0,0.8)',
               userSelect: 'none',

@@ -27,8 +27,8 @@ const P = {
   bgSoft:   "#0a0a0a",
   surface:  "#141414",
   border:   "rgba(255,255,255,0.06)",
-  orange:   "#FF4500",
-  orangeAlt:"#FF6D00",
+  orange:   "#3ECF8E",
+  orangeAlt:"#00C573",
   silver:   "#c0c0c0",
   silverDim:"rgba(192,192,192,0.35)",
   heavy:    "#1C1A16",
@@ -254,8 +254,8 @@ export function CasesSection() {
 
       .case-preview-scroll::-webkit-scrollbar { width: 8px; }
       .case-preview-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); border-radius: 4px; }
-      .case-preview-scroll::-webkit-scrollbar-thumb { background: rgba(255,69,0,0.4); border-radius: 4px; }
-      .case-preview-scroll::-webkit-scrollbar-thumb:hover { background: rgba(255,69,0,0.6); }
+      .case-preview-scroll::-webkit-scrollbar-thumb { background: rgba(62,207,142,0.4); border-radius: 4px; }
+      .case-preview-scroll::-webkit-scrollbar-thumb:hover { background: rgba(62,207,142,0.6); }
     `;
     document.head.appendChild(s);
 
@@ -315,7 +315,7 @@ export function CasesSection() {
             <div style={{ display:"flex", alignItems:"center", gap:"14px", marginBottom:"16px" }}>
               <div style={{ width:"1px", height:"28px", background:`linear-gradient(180deg,${P.orange},transparent)` }}/>
               <span style={{ fontFamily:"'Space Mono',monospace", fontSize:"10px", color:P.orange, letterSpacing:"5px", textTransform:"uppercase" }}>CASES</span>
-              <div style={{ flex:1, height:"1px", background:`linear-gradient(90deg,rgba(255,69,0,0.2),transparent)`, maxWidth:"80px" }}/>
+              <div style={{ flex:1, height:"1px", background:`linear-gradient(90deg,rgba(62,207,142,0.2),transparent)`, maxWidth:"80px" }}/>
             </div>
 
             <h2 style={{
@@ -377,7 +377,7 @@ export function CasesSection() {
                     cursor:"pointer",
                     borderRadius:"12px",
                     background: isActive ? "rgba(255,255,255,0.04)" : "transparent",
-                    border: isActive ? "1px solid rgba(255,69,0,0.15)" : "1px solid transparent",
+                    border: isActive ? "1px solid rgba(62,207,142,0.15)" : "1px solid transparent",
                     marginBottom:"6px",
                     transition:"all .35s cubic-bezier(.23,1,.32,1)",
                     opacity:entered?1:0,
@@ -431,8 +431,8 @@ export function CasesSection() {
                     fontFamily:"'Space Mono',monospace",
                     fontSize:"11px", fontWeight:"700",
                     color: isActive ? P.orange : "rgba(255,255,255,0.42)",
-                    background: isActive ? "rgba(255,69,0,0.12)" : "rgba(255,255,255,0.05)",
-                    border:`1px solid ${isActive?"rgba(255,69,0,0.25)":"transparent"}`,
+                    background: isActive ? "rgba(62,207,142,0.12)" : "rgba(255,255,255,0.05)",
+                    border:`1px solid ${isActive?"rgba(62,207,142,0.25)":"transparent"}`,
                     padding:"3px 8px", borderRadius:"6px",
                     transition:"all .35s ease",
                     whiteSpace:"nowrap",
@@ -479,7 +479,7 @@ export function CasesSection() {
                   position:"relative",
                   borderBottom:`1px solid rgba(255,255,255,0.05)`,
                   scrollbarWidth:"thin",
-                  scrollbarColor:"rgba(255,69,0,0.3) transparent",
+                  scrollbarColor:"rgba(62,207,142,0.3) transparent",
                 }}
               >
                 {/* Sticky top bar: category badge + variant indicator */}
@@ -496,8 +496,8 @@ export function CasesSection() {
                     fontFamily:"'Space Mono',monospace",
                     fontSize:"8px", letterSpacing:"2px", textTransform:"uppercase",
                     color:P.orange,
-                    background:"rgba(255,69,0,0.12)",
-                    border:"1px solid rgba(255,69,0,0.2)",
+                    background:"rgba(62,207,142,0.12)",
+                    border:"1px solid rgba(62,207,142,0.2)",
                     padding:"2px 8px", borderRadius:"100px",
                   }}>{c.cat}</span>
                   <span style={{

@@ -88,9 +88,9 @@ function TrendingUpIcon() {
 }
 
 /* ── cores (Nookweb orange substitui teal do iz.ai) ── */
-const ORANGE = '#FF4500'
-const ORANGE_12 = 'rgba(255,69,0,0.12)'
-const ORANGE_45 = 'rgba(255,69,0,0.45)'
+const ORANGE = '#3ECF8E'
+const ORANGE_12 = 'rgba(62,207,142,0.12)'
+const ORANGE_45 = 'rgba(62,207,142,0.45)'
 
 /* ════════════════════════════════════════════════════════════════ */
 export function TestemunhosSection() {
@@ -423,9 +423,9 @@ export function TestemunhosSection() {
           {/* form */}
           {submitted ? (
             <div style={{
-              border: `1px solid rgba(255,69,0,0.2)`,
+              border: `1px solid rgba(62,207,142,0.2)`,
               borderRadius: 16, padding: 32,
-              background: 'rgba(255,69,0,0.04)',
+              background: 'rgba(62,207,142,0.04)',
               textAlign: 'center' as const,
             }}>
               <div style={{

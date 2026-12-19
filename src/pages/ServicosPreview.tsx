@@ -15,13 +15,13 @@ const ICONS: Record<string, string> = {
 }
 
 const ICON_COLORS: Record<string, string> = {
-  sites: '#FF4500',
+  sites: '#3ECF8E',
   'e-commerce': '#3B82F6',
   aplicativos: '#10B981',
   saas: '#8B5CF6',
   'erp-crm': '#F59E0B',
   integracoes: '#06B6D4',
-  'inteligencia-artificial': '#FF4500',
+  'inteligencia-artificial': '#3ECF8E',
 }
 
 function SvgIcon({ slug, size = 22, className = '' }: { slug: string; size?: number; className?: string }) {
@@ -61,12 +61,12 @@ function ModeloA() {
 
                 {/* Inner glow */}
                 <div className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  style={{ background: `radial-gradient(ellipse at top left, ${ICON_COLORS[s.slug] ?? '#FF4500'}08, transparent 60%)` }} />
+                  style={{ background: `radial-gradient(ellipse at top left, ${ICON_COLORS[s.slug] ?? '#3ECF8E'}08, transparent 60%)` }} />
 
                 <div className="relative z-10">
                   {/* Icon */}
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-700 bg-zinc-900/70 mb-5"
-                    style={{ color: ICON_COLORS[s.slug] ?? '#FF4500' }}>
+                    style={{ color: ICON_COLORS[s.slug] ?? '#3ECF8E' }}>
                     <SvgIcon slug={s.slug} size={20} />
                   </div>
 
@@ -82,7 +82,7 @@ function ModeloA() {
                     ))}
                   </div>
 
-                  <span className="text-xs font-mono text-white/40 group-hover:text-[#FF4500] transition-colors duration-200">
+                  <span className="text-xs font-mono text-white/40 group-hover:text-[#3ECF8E] transition-colors duration-200">
                     Ver detalhes →
                   </span>
                 </div>
@@ -124,7 +124,7 @@ function ModeloB() {
             return (
               <Link key={slug} to={`/servicos/${slug}`} className={colSpan}>
                 <motion.div
-                  className="group relative h-full border border-[#E8E4DC] bg-white rounded-2xl p-7 overflow-hidden hover:border-[#FF4500]/40 hover:shadow-lg transition-all duration-300 cursor-pointer"
+                  className="group relative h-full border border-[#E8E4DC] bg-white rounded-2xl p-7 overflow-hidden hover:border-[#3ECF8E]/40 hover:shadow-lg transition-all duration-300 cursor-pointer"
                   whileHover={{ y: -3 }}
                   transition={{ duration: 0.25 }}
                 >
@@ -135,12 +135,12 @@ function ModeloB() {
 
                   <div className="relative z-10 h-full flex flex-col">
                     <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F5F0E8] mb-4"
-                      style={{ color: ICON_COLORS[s.slug] ?? '#FF4500' }}>
+                      style={{ color: ICON_COLORS[s.slug] ?? '#3ECF8E' }}>
                       <SvgIcon slug={s.slug} size={18} />
                     </div>
                     <h3 className="text-lg font-semibold text-[#1C1A16] mb-1 leading-snug">{s.name}</h3>
                     <p className="text-sm text-[#1C1A16]/50 leading-relaxed flex-1 line-clamp-2">{s.description}</p>
-                    <span className="mt-3 text-xs font-mono text-[#FF4500] opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                    <span className="mt-3 text-xs font-mono text-[#3ECF8E] opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                       Ver mais →
                     </span>
                   </div>
@@ -175,13 +175,13 @@ function ModeloC() {
                 transition={{ duration: 0.2 }}
               >
                 {/* Number */}
-                <span className="font-mono text-3xl font-black text-[#1C1A16]/10 group-hover:text-[#FF4500]/30 transition-colors duration-300 leading-none pt-1">
+                <span className="font-mono text-3xl font-black text-[#1C1A16]/10 group-hover:text-[#3ECF8E]/30 transition-colors duration-300 leading-none pt-1">
                   {String(i + 1).padStart(3, '0')}
                 </span>
 
                 {/* Title + desc */}
                 <div>
-                  <h3 className="text-xl sm:text-2xl font-semibold text-[#1C1A16] mb-1 group-hover:text-[#FF4500] transition-colors duration-200">
+                  <h3 className="text-xl sm:text-2xl font-semibold text-[#1C1A16] mb-1 group-hover:text-[#3ECF8E] transition-colors duration-200">
                     {s.name}
                   </h3>
                   <p className="text-sm text-[#1C1A16]/50 leading-relaxed max-w-lg">{s.description}</p>
@@ -197,7 +197,7 @@ function ModeloC() {
                     ))}
                   </div>
                   <motion.span
-                    className="text-lg text-[#FF4500] font-mono"
+                    className="text-lg text-[#3ECF8E] font-mono"
                     initial={{ x: 0 }}
                     whileHover={{ x: 6 }}
                   >
@@ -217,13 +217,13 @@ function ModeloC() {
 // MODELO D — Cards Gradiente com Hover Tilt 3D
 // ═══════════════════════════════════════════════════════════════
 const CARD_GRADIENTS: Record<string, string> = {
-  sites:                    'from-[#FF4500]/20 via-[#FF6D00]/10 to-transparent',
+  sites:                    'from-[#3ECF8E]/20 via-[#00C573]/10 to-transparent',
   'e-commerce':             'from-[#3B82F6]/20 via-[#06B6D4]/10 to-transparent',
   aplicativos:              'from-[#10B981]/20 via-[#059669]/10 to-transparent',
   saas:                     'from-[#8B5CF6]/20 via-[#7C3AED]/10 to-transparent',
   'erp-crm':                'from-[#F59E0B]/20 via-[#D97706]/10 to-transparent',
   integracoes:              'from-[#06B6D4]/20 via-[#0284C7]/10 to-transparent',
-  'inteligencia-artificial':'from-[#FF4500]/20 via-[#FF6D00]/10 to-transparent',
+  'inteligencia-artificial':'from-[#3ECF8E]/20 via-[#00C573]/10 to-transparent',
 }
 
 function TiltCard({ s }: { s: typeof services[0] }) {
@@ -267,9 +267,9 @@ function TiltCard({ s }: { s: typeof services[0] }) {
           {/* Icon with glow */}
           <div className="relative w-fit">
             <div className="absolute inset-0 blur-xl opacity-60 rounded-full"
-              style={{ backgroundColor: ICON_COLORS[s.slug] ?? '#FF4500', transform: 'scale(1.5)' }} />
+              style={{ backgroundColor: ICON_COLORS[s.slug] ?? '#3ECF8E', transform: 'scale(1.5)' }} />
             <div className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 border border-white/15"
-              style={{ color: ICON_COLORS[s.slug] ?? '#FF4500' }}>
+              style={{ color: ICON_COLORS[s.slug] ?? '#3ECF8E' }}>
               <SvgIcon slug={s.slug} size={22} />
             </div>
           </div>
@@ -289,7 +289,7 @@ function TiltCard({ s }: { s: typeof services[0] }) {
           </div>
 
           <span className="text-xs font-mono flex items-center gap-1 mt-1"
-            style={{ color: ICON_COLORS[s.slug] ?? '#FF4500' }}>
+            style={{ color: ICON_COLORS[s.slug] ?? '#3ECF8E' }}>
             Ver mais
             <span className="transition-transform group-hover:translate-x-1 duration-200">→</span>
           </span>
@@ -328,7 +328,7 @@ export function ServicosPreview() {
         <span className="text-white/40 text-xs font-mono uppercase tracking-widest mr-2 self-center">Preview →</span>
         {['A', 'B', 'C', 'D'].map((l) => (
           <a key={l} href={`#modelo-${l.toLowerCase()}`}
-            className="px-3 py-1.5 text-xs font-mono uppercase tracking-widest border border-white/20 text-white/70 hover:border-[#FF4500] hover:text-[#FF4500] transition-colors rounded">
+            className="px-3 py-1.5 text-xs font-mono uppercase tracking-widest border border-white/20 text-white/70 hover:border-[#3ECF8E] hover:text-[#3ECF8E] transition-colors rounded">
             Modelo {l}
           </a>
         ))}
@@ -336,7 +336,7 @@ export function ServicosPreview() {
 
       {/* Label A */}
       <div className="bg-[#1C1A16] px-6 pt-8 pb-0">
-        <span className="inline-flex items-center gap-2 px-3 py-1 text-xs font-mono bg-[#FF4500]/20 text-[#FF4500] border border-[#FF4500]/30 rounded">
+        <span className="inline-flex items-center gap-2 px-3 py-1 text-xs font-mono bg-[#3ECF8E]/20 text-[#3ECF8E] border border-[#3ECF8E]/30 rounded">
           MODELO A — Dark Grid + Corner Brackets
         </span>
       </div>
@@ -360,7 +360,7 @@ export function ServicosPreview() {
 
       {/* Label D */}
       <div className="bg-[#0D0D0B] px-6 pt-8 pb-0">
-        <span className="inline-flex items-center gap-2 px-3 py-1 text-xs font-mono bg-[#FF4500]/20 text-[#FF4500] border border-[#FF4500]/30 rounded">
+        <span className="inline-flex items-center gap-2 px-3 py-1 text-xs font-mono bg-[#3ECF8E]/20 text-[#3ECF8E] border border-[#3ECF8E]/30 rounded">
           MODELO D — Cards Gradiente + Hover Tilt 3D
         </span>
       </div>

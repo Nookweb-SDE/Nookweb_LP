@@ -41,7 +41,7 @@ export function MobileManagerPreview() {
     <div className="min-h-[420px] max-h-[420px] overflow-y-auto bg-[#0a0a0a] text-white p-3" style={{ fontFamily: "'DM Sans',sans-serif" }}>
       <header className="flex flex-col sm:flex-row justify-between items-start gap-3 mb-6">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-serif italic text-[#FF4500]" style={{ fontFamily: "'Instrument Serif',serif" }}>
+          <h1 className="text-2xl sm:text-3xl font-serif italic text-[#3ECF8E]" style={{ fontFamily: "'Instrument Serif',serif" }}>
             Mobile Manager
           </h1>
           <p className="text-[9px] tracking-widest text-[#555] uppercase mt-1" style={{ fontFamily: "'Space Mono',monospace" }}>
@@ -51,7 +51,7 @@ export function MobileManagerPreview() {
         <button
           type="button"
           onClick={() => setIsModalOpen(true)}
-          className="flex items-center gap-2 bg-[#FF4500] hover:bg-[#e63e00] text-white px-4 py-2 rounded-lg text-xs font-bold transition-all shrink-0"
+          className="flex items-center gap-2 bg-[#3ECF8E] hover:bg-[#00C573] text-white px-4 py-2 rounded-lg text-xs font-bold transition-all shrink-0"
         >
           <IconPlus /> Novo Projeto
         </button>
@@ -66,11 +66,11 @@ export function MobileManagerPreview() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-[#111] border border-[#222] rounded-xl p-4 hover:border-[#FF4500]/50 transition-colors"
+              className="bg-[#111] border border-[#222] rounded-xl p-4 hover:border-[#3ECF8E]/50 transition-colors"
             >
               <div className="flex justify-between items-start mb-3">
                 <div>
-                  <span className="text-[9px] text-[#FF4500] uppercase tracking-wider" style={{ fontFamily: "'Space Mono',monospace" }}>
+                  <span className="text-[9px] text-[#3ECF8E] uppercase tracking-wider" style={{ fontFamily: "'Space Mono',monospace" }}>
                     {project.status}
                   </span>
                   <h3 className="text-sm font-bold mt-0.5 text-white">{project.name}</h3>
@@ -87,7 +87,7 @@ export function MobileManagerPreview() {
                     initial={{ width: 0 }}
                     animate={{ width: `${project.progress}%` }}
                     transition={{ duration: 0.8 }}
-                    className="h-full bg-[#FF4500]"
+                    className="h-full bg-[#3ECF8E]"
                   />
                 </div>
               </div>
@@ -132,7 +132,7 @@ export function MobileManagerPreview() {
               onClick={(e) => e.stopPropagation()}
               className="relative w-full max-w-sm bg-[#111] border border-[#222] rounded-2xl p-6 shadow-2xl"
             >
-              <h2 className="text-xl text-[#FF4500] mb-4" style={{ fontFamily: "'Instrument Serif',serif" }}>
+              <h2 className="text-xl text-[#3ECF8E] mb-4" style={{ fontFamily: "'Instrument Serif',serif" }}>
                 Novo Case
               </h2>
               <div className="space-y-3">
@@ -144,7 +144,7 @@ export function MobileManagerPreview() {
                     required
                     value={newProject.name}
                     onChange={(e) => setNewProject({ ...newProject, name: e.target.value })}
-                    className="w-full bg-[#0a0a0a] border border-[#222] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#FF4500]"
+                    className="w-full bg-[#0a0a0a] border border-[#222] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#3ECF8E]"
                     placeholder="Ex: App Academia"
                   />
                 </div>
@@ -156,7 +156,7 @@ export function MobileManagerPreview() {
                     required
                     value={newProject.client}
                     onChange={(e) => setNewProject({ ...newProject, client: e.target.value })}
-                    className="w-full bg-[#0a0a0a] border border-[#222] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#FF4500]"
+                    className="w-full bg-[#0a0a0a] border border-[#222] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#3ECF8E]"
                     placeholder="Nome da Empresa"
                   />
                 </div>
@@ -168,7 +168,7 @@ export function MobileManagerPreview() {
                     required
                     value={newProject.stack}
                     onChange={(e) => setNewProject({ ...newProject, stack: e.target.value })}
-                    className="w-full bg-[#0a0a0a] border border-[#222] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#FF4500]"
+                    className="w-full bg-[#0a0a0a] border border-[#222] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#3ECF8E]"
                     placeholder="Flutter, Firebase"
                   />
                 </div>
@@ -181,7 +181,7 @@ export function MobileManagerPreview() {
                     type="date"
                     value={newProject.deadline}
                     onChange={(e) => setNewProject({ ...newProject, deadline: e.target.value })}
-                    className="w-full bg-[#0a0a0a] border border-[#222] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#FF4500]"
+                    className="w-full bg-[#0a0a0a] border border-[#222] rounded-lg px-3 py-2 text-sm outline-none focus:border-[#3ECF8E]"
                   />
                 </div>
               </div>
@@ -195,7 +195,7 @@ export function MobileManagerPreview() {
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-2 bg-[#FF4500] hover:bg-[#e63e00] rounded-lg text-sm font-bold transition-colors"
+                  className="flex-1 py-2 bg-[#3ECF8E] hover:bg-[#00C573] rounded-lg text-sm font-bold transition-colors"
                 >
                   Criar
                 </button>

@@ -4,8 +4,8 @@ import { Container } from '@/components/ui/Container'
 import { useI18n } from '@/lib/i18n'
 
 const P = {
-  orange: '#FF4500',
-  orangeAlt: '#FF6D00',
+  orange: '#3ECF8E',
+  orangeAlt: '#00C573',
   silver: '#c0c0c0',
   silverB: 'rgba(192,192,192,0.5)',
   metalDark: '#1a1a1c',
@@ -199,7 +199,7 @@ function MetalBadge({ value }: { value: string }) {
         background: `radial-gradient(ellipse at ${pos.x}% ${pos.y}%, rgba(255,255,255,${hov ? 0.12 : 0.06}) 0%, transparent 60%), linear-gradient(180deg, #222224 0%, #0f0f11 50%, #1a1a1c 100%)`,
         border: `1px solid rgba(192,192,192,${hov ? 0.6 : 0.3})`,
         boxShadow: hov
-          ? `0 0 20px rgba(255,69,0,.12), inset 0 1px 0 rgba(255,255,255,.15), 0 6px 24px rgba(0,0,0,.4)`
+          ? `0 0 20px rgba(62,207,142,.12), inset 0 1px 0 rgba(255,255,255,.15), 0 6px 24px rgba(0,0,0,.4)`
           : `inset 0 1px 0 rgba(255,255,255,.08), 0 4px 16px rgba(0,0,0,.3)`,
         transform: hov ? 'translateY(-2px) scale(1.04)' : 'scale(1)',
         transition: 'all .4s cubic-bezier(.23,1,.32,1)',
@@ -222,7 +222,7 @@ function MetalBadge({ value }: { value: string }) {
         style={{
           position: 'absolute',
           inset: 0,
-          background: `radial-gradient(circle at ${pos.x}% ${pos.y}%, rgba(255,69,0,${hov ? 0.1 : 0}) 0%, transparent 55%)`,
+          background: `radial-gradient(circle at ${pos.x}% ${pos.y}%, rgba(62,207,142,${hov ? 0.1 : 0}) 0%, transparent 55%)`,
           transition: hov ? 'none' : 'background .5s',
           pointerEvents: 'none',
         }}
@@ -245,7 +245,7 @@ function MetalBadge({ value }: { value: string }) {
           letterSpacing: '.06em',
           position: 'relative',
           zIndex: 1,
-          textShadow: hov ? '0 0 12px rgba(255,69,0,.3)' : 'none',
+          textShadow: hov ? '0 0 12px rgba(62,207,142,.3)' : 'none',
           transition: 'all .4s ease',
         }}
       >
