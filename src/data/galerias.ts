@@ -5,7 +5,7 @@ export const GALERIAS: Record<string, GaleriaTelasProps> = {
   "app-nookpet-telas": { slug: "nookpet", titulo: "Nookpet", dominio: "nookpet", aparelho: "celular", telas: ["Início", "Destaques", "Serviços", "Mais serviços", "Contato"] },
   "saas-nooktrack-telas": { slug: "rastreamento", titulo: "Rastreamento de frota", dominio: "", telas: ["Visão geral", "Histórico", "Cercas"] },
   "site-nooktrack-telas": { slug: "nooktrack-site", titulo: "NookTrack", dominio: "nooktrack.com.br", aoVivo: "https://nooktrack.com.br", telas: ["Início", "O que é", "Ponta a ponta"] },
-  "saas-erp-telas": { slug: "erp-industrial", titulo: "ERP Industrial", dominio: "erp industrial", telas: ["Login", "Painel", "Produção", "Pedidos", "Expedição", "Motorista", "Galpão 3D"] },
+  "saas-erp-telas": { slug: "erp-industrial", titulo: "ERP Industrial", dominio: "erp industrial", telas: ["Login", "Galpão 3D", "Painel", "Produção", "Pedidos", "Expedição", "Motorista"] },
   "ecommerce-blackice-telas": { slug: "blackice", titulo: "Black Ice", dominio: "", telas: ["Login", "Início", "Produto", "Carrinho"] },
   "site-revivaz": { slug: "revivaz", titulo: "Revivaz", dominio: "revivaz.vercel.app", aoVivo: "https://revivaz.vercel.app/", telas: ["Início", "Encontros", "Acolhimento", "Sua conta"] },
   "saas-monosphera-dashboard": { slug: "monosphera-painel", titulo: "Monosphera", dominio: "painel do responsável", aparelho: "pc", telas: ["Mapa em tempo real"] },
