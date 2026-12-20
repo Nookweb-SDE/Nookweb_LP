@@ -32,3 +32,66 @@ body {
   min-height: 100dvh;
   overflow-x: hidden;
 }
+
+/* Metal cromado em CSS puro (aro dos botoes LiquidMetal). Sem WebGL: um conic-gradient prateado
+   gira num pseudo-elemento (so transform, vai para o compositor). Hover acelera, clique da um brilho. */
+.metal-aro {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 100px;
+  background: #6b6b6b;
+  --metal-dur: 9s;
+}
+.metal-aro::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--lado, 160px);
+  height: var(--lado, 160px);
+  margin: calc(var(--lado, 160px) / -2) 0 0 calc(var(--lado, 160px) / -2);
+  background: conic-gradient(
+    from 0deg,
+    #4a4a4a 0%, #9a9a9a 5%, #d4d4d4 9%, #ffffff 12%, #f3d9a0 14%, #c0c0c0 17%,
+    #8a8a8a 24%, #3a3a3a 31%, #7a7a7a 37%, #c0c0c0 43%, #ffffff 47%, #aebfee 49%, #d0d0d0 52%,
+    #7a7a7a 60%, #3a3a3a 67%, #8f8f8f 73%, #dcdcdc 79%, #ffffff 83%, #f0cf9a 85%, #c0c0c0 88%,
+    #7a7a7a 94%, #4a4a4a 100%
+  );
+  animation: metal-gira var(--metal-dur) linear infinite;
+  will-change: transform;
+}
+.metal-aro.metal-rapido { --metal-dur: 3.2s; }
+.metal-aro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.95) 50%, transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+}
+.metal-aro.metal-brilho::after { animation: metal-brilho 0.35s ease-out; }
+.metal-barra::before {
+  left: 0;
+  top: 0;
+  width: 300%;
+  height: 100%;
+  margin: 0;
+  background: repeating-linear-gradient(
+    100deg,
+    #2a2a2a 0%, #8a8a8a 3%, #c0c0c0 5%, #ffffff 7%, #c0c0c0 9%, #6b6b6b 13%, #2a2a2a 17%,
+    #6b6b6b 21%, #b5b5b5 25%, #ffffff 27%, #9a9a9a 30%, #2a2a2a 33.333%
+  );
+  animation-name: metal-desliza;
+  animation-duration: calc(var(--metal-dur) * 0.8);
+}
+@keyframes metal-desliza { to { transform: translateX(-33.3333%); } }
+@keyframes metal-gira { to { transform: rotate(360deg); } }
+@keyframes metal-brilho {
+  0% { opacity: 0.9; transform: translateX(-60%); }
+  100% { opacity: 0; transform: translateX(60%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .metal-aro::before { animation: none; }
+  .metal-aro.metal-brilho::after { animation: none; }
+}

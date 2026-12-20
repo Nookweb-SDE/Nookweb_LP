@@ -1,8 +1,6 @@
 'use client'
 
-import { useState, useRef, useEffect } from 'react'
-import { controlarShader } from '@/hooks/pausaForaDaTela'
-import { usaMovimentoLeve } from '@/hooks/usaMovimentoLeve'
+import { useState } from 'react'
 
 interface LiquidMetalIconButtonProps {
   label: string
@@ -11,9 +9,6 @@ interface LiquidMetalIconButtonProps {
   highlighted?: boolean
   ariaLabel?: string
 }
-
-/* Fundo metalico em CSS: e o que aparece no celular (sem WebGL) e antes do shader carregar */
-const METAL_ESTATICO = 'linear-gradient(115deg, #d8d8d8 0%, #6e6e6e 22%, #f2f2f2 45%, #7c7c7c 68%, #cfcfcf 100%)'
 
 export function LiquidMetalIconButton({
   label,
@@ -28,58 +23,28 @@ export function LiquidMetalIconButton({
 
   const [isHovered, setIsHovered] = useState(false)
   const [isPressed, setIsPressed] = useState(false)
-  const shaderRef = useRef<HTMLDivElement>(null)
-  const shaderMount = useRef<{ dispose: () => void; setSpeed?: (n?: number) => void } | null>(null)
 
-  useEffect(() => {
-    let pararObservacao = () => {}
-    const styleId = 'shader-canvas-style-nookweb'
-    if (!document.getElementById(styleId)) {
-      const style = document.createElement('style')
-      style.id = styleId
-      style.textContent = `
-        .shader-container-nookweb canvas {
-          width: 100% !important;
-          height: 100% !important;
-          display: block !important;
-          position: absolute !important;
-          top: 0 !important;
-          left: 0 !important;
-          border-radius: 100px !important;
-        }
-      `
-      document.head.appendChild(style)
-    }
-
-    if (!usaMovimentoLeve()) {
-      pararObservacao = controlarShader(
-        shaderRef.current,
-        shaderMount,
-        { u_repetition: 4, u_softness: 0.5, u_shiftRed: 0.3, u_shiftBlue: 0.3, u_distortion: 0, u_contour: 0, u_angle: 45, u_scale: 8, u_shape: 1, u_offsetX: 0.1, u_offsetY: -0.1, },
-        0.6,
-      )
-    }
-    return () => {
-      pararObservacao()
-    }
-  }, [])
-
+  const [brilho, setBrilho] = useState(false)
+  const flash = () => {
+    setBrilho(false)
+    requestAnimationFrame(() => {
+      setBrilho(true)
+      setTimeout(() => setBrilho(false), 400)
+    })
+  }
   const handleMouseEnter = () => {
     if (disabled) return
     setIsHovered(true)
-    shaderMount.current?.setSpeed?.(1)
   }
 
   const handleMouseLeave = () => {
     setIsHovered(false)
     setIsPressed(false)
-    shaderMount.current?.setSpeed?.(0.6)
   }
 
   const handleClick = () => {
     if (disabled) return
-    shaderMount.current?.setSpeed?.(2.4)
-    setTimeout(() => shaderMount.current?.setSpeed?.(0.6), 300)
+    flash()
     onClick?.()
   }
 
@@ -176,15 +141,11 @@ export function LiquidMetalIconButton({
             }}
           >
             <div
-              ref={shaderRef}
-              className="shader-container-nookweb"
+              className={`metal-aro${isHovered ? ' metal-rapido' : ''}${brilho ? ' metal-brilho' : ''}`}
               style={{
-                background: METAL_ESTATICO,
-                borderRadius: '100px',
-                overflow: 'hidden',
-                position: 'relative',
                 width: `${SIZE}px`,
                 height: `${SIZE}px`,
+                ['--lado' as string]: `${Math.ceil(Math.hypot(SIZE, SIZE)) + 4}px`,
               }}
             />
           </div>
