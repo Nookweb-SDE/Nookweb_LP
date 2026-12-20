@@ -10,4 +10,7 @@ export const GALERIAS: Record<string, GaleriaTelasProps> = {
   "site-grupowr2": { slug: "grupowr2", titulo: "Grupo WR2", dominio: "grupowr2servicos.com.br", aoVivo: "https://grupowr2servicos.com.br", telas: ["Início", "Por que a WR2", "Painel do cliente", "Comparativo"] },
   "site-case1-brillance": { slug: "monosphera", titulo: "Monosphera", dominio: "monosphera-aegis.vercel.app", aoVivo: "https://monosphera-aegis.vercel.app/", telas: ["Início", "Recursos", "Soluções", "Planos"] },
   "saas-monosphera-dashboard": { slug: "monosphera-painel", titulo: "Monosphera Aegis", dominio: "monosphera-aegis.vercel.app", aoVivo: "https://monosphera-aegis.vercel.app/dashboard-preview", telas: ["Painel"] },
+  "seguranca-telas": { slug: "seguranca", titulo: "Segurança e Pentest", dominio: "pentest · ambiente de teste", aparelho: "pc", telas: ["Painel de segurança", "Relatório em português", "Falha em detalhe"] },
+  "ai-nookstudio-telas": { slug: "nookstudio", titulo: "NookStudio, a IDE própria do grupo Nookweb", dominio: "nookstudio · ide", aparelho: "pc", telas: ["Escritório de agentes", "Conselho e equipe"] },
+  "saas-licitacao-telas": { slug: "licitacao", titulo: "Sistema de licitação", dominio: "licitacoes · sistema", aparelho: "pc", telas: ["Vitórias e lucro", "Itens ganhos", "Disputa"] },
 };

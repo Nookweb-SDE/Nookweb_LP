@@ -11,6 +11,16 @@ describe("menu de cases", () => {
     expect(CASES[7]).toMatchObject({ title: "ERP Industrial", visual: "erp" });
     expect(CASES.some(c => c.visual === "lowcode")).toBe(false);
   });
+  test("05 é Segurança e Pentest, sem N8N", () => {
+    expect(CASES[4]).toMatchObject({ visual: "seguranca" });
+    expect(CASES.some(c => c.visual === "n8n")).toBe(false);
+    expect(CASE_PREVIEWS.n8n).toBeUndefined();
+  });
+  test("NookStudio abre o 07 e licitação é variante do 03", () => {
+    expect(CASE_PREVIEWS["ai-corporativa"][0].id).toBe("ai-nookstudio-telas");
+    expect(CASE_PREVIEWS.saas.some(p => p.id === "saas-licitacao-telas")).toBe(true);
+    expect(GALERIAS["saas-licitacao-telas"].slug).toBe("licitacao");
+  });
   test("todo item do menu tem preview", () => {
     for (const c of CASES) expect(CASE_PREVIEWS[c.visual]?.length ?? 0).toBeGreaterThan(0);
   });

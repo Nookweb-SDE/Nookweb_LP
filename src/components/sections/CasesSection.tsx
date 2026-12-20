@@ -45,21 +45,6 @@ const P = {
    Alinhado às 8 categorias do Hero Carousel
    (HERO_CAROUSEL_ITEMS em src/data/heroCarousel.ts)
 ──────────────────────────────────────────────── */
-const N8N_VARIANT_CONTENT = [
-  {
-    desc: "Tipo: pipeline de blog com IA — gatilho por webhook, geração de conteúdo com assistente de IA, criação de imagem (DALL-E), aplicação de watermark/composição e resposta automatizada.",
-    tags: ["N8N", "OpenAI", "DALL-E", "Webhook", "Composição"],
-  },
-  {
-    desc: "Tipo: automação ETL de carga diária — valida quantidade, consulta origem, faz split por entidade (contato, escolaridade, endereço e socio), persiste os dados e dispara callback HTTP.",
-    tags: ["N8N", "ETL", "Carga Diária", "Split", "HTTP Request"],
-  },
-  {
-    desc: "Tipo: fluxo de BaaS com certificado — orquestração visual de etapas certificadas entre blocos/ambientes, padronizando execução, roteamento e controle operacional.",
-    tags: ["N8N", "BaaS", "Certificação", "Orquestração"],
-  },
-] as const;
-
 /* ─── IS MOBILE HOOK ─────────────────────────── */
 function useIsMobile() {
   const [mobile, setMobile] = useState(
@@ -176,9 +161,8 @@ export function CasesSection() {
   const previewScrollRef = useRef<HTMLDivElement>(null);
   const c = CASES[active];
   const variantCount = CASE_PREVIEWS[c.visual]?.length ?? 2;
-  const n8nVariant = N8N_VARIANT_CONTENT[caseVariant] ?? N8N_VARIANT_CONTENT[0];
-  const resolvedDesc = c.visual === "n8n" ? n8nVariant.desc : c.desc;
-  const resolvedTags = c.visual === "n8n" ? [...n8nVariant.tags] : c.tags;
+  const resolvedDesc = c.desc;
+  const resolvedTags = c.tags;
 
   useEffect(() => {
     if (caseVariant >= variantCount) setCaseVariant(0);

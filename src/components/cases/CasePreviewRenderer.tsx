@@ -24,7 +24,6 @@ import MetricFlowPreview from "./previews/MetricFlowPreview";
 import EmplyPreview from "./previews/EmplyPreview";
 import PayGuardPreview from "./previews/PayGuardPreview";
 import VaultAPIPreview from "./previews/VaultAPIPreview";
-import N8nPortfolioPreview from "./previews/N8nPortfolioPreview";
 import HealthBridgePreview from "./previews/HealthBridgePreview";
 import EduFlowPreview from "./previews/EduFlowPreview";
 import SmartDeskPreview from "./previews/SmartDeskPreview";
@@ -36,7 +35,7 @@ import { GALERIAS } from "@/data/galerias";
 
 
 interface Props {
-  caseType: string;   // "site" | "app" | "saas" | "baas" | "n8n" | "design" | "ai" | "erp"
+  caseType: string;   // "site" | "app" | "saas" | "baas" | "seguranca" | "design" | "ai" | "erp"
   variant: number;    // 0 ou 1
 }
 
@@ -48,7 +47,7 @@ export function CasePreviewRenderer({ caseType, variant }: Props) {
 
   // Sites (01) — Case 1 Brillance (GitHub case1_landingpage) + Foodie + Minimal
   const galeria = GALERIAS[data.id];
-  if (galeria) return <GaleriaTelasPreview {...galeria} />;
+  if (galeria) return <GaleriaTelasPreview key={data.id} {...galeria} />;
   if (data.id === "site-foodie") return <FoodieWagonPreview />;
   if (data.id === "site-minimal-hero") return <MinimalAnimatedHeroPreview />;
   if (data.id === "site-nooklead") return <NookLeadPreview />;
@@ -69,11 +68,6 @@ export function CasePreviewRenderer({ caseType, variant }: Props) {
   if (data.id === "baas-emply") return <EmplyPreview />;
   if (data.id === "baas-a") return <PayGuardPreview />;
   if (data.id === "baas-b") return <VaultAPIPreview />;
-
-  // N8N (05)
-  if (data.id === "n8n-a") return <N8nPortfolioPreview variant={0} />;
-  if (data.id === "n8n-b") return <N8nPortfolioPreview variant={1} />;
-  if (data.id === "n8n-c") return <N8nPortfolioPreview variant={2} />;
 
   // E-commerce (06)
 

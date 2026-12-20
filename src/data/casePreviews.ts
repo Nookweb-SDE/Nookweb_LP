@@ -240,6 +240,7 @@ export const CASE_PREVIEWS: CasePreviewMap = {
   /* ═══ 03. PLATAFORMAS SAAS — Multi-vertical ═══ */
   saas: [
     { id: "saas-nooktrack-telas", clientName: "NookTrack", clientTagline: "SaaS de rastreamento — telas reais", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] },
+    { id: "saas-licitacao-telas", clientName: "Sistema de licitação", clientTagline: "Funil de vitórias, notas de empenho e disputa", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] },
     {
       id: "saas-nooklead-crm",
       clientName: "Nooklead CRM",
@@ -326,32 +327,9 @@ export const CASE_PREVIEWS: CasePreviewMap = {
     },
   ],
 
-  /* ═══ 05. AUTOMACOES N8N ═══ */
-  n8n: [
-    {
-      id: "n8n-a",
-      clientName: "N8N Cases",
-      clientTagline: "Fluxo de BaaS com certificado",
-      template: "dashboard",
-      palette: { bg: "#101317", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#F9FAFB", textMuted: "#9CA3AF", card: "#111827", border: "rgba(255,255,255,0.08)" },
-      sections: [],
-    },
-    {
-      id: "n8n-b",
-      clientName: "N8N Cases",
-      clientTagline: "Automação ETL de carga diária",
-      template: "dashboard",
-      palette: { bg: "#101317", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#F9FAFB", textMuted: "#9CA3AF", card: "#111827", border: "rgba(255,255,255,0.08)" },
-      sections: [],
-    },
-    {
-      id: "n8n-c",
-      clientName: "N8N Cases",
-      clientTagline: "Fluxo de automação de blog com IA",
-      template: "dashboard",
-      palette: { bg: "#101317", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#F9FAFB", textMuted: "#9CA3AF", card: "#111827", border: "rgba(255,255,255,0.08)" },
-      sections: [],
-    },
+  /* ═══ 05. SEGURANÇA E PENTEST ═══ */
+  seguranca: [
+    { id: "seguranca-telas", clientName: "Segurança e Pentest", clientTagline: "Teste de invasão em ambiente controlado, relatório em português", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] },
   ],
 
   /* ═══ 06. UI/UX DESIGN ═══ */
@@ -431,6 +409,7 @@ export const CASE_PREVIEWS: CasePreviewMap = {
     { id: "saas-erp-telas", clientName: "ERP Industrial", clientTagline: "Gestão de fábrica — telas reais", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] },
   ],
   "ai-corporativa": [
+    { id: "ai-nookstudio-telas", clientName: "NookStudio, a IDE própria do grupo Nookweb", clientTagline: "Agentes de IA trabalhando em equipe, rodando local", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] },
     {
       id: "ai-corporativa",
       clientName: "IA Corporativa Local",
