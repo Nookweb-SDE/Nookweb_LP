@@ -20,7 +20,6 @@ const DesignShowcasePreview = lazy(() => import("./previews/DesignShowcasePrevie
 
 // Verticals 03–08 custom previews
 const NookleadCRMPreview = lazy(() => import("./previews/NookleadCRMPreview"))
-const MetricFlowPreview = lazy(() => import("./previews/MetricFlowPreview"))
 const EmplyPreview = lazy(() => import("./previews/EmplyPreview"))
 const PayGuardPreview = lazy(() => import("./previews/PayGuardPreview"))
 const VaultAPIPreview = lazy(() => import("./previews/VaultAPIPreview"))
@@ -69,7 +68,6 @@ function Preview({ caseType, variant, tela, onTela }: Props) {
 
   // SaaS (03)
   if (data.id === "saas-nooklead-crm") return <NookleadCRMPreview />;
-  if (data.id === "saas-b") return <MetricFlowPreview />;
 
   // BaaS (04)
   if (data.id === "baas-emply") return <EmplyPreview />;

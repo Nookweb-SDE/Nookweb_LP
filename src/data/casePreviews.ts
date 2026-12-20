@@ -193,19 +193,6 @@ export const CASE_PREVIEWS: CasePreviewMap = {
       sections: [],
     },
     {
-      id: "saas-b",
-      clientName: "MetricFlow",
-      clientTagline: "Analytics white-label",
-      template: "dashboard",
-      palette: { bg: "#0F172A", accent: "#06B6D4", accentSoft: "rgba(6,182,212,0.1)", text: "#FFFFFF", textMuted: "#94A3B8", card: "#1E293B", border: "rgba(255,255,255,0.06)" },
-      sections: [
-        { type: "nav", logo: "MetricFlow", links: ["Dashboard", "Tenants", "Billing"] },
-        { type: "kpi", items: [{ label: "MRR", value: "$124.8k", change: "+12.4%", changeColor: "#06B6D4" }, { label: "Usuários", value: "12,384", change: "+8.2%", changeColor: "#10B981" }, { label: "Churn", value: "1.2%", change: "▼0.3%", changeColor: "#10B981" }, { label: "NPS", value: "72", change: "+5pts", changeColor: "#06B6D4" }] },
-        { type: "chart", title: "Crescimento de Usuários", chartType: "line", data: [4200, 5100, 6300, 7800, 8900, 9600, 11200, 12384], labels: ["Wk1", "Wk2", "Wk3", "Wk4", "Wk5", "Wk6", "Wk7", "Wk8"] },
-        { type: "table", title: "Tenants Ativos", headers: ["Tenant", "Plano", "MRR"], rows: [{ cells: ["Acme Corp", "Enterprise", "$12.4k"], status: "Enterprise", statusColor: "#8B5CF6" }, { cells: ["TechFlow", "Pro", "$4.2k"], status: "Pro", statusColor: "#06B6D4" }, { cells: ["NovaLabs", "Starter", "$890"], status: "Starter", statusColor: "#64748B" }, { cells: ["DataPrime", "Pro", "$6.1k"], status: "Pro", statusColor: "#06B6D4" }] },
-      ],
-    },
-    {
       id: "saas-monosphera-dashboard",
       clientName: "Monosphera Dashboard",
       clientTagline: "Monitoramento e controle remoto V3.0",
