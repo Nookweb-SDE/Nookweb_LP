@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Varredura da secao Cases como visitante.
 # Uso: scripts/qa/varredura-cases.sh [url] [largura]   (padrao: http://127.0.0.1:5174/ 1440)
+# Iframes so passam se a origem estiver na lista branca (izai.dev, impulsotech.dev, monosphera-aegis.vercel.app, grupowr2servicos.com.br).
 # Percorre as categorias e todas as variantes pelo menu e pelas setas. Imprime
-#   cat/variante imgs_quebradas iframes overflow_x vazio
+#   cat/variante imgs_quebradas iframes_fora_da_lista overflow_x vazio
 # Sai com 1 se qualquer numero for > 0 (ou se os casos 1 e 3 do Review Focus falharem).
 set -u
 URL="${1:-http://127.0.0.1:5174/}"
@@ -29,7 +30,7 @@ elif mode=="cat":
     bad=0
     for l in [d]:
         s=l["quebradas"]+l["iframes"]+l["ov"]+l["vazio"]; bad+=s
-        print("%s/%d  imgs_quebradas=%d iframes=%d overflow_x=%d vazio=%d%s"%(l["cat"],l["v"],l["quebradas"],l["iframes"],l["ov"],l["vazio"],"  <-- FALHA" if s else ""))
+        print("%s/%d  imgs_quebradas=%d iframes_fora_da_lista=%d overflow_x=%d vazio=%d%s"%(l["cat"],l["v"],l["quebradas"],l["iframes"],l["ov"],l["vazio"],"  <-- FALHA" if s else ""))
     sys.exit(1 if bad else 0)
 else:
     print("caso1 (overflow da pagina): %d | caso3 (SaaS ultima variante -> ERP, contador %s, vazio %s): %d"%(d["caso1"],d["ctr3"],d["vazio3"],d["caso3"]))

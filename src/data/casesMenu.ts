@@ -24,7 +24,16 @@ export const CASES: CaseMenuItem[] = [
     visual: "site",
   },
   {
-    id: 2, num: "02", cat: "Apps",
+    id: 2, num: "02", cat: "E-commerce",
+    title: "E-commerce",
+    tagline: "Lojas que vendem de verdade",
+    result: "3×",   resultLabel: "Conversão",
+    desc: "Loja completa com catálogo, carrinho, checkout e pagamentos integrados. Do design ao deploy em produção.",
+    tags: ["React", "Medusa", "Asaas", "Stripe", "Docker"],
+    visual: "ecommerce",
+  },
+  {
+    id: 3, num: "03", cat: "Apps",
     title: "Aplicativos Mobile",
     tagline: "Nativo iOS + Android",
     result: "4wk",   resultLabel: "Do wireframe ao ar",
@@ -33,7 +42,7 @@ export const CASES: CaseMenuItem[] = [
     visual: "app",
   },
   {
-    id: 3, num: "03", cat: "SaaS",
+    id: 4, num: "04", cat: "SaaS",
     title: "Plataformas SaaS",
     tagline: "Fintech, logística, educação, saúde, B2B",
     result: "12k",   resultLabel: "Usuários/mês",
@@ -42,7 +51,7 @@ export const CASES: CaseMenuItem[] = [
     visual: "saas",
   },
   {
-    id: 4, num: "04", cat: "BaaS",
+    id: 5, num: "05", cat: "BaaS",
     title: "BaaS & Infraestrutura",
     tagline: "APIs e compliance",
     result: "99.9%", resultLabel: "Uptime garantido",
@@ -51,22 +60,13 @@ export const CASES: CaseMenuItem[] = [
     visual: "baas",
   },
   {
-    id: 5, num: "05", cat: "Segurança",
+    id: 6, num: "06", cat: "Segurança",
     title: "Segurança e Pentest",
     tagline: "Pentest · Relatório em português",
     result: "OWASP", resultLabel: "Pentest real com ZAP",
     desc: "Muitos sistemas feitos com IA ou vibecoding vão ao ar com portas abertas. Testamos como um invasor, num ambiente controlado, e entregamos o relatório em português. Na prática: varredura com OWASP ZAP, cada falha explicada e o que corrigir primeiro. Só testamos com autorização, em ambiente de teste.",
     tags: ["OWASP", "ZAP", "Pentest", "Relatório"],
     visual: "seguranca",
-  },
-  {
-    id: 6, num: "06", cat: "E-commerce",
-    title: "E-commerce",
-    tagline: "Lojas que vendem de verdade",
-    result: "3×",   resultLabel: "Conversão",
-    desc: "Loja completa com catálogo, carrinho, checkout e pagamentos integrados. Do design ao deploy em produção.",
-    tags: ["React", "Medusa", "Asaas", "Stripe", "Docker"],
-    visual: "ecommerce",
   },
   {
     id: 7, num: "07", cat: "IA",
@@ -87,4 +87,3 @@ export const CASES: CaseMenuItem[] = [
     visual: "erp",
   },
 ];
-

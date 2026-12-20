@@ -9,6 +9,10 @@ const CasePreviewRenderer = lazy(
 import { CASE_PREVIEWS } from "@/data/casePreviews";
 import { CASES } from "@/data/casesMenu";
 import { GALERIAS } from "@/data/galerias";
+import { SITES_AO_VIVO } from "@/data/sitesAoVivo";
+
+/* Galerias e sites em iframe têm quadro próprio: não passam pelo ajuste de escala */
+const quadroFixo = (id: string) => !!(GALERIAS[id] || SITES_AO_VIVO[id]);
 
 /* ═══════════════════════════════════════════════
    CONCEITO: "INTELLIGENCE DOSSIER"
@@ -436,7 +440,7 @@ export function CasesSection() {
               {/* ─── PREVIEW MODE: scrollable case preview (sempre visível) ─── */}
               <div
                 ref={previewScrollRef}
-                className={`case-preview-scroll${GALERIAS[CASE_PREVIEWS[c.visual]?.[caseVariant]?.id ?? ""] ? " case-preview-galeria" : ""}`}
+                className={`case-preview-scroll${quadroFixo(CASE_PREVIEWS[c.visual]?.[caseVariant]?.id ?? "") ? " case-preview-galeria" : ""}`}
                 style={{
                   height:"420px",
                   overflowY:"auto",
@@ -478,7 +482,7 @@ export function CasesSection() {
                   transition:"opacity .15s ease",
                 }}>
                   <Suspense fallback={<div style={{ width: "100%", height: "100%" }} />}>
-                    <FitPreview scrollerRef={previewScrollRef} fit={!GALERIAS[CASE_PREVIEWS[c.visual]?.[caseVariant]?.id ?? ""]}>
+                    <FitPreview scrollerRef={previewScrollRef} fit={!quadroFixo(CASE_PREVIEWS[c.visual]?.[caseVariant]?.id ?? "")}>
                       <CasePreviewRenderer caseType={c.visual} variant={caseVariant} />
                     </FitPreview>
                   </Suspense>

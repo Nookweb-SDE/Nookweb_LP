@@ -141,28 +141,13 @@ export const CASE_PREVIEWS: CasePreviewMap = {
 
   /* ═══ 01. SITES DE ALTA CONVERSÃO — Case 1 Brillance + Foodie + Minimal (3 variants) ═══ */
   site: (() => {
-    const case1Brillance: CasePreviewData = {
-      id: "site-case1-brillance",
-      clientName: "Monosphera",
-      clientTagline: "Proteção inteligente para sua família",
-      template: "landing",
-      palette: { bg: "#F7F5F3", accent: "#37322F", accentSoft: "rgba(55,50,47,0.08)", text: "#37322F", textMuted: "#605A57", card: "#FFFFFF", border: "rgba(55,50,47,0.12)" },
-      sections: [],
-    };
-    const foodie: CasePreviewData = {
-      id: "site-foodie",
-      clientName: "The Foodie Wagon",
-      clientTagline: "Landing de alta conversão",
-      template: "landing",
-      palette: { bg: "#0a0a0f", accent: "#FBBF24", accentSoft: "rgba(251,191,36,0.15)", text: "#F5F5F0", textMuted: "#94a3b8", card: "#14141a", border: "rgba(251,191,36,0.12)" },
-      sections: [
-        { type: "nav", logo: "The Foodie Wagon", links: ["Speisekarte", "Standort", "Kontakt"], ctaText: "Bestellen" },
-        { type: "hero", title: "THE FOODIE WAGON", subtitle: "Premium Halal Burger, knuspriges Fried Chicken und authentische Currywurst – direkt vom Foodtruck zu dir.", ctaText: "Speisekarte ansehen", bgGradient: "linear-gradient(135deg, #0a0a0f, #1a1a24)", metrics: [{ value: "11+", label: "BURGER" }, { value: "10+", label: "DIPS" }, { value: "100%", label: "HALAL" }] },
-        { type: "metrics", items: [{ value: "Jeden Samstag", label: "Am Westpark 7, Ingolstadt" }, { value: "11:00 - 20:00", label: "Öffnungszeiten" }] },
-        { type: "cards", title: "Unsere Burger", items: [{ title: "Cheesy Buffalo", price: "10,50€", desc: "Beef Patty 140g, Käse, Burger Sauce", badge: "★ 4.9", gradient: "linear-gradient(135deg, #78350f, #92400e)" }, { title: "Angry Bull", price: "12,00€", desc: "Beef Patty, Chili Cheese, Jalapeno", badge: "★ 4.8", gradient: "linear-gradient(135deg, #92400e, #b45309)" }, { title: "Crunchy Chicken", price: "8,50€", desc: "Chicken Strips, Käse, Salat", badge: "★ 4.9", gradient: "linear-gradient(135deg, #854d0e, #a16207)" }] },
-        { type: "testimonial", items: [{ quote: "Die besten Halal Burger in Ingolstadt!", author: "Stammkunde", role: "Google Review", stars: 5 }] },
-      ],
-    };
+    const base = { template: "landing" as const, palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] };
+    const izai: CasePreviewData = { ...base, id: "site-izai", clientName: "izai.dev", clientTagline: "Engenharia digital" };
+    const impulsotech: CasePreviewData = { ...base, id: "site-impulsotech", clientName: "Impulsotech", clientTagline: "Site, automação e painel com preço fechado" };
+    const monosphera: CasePreviewData = { ...base, id: "site-monosphera", clientName: "Monosphera", clientTagline: "Proteção inteligente para sua família" };
+    const grupowr2: CasePreviewData = { ...base, id: "site-grupowr2", clientName: "Grupo WR2 Serviços", clientTagline: "Serviços especializados de alta performance" };
+    const nooktrack: CasePreviewData = { ...base, id: "site-nooktrack-telas", template: "showcase", clientName: "NookTrack", clientTagline: "Site do NookTrack" };
+    const revivaz: CasePreviewData = { ...base, id: "site-revivaz", template: "app", clientName: "Revivaz", clientTagline: "Saúde mental solidária" };
     const minimal: CasePreviewData = {
       id: "site-minimal-hero",
       clientName: "Marketplace de Arte",
@@ -171,41 +156,8 @@ export const CASE_PREVIEWS: CasePreviewMap = {
       palette: { bg: "#050506", accent: "#6366f1", accentSoft: "rgba(99,102,241,0.15)", text: "#fafafa", textMuted: "#a1a1aa", card: "#18181b", border: "rgba(255,255,255,0.08)" },
       sections: [],
     };
-    const nooklead: CasePreviewData = {
-      id: "site-nooklead",
-      clientName: "Nooklead",
-      clientTagline: "Plataforma de prospecção B2B com IA",
-      template: "landing",
-      palette: { bg: "#060B14", accent: "#00C37F", accentSoft: "rgba(0,195,127,0.12)", text: "#F0F4FF", textMuted: "#8892A4", card: "#0D1526", border: "rgba(255,255,255,0.07)" },
-      sections: [],
-    };
-    const latem: CasePreviewData = {
-      id: "site-latem",
-      clientName: "Lá tem",
-      clientTagline: "Atacadista de Materiais de Construção",
-      template: "landing",
-      palette: { bg: "#ffffff", accent: "#e53e3e", accentSoft: "rgba(229,62,62,0.1)", text: "#1a202c", textMuted: "#718096", card: "#f7fafc", border: "rgba(0,0,0,0.08)" },
-      sections: [],
-    };
-    const contpix: CasePreviewData = {
-      id: "site-contpix",
-      clientName: "ContPix",
-      clientTagline: "Contabilidade digital e gestão financeira",
-      template: "landing",
-      palette: { bg: "#0a0a0a", accent: "#6366f1", accentSoft: "rgba(99,102,241,0.12)", text: "#ffffff", textMuted: "#9ca3af", card: "#111111", border: "rgba(255,255,255,0.08)" },
-      sections: [],
-    };
-    const grupowr2: CasePreviewData = {
-      id: "site-grupowr2",
-      clientName: "Grupo WR2 Serviços",
-      clientTagline: "Serviços especializados de alta performance",
-      template: "landing",
-      palette: { bg: "#0a0a0a", accent: "#f59e0b", accentSoft: "rgba(245,158,11,0.12)", text: "#ffffff", textMuted: "#9ca3af", card: "#111111", border: "rgba(255,255,255,0.08)" },
-      sections: [],
-    };
-    const latemTelas: CasePreviewData = { id: "site-latem-telas", clientName: "Lá Tem", clientTagline: "Catálogo de atacado — telas reais", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] };
     // contpix e nooklead: sites fora do ar (iframe quebrado), fora da rotação
-    return [latemTelas, foodie, minimal, latem, case1Brillance, grupowr2];
+    return [izai, impulsotech, monosphera, grupowr2, nooktrack, revivaz, minimal];
   })(),
 
   /* ═══ 02. APLICATIVOS MOBILE ═══ */
@@ -227,14 +179,6 @@ export const CASE_PREVIEWS: CasePreviewMap = {
       palette: { bg: "#0f172a", accent: "#EAB308", accentSoft: "rgba(234,179,8,0.15)", text: "#FFFFFF", textMuted: "#94a3b8", card: "#1e293b", border: "rgba(234,179,8,0.2)" },
       sections: [],
     },
-    {
-      id: "app-revivaz",
-      clientName: "Revivaz",
-      clientTagline: "Saúde mental solidária",
-      template: "app",
-      palette: { bg: "#F8FAFC", accent: "#0D9488", accentSoft: "rgba(13,148,136,0.12)", text: "#0F172A", textMuted: "#64748B", card: "#FFFFFF", border: "#E2E8F0" },
-      sections: [],
-    },
   ],
 
   /* ═══ 03. PLATAFORMAS SAAS — Multi-vertical ═══ */
@@ -247,14 +191,6 @@ export const CASE_PREVIEWS: CasePreviewMap = {
       clientTagline: "Plataforma SaaS de geração e gestão de leads",
       template: "dashboard",
       palette: { bg: "#F8FAFC", accent: "#2563EB", accentSoft: "rgba(37,99,235,0.08)", text: "#0F172A", textMuted: "#64748B", card: "#FFFFFF", border: "#E2E8F0" },
-      sections: [],
-    },
-    {
-      id: "saas-nookpet",
-      clientName: "Nookpet",
-      clientTagline: "Marketplace de serviços pet — hospedagem, dog walker, banho & tosa",
-      template: "dashboard",
-      palette: { bg: "#FAF5FF", accent: "#5C2D91", accentSoft: "rgba(92,45,145,0.12)", text: "#1A1A2E", textMuted: "#6B7280", card: "#FFFFFF", border: "#E5E7EB" },
       sections: [],
     },
     {
@@ -365,6 +301,7 @@ export const CASE_PREVIEWS: CasePreviewMap = {
   /* ═══ 06b. E-COMMERCE ═══ */
   ecommerce: [
     { id: "ecommerce-blackice-telas", clientName: "Black Ice", clientTagline: "Loja virtual — telas reais", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] },
+    { id: "ecommerce-latem-telas", clientName: "Lá Tem", clientTagline: "Catálogo de atacado — telas reais", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] },
   ],
 
   /* ═══ IA INTEGRADA (legado, fora do menu: a 07 usa ai-corporativa) ═══ */
@@ -410,13 +347,5 @@ export const CASE_PREVIEWS: CasePreviewMap = {
   ],
   "ai-corporativa": [
     { id: "ai-nookstudio-telas", clientName: "NookStudio, a IDE própria do grupo Nookweb", clientTagline: "Agentes de IA trabalhando em equipe, rodando local", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] },
-    {
-      id: "ai-corporativa",
-      clientName: "IA Corporativa Local",
-      clientTagline: "On-premise · RAG · Relatórios self-service",
-      template: "dashboard",
-      palette: { bg: "#0a0e14", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#F5F0E8", textMuted: "#94A3B8", card: "#141414", border: "rgba(255,255,255,0.06)" },
-      sections: [],
-    },
   ],
 };

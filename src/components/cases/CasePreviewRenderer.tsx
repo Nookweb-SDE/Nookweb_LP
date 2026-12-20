@@ -7,12 +7,10 @@
 import { lazy, Suspense } from "react";
 import { CASE_PREVIEWS } from "@/data/casePreviews";
 import { GALERIAS } from "@/data/galerias";
+import { SITES_AO_VIVO } from "@/data/sitesAoVivo";
 const LandingPreview = lazy(() => import("./previews/LandingPreview").then(m => ({ default: m.LandingPreview })))
 const NookLeadPreview = lazy(() => import("./previews/NookLeadPreview"))
-const LatEmPreview = lazy(() => import("./previews/LatEmPreview"))
 const ContPixPreview = lazy(() => import("./previews/ContPixPreview"))
-const NookpetPreview = lazy(() => import("./previews/NookpetPreview"))
-const FoodieWagonPreview = lazy(() => import("./previews/FoodieWagonPreview").then(m => ({ default: m.FoodieWagonPreview })))
 const MinimalAnimatedHeroPreview = lazy(() => import("./previews/MinimalAnimatedHeroPreview").then(m => ({ default: m.MinimalAnimatedHeroPreview })))
 const AppPreview = lazy(() => import("./previews/AppPreview").then(m => ({ default: m.AppPreview })))
 const FitConnectPreview = lazy(() => import("./previews/FitConnectPreview").then(m => ({ default: m.FitConnectPreview })))
@@ -31,6 +29,7 @@ const EduFlowPreview = lazy(() => import("./previews/EduFlowPreview"))
 const SmartDeskPreview = lazy(() => import("./previews/SmartDeskPreview"))
 const InsightAIPreview = lazy(() => import("./previews/InsightAIPreview"))
 const IACorporativaPreview = lazy(() => import("./previews/IACorporativaPreview"))
+const SiteAoVivoPreview = lazy(() => import("./previews/SiteAoVivoPreview"))
 const GaleriaTelasPreview = lazy(() => import("./previews/GaleriaTelasPreview"))
 
 
@@ -57,11 +56,11 @@ function Preview({ caseType, variant }: Props) {
 
   // Sites (01) — Case 1 Brillance (GitHub case1_landingpage) + Foodie + Minimal
   const galeria = GALERIAS[data.id];
+  const aoVivo = SITES_AO_VIVO[data.id];
+  if (aoVivo) return <SiteAoVivoPreview key={data.id} {...aoVivo} />;
   if (galeria) return <GaleriaTelasPreview key={data.id} {...galeria} />;
-  if (data.id === "site-foodie") return <FoodieWagonPreview />;
   if (data.id === "site-minimal-hero") return <MinimalAnimatedHeroPreview />;
   if (data.id === "site-nooklead") return <NookLeadPreview />;
-  if (data.id === "site-latem") return <LatEmPreview />;
   if (data.id === "site-contpix") return <ContPixPreview />;
 
   // Apps (02)
@@ -70,7 +69,6 @@ function Preview({ caseType, variant }: Props) {
 
   // SaaS (03)
   if (data.id === "saas-nooklead-crm") return <NookleadCRMPreview />;
-  if (data.id === "saas-nookpet") return <NookpetPreview />;
   if (data.id === "saas-b") return <MetricFlowPreview />;
   if (data.id === "saas-e") return <SmartDeskPreview />;
 

@@ -19,7 +19,8 @@ window.__v = (() => {
     const quebradas = imgs.filter(im => (im.complete && im.naturalWidth === 0) || (/^https?:/.test(im.getAttribute('src') || '') && new URL(im.src).host !== location.host)).length;
     const ext = u => /^https?:/.test(u || '') && new URL(u).host !== location.host;
     const midia = [...st.querySelectorAll('video, source')].filter(m => ext(m.getAttribute('src')) || ext(m.getAttribute('poster'))).length;
-    const iframes = st.querySelectorAll('iframe').length;
+    const OK = ['izai.dev', 'impulsotech.dev', 'monosphera-aegis.vercel.app', 'grupowr2servicos.com.br']; /* lista branca de origens em iframe */
+    const iframes = [...st.querySelectorAll('iframe')].filter(f => { try { return !OK.includes(new URL(f.getAttribute('src') || '', location.href).hostname); } catch (e) { return true; } }).length;
     let ov = document.documentElement.scrollWidth > innerWidth ? 1 : 0;
     const r = st.getBoundingClientRect();
     if (r.right > innerWidth + 1 || r.left < -1) ov = 1;
