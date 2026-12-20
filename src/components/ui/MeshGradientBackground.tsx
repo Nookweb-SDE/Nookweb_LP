@@ -55,6 +55,8 @@ export function MeshGradientBackground({
           </Suspense>
         )}
       </div>
+      {/* véu escuro: garante leitura do texto verde/branco sobre as faixas claras do fundo */}
+      <div className="absolute inset-0 pointer-events-none" style={{ background: 'rgba(0,0,0,0.5)' }} aria-hidden="true" />
       <div className="absolute inset-0 pointer-events-none">
         <div
           className={`absolute top-1/4 left-1/3 w-32 h-32 bg-gray-800/5 rounded-full blur-3xl ${pulseClass}`}

@@ -14,6 +14,8 @@ const P = {
   blackSoft: '#0a0a0a',
   heavy: '#1C1A16',
   neutral: '#767069',
+  label: '#57524B', // texto pequeno no fundo claro (contraste >= 4.5)
+  greenInk: '#0B7A4B', // verde legível no fundo claro
   cream: '#F5F0E8',
   warm: '#F9F9F4',
   surface: '#E7E8E0',
@@ -338,16 +340,16 @@ export function ServicosSection() {
         .serv-row:hover::before{opacity:1;}
         .serv-row:hover{padding-left:14px;border-bottom-color:rgba(62,207,142,.2);}
         .serv-row:hover .serv-row-bar{transform:scaleY(1);}
-        .serv-row:hover .serv-row-num{color:#3ECF8E;}
+        .serv-row:hover .serv-row-num{color:#0B7A4B;}
         .serv-row:hover .serv-row-icon{opacity:1;transform:scale(1.1) rotate(-5deg);}
         .serv-row:hover .serv-row-sub{opacity:1;transform:translateX(0);}
         .serv-row:hover .serv-row-arrow{opacity:1;transform:translateX(0);}
 
         .serv-row-bar{position:absolute;left:0;top:20%;bottom:20%;width:2px;background:#3ECF8E;transform:scaleY(0);transform-origin:center;transition:transform .4s cubic-bezier(.23,1,.32,1);border-radius:1px;}
-        .serv-row-num{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.1em;color:rgba(192,192,192,.5);min-width:26px;transition:color .4s;}
-        .serv-row-icon{opacity:.4;flex-shrink:0;transition:all .45s cubic-bezier(.23,1,.32,1);}
+        .serv-row-num{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;color:#57524B;min-width:26px;transition:color .4s;}
+        .serv-row-icon{opacity:.8;flex-shrink:0;transition:all .45s cubic-bezier(.23,1,.32,1);}
         .serv-row-title{font-family:'Instrument Serif',serif;font-size:clamp(18px,2.4vw,26px);color:#1C1A16;line-height:1.15;font-weight:400;transition:all .4s ease;}
-        .serv-row-sub{font-family:'Space Mono',monospace;font-size:9px;color:#3ECF8E;text-transform:uppercase;letter-spacing:.14em;opacity:0;transform:translateX(-6px);transition:all .45s cubic-bezier(.23,1,.32,1);margin-top:3px;}
+        .serv-row-sub{font-family:'Space Mono',monospace;font-size:10px;color:#0B7A4B;text-transform:uppercase;letter-spacing:.14em;opacity:0;transform:translateX(-6px);transition:all .45s cubic-bezier(.23,1,.32,1);margin-top:3px;}
         .serv-row-arrow{font-size:16px;color:#3ECF8E;opacity:0;transform:translateX(-10px);transition:all .45s cubic-bezier(.23,1,.32,1);flex-shrink:0;}
 
         .serv-detail-in{animation:detailIn .4s cubic-bezier(.23,1,.32,1) both;}
@@ -396,7 +398,7 @@ export function ServicosSection() {
 
       <div style={{ textAlign: 'center', padding: '68px 24px 16px', position: 'relative', zIndex: 2 }}>
         <div style={{ opacity: entered ? 1 : 0, transform: entered ? 'translateY(0)' : 'translateY(16px)', transition: 'all .8s cubic-bezier(.23,1,.32,1) .1s' }}>
-          <span style={{ fontFamily: "'Space Mono',monospace", fontSize: 10, letterSpacing: '.35em', textTransform: 'uppercase', color: P.neutral }}>Serviços</span>
+          <span style={{ fontFamily: "'Space Mono',monospace", fontSize: 10, letterSpacing: '.35em', textTransform: 'uppercase', color: P.label }}>Serviços</span>
         </div>
 
         <h2
@@ -423,7 +425,7 @@ export function ServicosSection() {
           style={{
             fontFamily: "'DM Sans',sans-serif",
             fontSize: 14,
-            color: P.neutral,
+            color: P.label,
             marginTop: 12,
             opacity: entered ? 1 : 0,
             transform: entered ? 'translateY(0)' : 'translateY(10px)',
@@ -442,7 +444,7 @@ export function ServicosSection() {
         <div style={{ display: 'flex', animation: 'marquee 42s linear infinite', width: 'max-content' }}>
           {[...Array(2)].map((_, si) =>
             ['React', 'TypeScript', 'Python', 'Node.js', 'Flutter', 'Next.js', 'Supabase', 'AWS', 'Docker', 'GraphQL', 'Bubble', 'N8N', 'Claude AI'].map((t, i) => (
-              <span key={`${si}-${i}`} style={{ fontFamily: "'Space Mono',monospace", fontSize: 10, color: P.heavy, padding: '0 20px', opacity: 0.12, whiteSpace: 'nowrap', letterSpacing: '.1em', textTransform: 'uppercase' }}>
+              <span key={`${si}-${i}`} style={{ fontFamily: "'Space Mono',monospace", fontSize: 11, color: P.label, padding: '0 20px', opacity: 0.85, whiteSpace: 'nowrap', letterSpacing: '.1em', textTransform: 'uppercase' }}>
                 {t}
                 <span style={{ margin: '0 14px', color: P.silver, opacity: 0.4 }}>·</span>
               </span>
@@ -507,20 +509,20 @@ export function ServicosSection() {
                   <div style={{ marginBottom: 20, display: 'flex', alignItems: 'center', gap: 16 }}>
                     <Shape3D size={64} hov />
                     <div>
-                      <div style={{ fontFamily: "'Space Mono',monospace", fontSize: 10, color: P.silver, letterSpacing: '.16em', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: 8 }}>
-                        <span style={{ color: P.orange }}>{svc.number}</span>
+                      <div style={{ fontFamily: "'Space Mono',monospace", fontSize: 10, color: P.label, letterSpacing: '.16em', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: 8 }}>
+                        <span style={{ color: P.greenInk, fontWeight: 700 }}>{svc.number}</span>
                         <span style={{ display: 'inline-block', height: 1, background: P.silver, opacity: 0.3, animation: 'lineGrow .5s ease .15s both' }} />
-                        <span style={{ opacity: 0.5 }}>{svc.subtitle}</span>
+                        <span>{svc.subtitle}</span>
                       </div>
                       <h3 style={{ fontFamily: "'Instrument Serif',serif", fontSize: 22, fontWeight: 400, color: P.heavy, margin: '6px 0 0', lineHeight: 1.1 }}>{svc.title}</h3>
                     </div>
                   </div>
 
-                  <p style={{ fontFamily: "'DM Sans',sans-serif", fontSize: 13.5, color: P.neutral, lineHeight: 1.7, margin: '0 0 20px' }}>{svc.description}</p>
+                  <p style={{ fontFamily: "'DM Sans',sans-serif", fontSize: 13.5, color: P.label, lineHeight: 1.7, margin: '0 0 20px' }}>{svc.description}</p>
 
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7 }}>
                     {svc.tags.map((tag, i) => (
-                      <span key={tag} className="serv-tag-in" style={{ fontFamily: "'Space Mono',monospace", fontSize: 9, color: P.heavy, padding: '4px 11px', border: '1px solid rgba(192,192,192,.4)', letterSpacing: '.08em', textTransform: 'uppercase', background: 'rgba(255,255,255,.4)', animationDelay: `${0.08 + i * 0.06}s` }}>{tag}</span>
+                      <span key={tag} className="serv-tag-in" style={{ fontFamily: "'Space Mono',monospace", fontSize: 10, color: P.heavy, padding: '4px 11px', border: '1px solid rgba(192,192,192,.4)', letterSpacing: '.08em', textTransform: 'uppercase', background: 'rgba(255,255,255,.4)', animationDelay: `${0.08 + i * 0.06}s` }}>{tag}</span>
                     ))}
                   </div>
 
@@ -531,8 +533,8 @@ export function ServicosSection() {
                   <svg viewBox="0 0 52 52" fill="none" style={{ width: 52, height: 52, display: 'block', margin: '0 auto 16px', animation: 'slowSpin 24s linear infinite' }}>
                     <circle cx="26" cy="26" r="22" stroke={P.silver} strokeWidth=".5" strokeDasharray="3 5" opacity=".2" />
                   </svg>
-                  <div style={{ fontFamily: "'Instrument Serif',serif", fontSize: 18, fontStyle: 'italic', color: P.heavy, opacity: 0.2 }}>Explore nossos serviços</div>
-                  <div style={{ fontFamily: "'Space Mono',monospace", fontSize: 9, color: P.silver, marginTop: 8, letterSpacing: '.2em', textTransform: 'uppercase', opacity: 0.35 }}>Passe o mouse para descobrir</div>
+                  <div style={{ fontFamily: "'Instrument Serif',serif", fontSize: 18, fontStyle: 'italic', color: P.heavy, opacity: 0.6 }}>Explore nossos serviços</div>
+                  <div style={{ fontFamily: "'Space Mono',monospace", fontSize: 10, color: P.label, marginTop: 8, letterSpacing: '.2em', textTransform: 'uppercase' }}>Passe o mouse para descobrir</div>
                 </div>
               )}
             </div>
