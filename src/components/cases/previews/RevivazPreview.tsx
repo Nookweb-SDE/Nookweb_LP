@@ -361,7 +361,7 @@ export default function RevivazPreview() {
             </div>
             <div style={{ textAlign: "left", color: T.white }}>
               <div style={{ fontSize: 10, fontWeight: 700 }}>Consulta online</div>
-              <div style={{ fontSize: 8, opacity: .7 }}>Dr. Carlos — Psiquiatria</div>
+              <div style={{ fontSize: 8, opacity: .7 }}>Dr. Carlos · Psiquiatria</div>
               <div style={{ display: "flex", gap: 6, marginTop: 6 }}>
                 <div style={{ width: 24, height: 24, borderRadius: "50%", background: T.green500, display: "flex", alignItems: "center", justifyContent: "center" }}>
                   <Phone size={11} color={T.white} />
