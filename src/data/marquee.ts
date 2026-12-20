@@ -15,6 +15,11 @@ export const marqueeTools = [
   'Android',
   'Kotlin',
   'iOS',
-  'ChatGPT',
-  'Cursor',
+  'OWASP ZAP',
+  'OWASP Top 10',
+  'Pentest',
+  'Hardening',
+  'WAF',
+  'SSL/TLS',
+  'LGPD',
 ]

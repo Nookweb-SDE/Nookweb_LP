@@ -92,9 +92,10 @@ export function Hero() {
               'Plataformas SaaS',
               'BaaS & Infraestrutura',
               'Automações N8N',
+              'Pentest e Vulnerabilidades',
               'UI/UX Design',
+              'Segurança Cibernética',
               'Low-code',
-              'IA Integrada',
             ]
               .concat([
                 'Sites de Alto Impacto',
@@ -102,14 +103,15 @@ export function Hero() {
                 'Plataformas SaaS',
                 'BaaS & Infraestrutura',
                 'Automações N8N',
+                'Pentest e Vulnerabilidades',
                 'UI/UX Design',
+                'Segurança Cibernética',
                 'Low-code',
-                'IA Integrada',
               ])
-              .map((item) => (
+              .map((item, i) => (
                 <div
-                  key={item}
-                  className="flex items-center gap-6 px-8 font-mono text-xs font-semibold tracking-widest uppercase text-white/30 whitespace-nowrap"
+                  key={`${item}-${i}`}
+                  className="flex items-center gap-6 px-8 font-mono text-xs font-semibold tracking-widest uppercase text-white/55 whitespace-nowrap"
                 >
                   {item}
                   <span style={{ color: 'var(--hero-orange)' }} className="text-[0.5rem]">
