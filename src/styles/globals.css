@@ -718,10 +718,44 @@ video {
   font-family: 'DM Sans', sans-serif;
   transition: background 0.3s, transform 0.2s;
 }
-.ia-cta-primary:hover {
-  background: #00BB68;
+.ia-cta-primary:hover,
+.ia-cta-primary:focus-visible {
+  background: #00C573;
   transform: translateY(-1px);
   color: #fff;
+}
+/* brilho que atravessa o botão verde enquanto o mouse fica em cima */
+.ia-cta-primary,
+.btn-verde-brilho {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.ia-cta-primary::after,
+.btn-verde-brilho::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.ia-cta-primary:hover::after,
+.ia-cta-primary:focus-visible::after,
+.btn-verde-brilho:hover::after,
+.btn-verde-brilho:focus-visible::after {
+  animation: brilho-verde 1.4s ease-in-out infinite;
+}
+@keyframes brilho-verde {
+  0% { transform: translateX(-120%); }
+  60%, 100% { transform: translateX(120%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ia-cta-primary:hover::after,
+  .ia-cta-primary:focus-visible::after,
+  .btn-verde-brilho:hover::after,
+  .btn-verde-brilho:focus-visible::after { animation: none; }
 }
 .ia-cta-secondary {
   display: inline-flex;

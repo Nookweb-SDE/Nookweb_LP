@@ -15,7 +15,6 @@ export const marqueeTools = [
   'Android',
   'Kotlin',
   'iOS',
-  'Claude',
   'ChatGPT',
   'Cursor',
 ]

@@ -19,152 +19,6 @@ const P = {
 }
 
 /* ══════════════════════════════
-   3D SHAPES
-══════════════════════════════ */
-
-function RocketShape({ hov }: { hov?: boolean }) {
-  const size = 72
-  const h = size / 2
-  return (
-    <div style={{ width: size, height: size, perspective: size * 4 }}>
-      <div
-        style={{
-          width: size,
-          height: size,
-          position: 'relative',
-          transformStyle: 'preserve-3d',
-          animation: `rocketSpin ${hov ? '1.2s' : '8s'} linear infinite`,
-          filter: `drop-shadow(0 0 20px ${P.orange}77)`,
-          transition: 'animation-duration .3s',
-        }}
-      >
-        {[0, 60, 120, 180, 240, 300].map((angle, i) => (
-          <div
-            key={i}
-            style={{
-              position: 'absolute',
-              width: size * 0.35,
-              height: size,
-              background: `linear-gradient(180deg,${i % 2 === 0 ? P.orange : P.orangeAlt} 0%,${P.silver}44 50%,${P.metalDark} 100%)`,
-              transform: `rotateY(${angle}deg) translateZ(${h * 0.35}px)`,
-              backfaceVisibility: 'hidden',
-              border: `1px solid ${P.silverB}`,
-            }}
-          />
-        ))}
-        <div
-          style={{
-            position: 'absolute',
-            width: size * 0.7,
-            height: size * 0.7,
-            top: size * 0.15,
-            left: size * 0.15,
-            background: `radial-gradient(circle at 35% 30%, #e8e8e8, ${P.orange} 50%, ${P.metalDark})`,
-            borderRadius: '50%',
-            transform: `translateZ(${h * 0.35}px)`,
-            boxShadow: `0 0 20px ${P.orange}55`,
-          }}
-        />
-      </div>
-    </div>
-  )
-}
-
-function LightningShape({ hov }: { hov?: boolean }) {
-  return (
-    <div style={{ width: 72, height: 72, perspective: 288, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <div
-        style={{
-          position: 'relative',
-          transformStyle: 'preserve-3d',
-          animation: `lightningSpin ${hov ? '1s' : '7s'} linear infinite`,
-          filter: `drop-shadow(0 0 24px ${P.orange}88)`,
-          transition: 'animation-duration .3s',
-        }}
-      >
-        {[0, -8, 8].map((z, i) => (
-          <svg
-            key={i}
-            width="48"
-            height="64"
-            viewBox="0 0 48 64"
-            fill="none"
-            style={{
-              position: i === 0 ? 'relative' : 'absolute',
-              top: 0,
-              left: 0,
-              transform: `translateZ(${z}px)`,
-              opacity: i === 0 ? 1 : 0.5,
-            }}
-          >
-            <path
-              d="M28 2L8 36h14L18 62l22-34H26L28 2z"
-              fill={`url(#lg${i})`}
-              stroke={i === 0 ? P.orange : P.silver}
-              strokeWidth={i === 0 ? '1.5' : '0.5'}
-            />
-            <defs>
-              <linearGradient id={`lg${i}`} x1="0" y1="0" x2="48" y2="64" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#e8e8e8" />
-                <stop offset="50%" stopColor={P.orange} />
-                <stop offset="100%" stopColor={P.metalDark} />
-              </linearGradient>
-            </defs>
-          </svg>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-function StarShape({ hov }: { hov?: boolean }) {
-  return (
-    <div style={{ width: 72, height: 72, perspective: 288, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <div
-        style={{
-          position: 'relative',
-          transformStyle: 'preserve-3d',
-          animation: `starSpin ${hov ? '1.1s' : '9s'} linear infinite`,
-          filter: `drop-shadow(0 0 22px ${P.orange}77)`,
-          transition: 'animation-duration .3s',
-        }}
-      >
-        {[-6, 0, 6].map((z, i) => (
-          <svg
-            key={i}
-            width="64"
-            height="64"
-            viewBox="0 0 64 64"
-            fill="none"
-            style={{
-              position: i === 1 ? 'relative' : 'absolute',
-              top: 0,
-              left: 0,
-              transform: `translateZ(${z}px)`,
-              opacity: i === 1 ? 1 : 0.45,
-            }}
-          >
-            <path
-              d="M32 4l5.9 18.1H58L42.1 33.6l5.9 18.1L32 40.2 16 51.7l5.9-18.1L6 22.1h20.1z"
-              fill={`url(#starlg${i})`}
-              stroke={i === 1 ? P.orange : P.silver}
-              strokeWidth={i === 1 ? '1' : '0.5'}
-            />
-            <defs>
-              <linearGradient id={`starlg${i}`} x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#e8e8e8" />
-                <stop offset="45%" stopColor={P.orange} />
-                <stop offset="100%" stopColor={P.metalDark} />
-              </linearGradient>
-            </defs>
-          </svg>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-/* ══════════════════════════════
    LIQUID METAL BADGE
 ══════════════════════════════ */
 function MetalBadge({ value }: { value: string }) {
@@ -260,15 +114,8 @@ function MetalBadge({ value }: { value: string }) {
 ══════════════════════════════ */
 type CardData = { id: number; shape: 'rocket' | 'lightning' | 'star'; title: string; orange: string; desc: string; badge: string }
 
-const SHAPES: Record<string, React.ComponentType<{ hov?: boolean }>> = {
-  rocket: RocketShape,
-  lightning: LightningShape,
-  star: StarShape,
-}
-
 function Card({ card }: { card: CardData }) {
   const [hov, setHov] = useState(false)
-  const Shape = SHAPES[card.shape]
 
   return (
     <div
@@ -329,9 +176,6 @@ function Card({ card }: { card: CardData }) {
           transition: 'width .5s ease',
         }}
       />
-      <div style={{ marginBottom: '20px', position: 'relative', zIndex: 1 }}>
-        <Shape hov={hov} />
-      </div>
       <div
         style={{
           width: hov ? '48px' : '24px',

@@ -443,7 +443,7 @@ export function ServicosSection() {
       <div style={{ overflow: 'hidden', padding: '18px 0 28px', opacity: entered ? 1 : 0, transition: 'opacity 1s ease .75s', position: 'relative', zIndex: 2 }}>
         <div style={{ display: 'flex', animation: 'marquee 42s linear infinite', width: 'max-content' }}>
           {[...Array(2)].map((_, si) =>
-            ['React', 'TypeScript', 'Python', 'Node.js', 'Flutter', 'Next.js', 'Supabase', 'AWS', 'Docker', 'GraphQL', 'Bubble', 'N8N', 'Claude AI'].map((t, i) => (
+            ['React', 'TypeScript', 'Python', 'Node.js', 'Flutter', 'Next.js', 'Supabase', 'AWS', 'Docker', 'GraphQL', 'Bubble', 'N8N'].map((t, i) => (
               <span key={`${si}-${i}`} style={{ fontFamily: "'Space Mono',monospace", fontSize: 11, color: P.label, padding: '0 20px', opacity: 0.85, whiteSpace: 'nowrap', letterSpacing: '.1em', textTransform: 'uppercase' }}>
                 {t}
                 <span style={{ margin: '0 14px', color: P.silver, opacity: 0.4 }}>·</span>

@@ -16,7 +16,7 @@ const ROWS = [
   { criterion: 'Custo inicial', nookweb: 'Até 90% menor', trad: 'R$ 50k+', free: 'Variável' },
   { criterion: 'Escalabilidade', nookweb: 'Alta', trad: 'Alta', free: 'Limitada' },
   { criterion: 'Suporte pós-entrega', nookweb: 'Contínuo', trad: 'Por contrato', free: 'Raramente' },
-  { criterion: 'IA integrada', nookweb: 'Nativa', trad: 'Raramente', free: 'Depende' },
+  { criterion: 'Cibersegurança', nookweb: 'Pentest e relatório', trad: 'Terceirizada', free: 'Raramente' },
   { criterion: 'Flexibilidade de stack', nookweb: 'Total', trad: 'Restrita', free: 'Parcial' },
   { criterion: 'Documentação técnica', nookweb: 'Completa', trad: 'Parcial', free: 'Nenhuma' },
   { criterion: 'Ferramenta própria de gestão', nookweb: 'Impulso Studio', trad: 'Terceiros', free: 'Nenhuma' },

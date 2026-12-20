@@ -51,7 +51,7 @@ export function MobileManagerPreview() {
         <button
           type="button"
           onClick={() => setIsModalOpen(true)}
-          className="flex items-center gap-2 bg-[#3ECF8E] hover:bg-[#00C573] text-white px-4 py-2 rounded-lg text-xs font-bold transition-all shrink-0"
+          className="flex items-center gap-2 btn-verde-brilho bg-[#3ECF8E] hover:bg-[#00C573] text-white px-4 py-2 rounded-lg text-xs font-bold transition-all shrink-0"
         >
           <IconPlus /> Novo Projeto
         </button>
@@ -195,7 +195,7 @@ export function MobileManagerPreview() {
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-2 bg-[#3ECF8E] hover:bg-[#00C573] rounded-lg text-sm font-bold transition-colors"
+                  className="flex-1 py-2 btn-verde-brilho bg-[#3ECF8E] hover:bg-[#00C573] rounded-lg text-sm font-bold transition-colors"
                 >
                   Criar
                 </button>
