@@ -702,60 +702,61 @@ video {
   margin-top: 56px;
   flex-wrap: wrap;
 }
-.ia-cta-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 14px 32px;
-  background: var(--ia-accent);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 600;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  text-decoration: none;
-  font-family: 'DM Sans', sans-serif;
-  transition: background 0.3s, transform 0.2s;
-}
-.ia-cta-primary:hover,
-.ia-cta-primary:focus-visible {
-  background: #00C573;
-  transform: translateY(-1px);
-  color: #fff;
-}
-/* brilho que atravessa o botão verde enquanto o mouse fica em cima */
 .ia-cta-primary,
 .btn-verde-brilho {
   position: relative;
   overflow: hidden;
   isolation: isolate;
 }
-.ia-cta-primary::after,
-.btn-verde-brilho::after {
+.ia-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: #10b981; /* mesmo verde do botão de login do NookTrack */
+  color: #fff;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.15);
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: 'DM Sans', sans-serif;
+  transition: transform 0.2s ease, filter 0.2s ease, background 0.2s ease;
+}
+.btn-verde-brilho { background: #10b981 !important; }
+/* brilho que atravessa o botão ao passar o mouse (igual ao login do NookTrack) */
+.ia-cta-primary::before,
+.btn-verde-brilho::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.45) 50%, transparent 70%);
-  transform: translateX(-120%);
+  background: linear-gradient(135deg, transparent 0%, rgba(255, 255, 255, 0.22) 50%, transparent 100%);
+  transform: translateX(-100%);
+  transition: transform 0.55s ease;
   pointer-events: none;
 }
-.ia-cta-primary:hover::after,
-.ia-cta-primary:focus-visible::after,
-.btn-verde-brilho:hover::after,
-.btn-verde-brilho:focus-visible::after {
-  animation: brilho-verde 1.4s ease-in-out infinite;
+.ia-cta-primary:hover::before,
+.ia-cta-primary:focus-visible::before,
+.btn-verde-brilho:hover::before,
+.btn-verde-brilho:focus-visible::before {
+  transform: translateX(100%);
 }
-@keyframes brilho-verde {
-  0% { transform: translateX(-120%); }
-  60%, 100% { transform: translateX(120%); }
+.ia-cta-primary:hover,
+.ia-cta-primary:focus-visible,
+.btn-verde-brilho:hover,
+.btn-verde-brilho:focus-visible {
+  transform: translateY(-1px);
+  filter: brightness(0.96);
+  color: #fff;
 }
+.ia-cta-primary:active,
+.btn-verde-brilho:active { transform: translateY(0); }
 @media (prefers-reduced-motion: reduce) {
-  .ia-cta-primary:hover::after,
-  .ia-cta-primary:focus-visible::after,
-  .btn-verde-brilho:hover::after,
-  .btn-verde-brilho:focus-visible::after { animation: none; }
+  .ia-cta-primary::before,
+  .btn-verde-brilho::before { transition: none; }
 }
 .ia-cta-secondary {
   display: inline-flex;
