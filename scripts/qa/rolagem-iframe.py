@@ -1,7 +1,7 @@
 """Prova de rolagem dos sites em iframe (Cases > Sites). Headless, sem tocar no navegador do dono.
 Uso:
   npm run build && npx vite preview --port 5175 --strictPort --host 127.0.0.1 &
-  ~/Projetos/LICITACAO_IZAI/.venv/bin/python -I scripts/qa/rolagem-iframe.py [url] [pasta_dos_prints]
+  python3 -I scripts/qa/rolagem-iframe.py [url] [pasta_dos_prints]
 """
 import os, sys
 from playwright.sync_api import sync_playwright
