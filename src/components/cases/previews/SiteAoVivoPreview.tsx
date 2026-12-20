@@ -9,6 +9,8 @@ const LARGURA_VIRTUAL = 1440;
 const ALTURA_VIRTUAL = 900;
 const LARGURA_MAX = 1920;
 const LIMITE_MS = 8000;
+/* depois do onLoad o site ainda monta o React e anima o hero: a capa fica um instante, para não aparecer a página branca */
+const ASSENTAR_MS = 1100;
 const BARRA = 32;
 
 /** Site inteiro em iframe, com rolagem. Capa enquanto carrega, ou se o site bloquear o embed. */
@@ -60,12 +62,14 @@ export default function SiteAoVivoPreview({ slug, titulo, dominio, url, embutirA
   const altInterna = celular ? (594 - 12 - BARRA - 12) : alturaVirtual;
   const telaW = celular ? undefined : Math.round(larguraVirtual * escala);
   const telaH = celular ? undefined : Math.round(alturaVirtual * escala);
-  const mostraIframe = montar && !falhou;
+  /* só monta o iframe com a caixa já medida: a escala nasce certa e a janela não pula de tamanho */
+  const medido = celular || (caixa.w > 0 && caixa.h > 0);
+  const mostraIframe = montar && !falhou && medido;
   const capa = `/cases/sites/${slug}/capa.webp`;
 
   return (
     <div ref={raiz} style={{ width: "100%", height: ALTURA, overflow: "hidden", background: "#0a0a0a", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: celular ? "flex-start" : "center", padding: "12px", boxSizing: "border-box" }}>
-      <div style={{ ...(celular ? { flex: 1, minHeight: 0, width: "100%" } : { width: telaW ? `${telaW + 2}px` : "100%", flexShrink: 0 }), borderRadius: "10px", overflow: "hidden", border: "1px solid rgba(255,255,255,0.1)", display: "flex", flexDirection: "column", background: "#111" }}>
+      <div style={{ ...(celular ? { flex: 1, minHeight: 0, width: "100%" } : { width: telaW ? `${telaW + 2}px` : "100%", flexShrink: 0 }), borderRadius: "10px", overflow: "hidden", border: "1px solid rgba(255,255,255,0.1)", display: "flex", flexDirection: "column", background: "#111", opacity: medido ? 1 : 0, transition: "opacity .25s" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "6px", padding: "7px 10px", height: `${BARRA}px`, boxSizing: "border-box", background: "#161616", borderBottom: "1px solid rgba(255,255,255,0.06)", flexShrink: 0 }}>
           {["#FF5F57", "#FEBC2E", "#28C840"].map(c => (
             <span key={c} style={{ width: "8px", height: "8px", borderRadius: "50%", background: c, opacity: 0.8 }} />
@@ -85,7 +89,7 @@ export default function SiteAoVivoPreview({ slug, titulo, dominio, url, embutirA
             src={capa}
             width={1440}
             height={813}
-            loading="lazy"
+            loading="eager"
             decoding="async"
             alt={`${titulo}: capa do site`}
             style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: celular ? "contain" : "cover", objectPosition: "top", opacity: mostraIframe && carregou ? 0 : 1, transition: "opacity .4s", pointerEvents: "none" }}
@@ -97,8 +101,8 @@ export default function SiteAoVivoPreview({ slug, titulo, dominio, url, embutirA
               loading="lazy"
               referrerPolicy="no-referrer"
               sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
-              onLoad={() => { carregouRef.current = true; setCarregou(true); }}
-              style={{ position: "absolute", top: 0, left: 0, width: `${larguraVirtual}px`, height: `${altInterna}px`, border: 0, background: "#fff", transform: `scale(${escala})`, transformOrigin: "top left", pointerEvents: celular || interativo ? "auto" : "none", opacity: carregou ? 1 : 0, transition: "opacity .4s" }}
+              onLoad={() => { carregouRef.current = true; setTimeout(() => setCarregou(true), ASSENTAR_MS); }}
+              style={{ position: "absolute", top: 0, left: 0, width: `${larguraVirtual}px`, height: `${altInterna}px`, border: 0, background: "#0a0a0a", transform: `scale(${escala})`, transformOrigin: "top left", pointerEvents: celular || interativo ? "auto" : "none", opacity: carregou ? 1 : 0, transition: "opacity .4s" }}
             />
           )}
           {celular && !tocou && !falhou && (
