@@ -40,6 +40,7 @@ const PILLAR_DATA = [
 
 export function IACorporativaSection() {
   const [activeTab, setActiveTab] = useState(0)
+  const [replay, setReplay] = useState(0)
   const data = PILLAR_DATA[activeTab]
 
   return (
@@ -83,7 +84,7 @@ export function IACorporativaSection() {
               id={`ia-tab-${index}`}
               className={`ia-tabs__tab ${activeTab === index ? 'active' : ''}`}
               data-tab={index}
-              onClick={() => setActiveTab(index)}
+              onClick={() => { setActiveTab(index); setReplay(n => n + 1) }}
             >
               <div className="ia-tabs__tab-num">PILAR {pilar.num}</div>
               <div className="ia-tabs__tab-title">{pilar.title}</div>
@@ -104,7 +105,7 @@ export function IACorporativaSection() {
             <h3 className="ia-tabs__panel-title">{data.title}</h3>
             <div className="ia-tabs__panel-line" />
             {data.items.map((item, i) => (
-              <div key={item} className="ia-tabs__item" style={{ animationDelay: `${i * 0.1}s` }}>
+              <div key={`${replay}-${item}`} className="ia-tabs__item" style={{ animationDelay: `${i * 0.1}s` }}>
                 <span className="ia-tabs__item-arrow" aria-hidden="true">→</span>
                 <span>{item}</span>
               </div>
@@ -115,7 +116,7 @@ export function IACorporativaSection() {
 
       {/* CTAs */}
       <div className="ia-cta-row">
-        <Link to="/contato" className="ia-cta-primary">
+        <Link to="/contato#formulario" className="ia-cta-primary">
           Agendar demonstração →
         </Link>
         <a href="#como-funciona" className="ia-cta-secondary">

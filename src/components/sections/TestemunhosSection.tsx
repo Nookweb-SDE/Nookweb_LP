@@ -107,6 +107,8 @@ export function TestemunhosSection() {
   const [formHover, setFormHover] = useState(0)
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [erros, setErros] = useState<{ nome?: string; texto?: string; envio?: string }>({})
+  const [pulso, setPulso] = useState<string | null>(null)
 
   /* buscar aprovados da própria API */
   useEffect(() => {
@@ -149,10 +151,18 @@ export function TestemunhosSection() {
   /* submit — POST /testimonials → banco + WhatsApp + email na API */
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!formNome.trim() || !formTexto.trim()) return
+    const novos: { nome?: string; texto?: string } = {}
+    if (!formNome.trim()) novos.nome = 'Informe seu nome.'
+    if (!formTexto.trim()) novos.texto = 'Escreva seu depoimento.'
+    if (novos.nome || novos.texto) {
+      setErros(novos)
+      document.getElementById(novos.nome ? 'depo-nome' : 'depo-texto')?.focus()
+      return
+    }
+    setErros({})
     setSubmitting(true)
     try {
-      await fetch(`${API}/testimonials`, {
+      const resp = await fetch(`${API}/testimonials`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -162,9 +172,12 @@ export function TestemunhosSection() {
           rating: formRating,
         }),
       })
+      if (!resp.ok) throw new Error('falha')
       setSubmitted(true)
       setFormNome(''); setFormCargo(''); setFormTexto(''); setFormRating(5)
-    } catch { /* silencioso */ } finally {
+    } catch {
+      setErros({ envio: 'Não foi possível enviar agora. Tente de novo em instantes.' })
+    } finally {
       setSubmitting(false)
     }
   }
@@ -352,7 +365,12 @@ export function TestemunhosSection() {
               return (
                 <button
                   key={d.id}
-                  onClick={() => restartTimer(i)}
+                  type="button"
+                  className={pulso === `av-${d.id}` ? 'toque-pulso' : undefined}
+                  onAnimationEnd={() => setPulso(null)}
+                  aria-label={`Ver depoimento de ${d.nome}`}
+                  aria-pressed={isActive}
+                  onClick={() => { restartTimer(i); setPulso(`av-${d.id}`) }}
                   title={d.nome}
                   style={{
                     display: 'flex', width: 44, height: 44,
@@ -439,19 +457,25 @@ export function TestemunhosSection() {
                 Obrigado pelo depoimento!
               </p>
               <p style={{ fontSize: 14, color: 'rgba(28,26,22,0.5)' }}>
-                Vamos revisar e publicar em breve.
+                Recebemos o seu depoimento.
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column' as const, gap: 12 }}>
+            <form noValidate onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column' as const, gap: 12 }}>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-                <input
-                  required
-                  placeholder={t('depoimentos', 'nome')}
-                  value={formNome}
-                  onChange={e => setFormNome(e.target.value)}
-                  style={inputStyle}
-                />
+                <div>
+                  <input
+                    id="depo-nome"
+                    required
+                    aria-invalid={!!erros.nome}
+                    aria-describedby={erros.nome ? 'depo-nome-erro' : undefined}
+                    placeholder={t('depoimentos', 'nome')}
+                    value={formNome}
+                    onChange={e => { setFormNome(e.target.value); if (erros.nome) setErros(x => ({ ...x, nome: undefined })) }}
+                    style={{ ...inputStyle, ...(erros.nome ? { borderColor: '#d64545' } : null) }}
+                  />
+                  {erros.nome && <p id="depo-nome-erro" role="alert" style={erroStyle}>{erros.nome}</p>}
+                </div>
                 <input
                   placeholder="Empresa / Cargo"
                   value={formCargo}
@@ -459,14 +483,20 @@ export function TestemunhosSection() {
                   style={inputStyle}
                 />
               </div>
-              <textarea
-                required
-                placeholder="Conte sua experiência com a Nookweb…"
-                value={formTexto}
-                onChange={e => setFormTexto(e.target.value)}
-                rows={4}
-                style={{ ...inputStyle, resize: 'none' as const }}
-              />
+              <div>
+                <textarea
+                  id="depo-texto"
+                  required
+                  aria-invalid={!!erros.texto}
+                  aria-describedby={erros.texto ? 'depo-texto-erro' : undefined}
+                  placeholder="Conte sua experiência com a Nookweb…"
+                  value={formTexto}
+                  onChange={e => { setFormTexto(e.target.value); if (erros.texto) setErros(x => ({ ...x, texto: undefined })) }}
+                  rows={4}
+                  style={{ ...inputStyle, resize: 'none' as const, ...(erros.texto ? { borderColor: '#d64545' } : null) }}
+                />
+                {erros.texto && <p id="depo-texto-erro" role="alert" style={erroStyle}>{erros.texto}</p>}
+              </div>
 
               {/* rating */}
               <div>
@@ -476,15 +506,20 @@ export function TestemunhosSection() {
                   color: 'rgba(28,26,22,0.45)', marginBottom: 8,
                 }}>
                   Avaliação
+                  <span aria-live="polite" style={{ marginLeft: 10, color: ORANGE }}>{formRating} de 5</span>
                 </p>
                 <div style={{ display: 'flex', gap: 4 }}>
                   {[1, 2, 3, 4, 5].map(n => (
                     <button
                       key={n}
                       type="button"
+                      className={pulso === `st-${n}` ? 'toque-pulso' : undefined}
+                      onAnimationEnd={() => setPulso(null)}
+                      aria-label={`Nota ${n} de 5`}
+                      aria-pressed={n === formRating}
                       onMouseEnter={() => setFormHover(n)}
                       onMouseLeave={() => setFormHover(0)}
-                      onClick={() => setFormRating(n)}
+                      onClick={() => { setFormRating(n); setPulso(`st-${n}`) }}
                       style={{
                         background: 'none', border: 'none', cursor: 'pointer',
                         fontSize: 22, padding: 0, lineHeight: 1,
@@ -517,6 +552,7 @@ export function TestemunhosSection() {
               >
                 {submitting ? t('geral', 'carregando') : `${t('depoimentos', 'enviar')} →`}
               </button>
+              {erros.envio && <p role="alert" style={erroStyle}>{erros.envio}</p>}
             </form>
           )}
         </div>
@@ -524,6 +560,10 @@ export function TestemunhosSection() {
 
     </section>
   )
+}
+
+const erroStyle: React.CSSProperties = {
+  margin: '6px 2px 0', fontFamily: 'var(--font-sans)', fontSize: 13, color: '#d64545',
 }
 
 const inputStyle: React.CSSProperties = {

@@ -861,3 +861,28 @@ video {
 @keyframes hero-line { from { transform: scaleX(0) } to { transform: scaleX(1) } }
 @media (prefers-reduced-motion: reduce) { [style*="hero-rise"], [style*="hero-fade"], [style*="hero-line"] { animation-duration: .01ms !important; animation-delay: 0s !important; } }
 @keyframes marquee-tools { from { transform: translateX(0) } to { transform: translateX(-1440px) } }
+
+/* retorno visual de toque em botões que já estavam no estado pedido */
+@keyframes toque-pulso { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
+.toque-pulso { animation: toque-pulso .35s ease-out; }
+@media (prefers-reduced-motion: reduce) { .toque-pulso { animation: none; } }
+
+/* WhatsApp flutuante: verde da paleta, mesmo brilho dos CTAs verdes */
+.whatsapp-flutuante {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 9999px;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.45);
+}
+@media (max-width: 767px) {
+  .whatsapp-flutuante { width: 52px; height: 52px; }
+}
