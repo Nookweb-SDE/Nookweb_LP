@@ -1,5 +1,5 @@
 """Emenda as 5 telas do Nookpet numa pagina continua, sem cabecalho repetido e sem trecho duplicado.
-Rodar: ~/Projetos/LICITACAO_IZAI/.venv/bin/python -I scripts/nookpet-video/emendar.py
+Rodar: python3 -I scripts/nookpet-video/emendar.py
 Medido (sobreposicao por diferenca media de linhas): tela 2 = tela 1 + 934 px; tela 4 = tela 3 + 1424 px;
 a tela 5 cai entre a 3 e a 4 (3 + 324 px) e so repete as duas: descartada.
 Entre a 2 e a 3 nao ha sobreposicao: o titulo "Servicos populares" aparece cortado e o topo do 1o cartao falta.

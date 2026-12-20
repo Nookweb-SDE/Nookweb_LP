@@ -8,9 +8,18 @@ const ALTURA = "var(--cases-area, 594px)";
 
 const media = (q: string) => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia(q).matches;
 
+/* Safari toca WebM sem o canal alpha (viraria um retângulo atrás do celular): lá vai o MP4 com o fundo do palco. */
+export function usaWebm(): boolean {
+  if (typeof document === "undefined" || typeof navigator === "undefined") return true;
+  const ua = navigator.userAgent || "";
+  if (/Safari/.test(ua) && !/Chrome|Chromium|Android/.test(ua)) return false;
+  return !!document.createElement("video").canPlayType('video/webm; codecs="vp09.00.10.08"');
+}
+
 export default function NookpetVideo({ titulo = "Nookpet" }: { titulo?: string }) {
   const [reduzido] = useState(() => media("(prefers-reduced-motion: reduce)"));
   const [grande, setGrande] = useState(() => media("(min-width: 768px)"));
+  const [webm] = useState(usaWebm);
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -44,7 +53,7 @@ export default function NookpetVideo({ titulo = "Nookpet" }: { titulo?: string }
   return (
     <div style={caixa}>
       <video
-        key={par}
+        key={`${par}-${webm}`}
         ref={ref}
         muted
         loop
@@ -54,7 +63,7 @@ export default function NookpetVideo({ titulo = "Nookpet" }: { titulo?: string }
         aria-label={alt}
         style={{ ...midia, background: "transparent" }}
       >
-        <source src={`/cases/video/nookpet-${par}.webm`} type="video/webm" />
+        {webm && <source src={`/cases/video/nookpet-${par}.webm`} type="video/webm" />}
         <source src={`/cases/video/nookpet-${par}.mp4`} type="video/mp4" />
       </video>
     </div>
