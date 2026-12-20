@@ -11,6 +11,7 @@ const BARRA = 32;
 export default function SiteAoVivoPreview({ slug, titulo, dominio, url, embutirApenasEm }: SiteAoVivo) {
   const [celular, setCelular] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches);
   const [tocou, setTocou] = useState(false);
+  const [interativo, setInterativo] = useState(false);
   const [carregou, setCarregou] = useState(false);
   const [falhou, setFalhou] = useState(() => !!embutirApenasEm && typeof window !== "undefined" && !embutirApenasEm.includes(window.location.hostname));
   const [largura, setLargura] = useState(0);
@@ -66,7 +67,7 @@ export default function SiteAoVivoPreview({ slug, titulo, dominio, url, embutirA
             ver ao vivo ↗
           </a>
         </div>
-        <div ref={quadro} style={{ position: "relative", flex: 1, minHeight: 0, overflow: "hidden", background: "#0a0a0a" }}>
+        <div ref={quadro} onMouseLeave={() => { if (!celular) setInterativo(false); }} style={{ position: "relative", flex: 1, minHeight: 0, overflow: "hidden", background: "#0a0a0a" }}>
           <img
             src={capa}
             width={1440}
@@ -84,7 +85,7 @@ export default function SiteAoVivoPreview({ slug, titulo, dominio, url, embutirA
               referrerPolicy="no-referrer"
               sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
               onLoad={() => { carregouRef.current = true; setCarregou(true); }}
-              style={{ position: "absolute", top: 0, left: 0, width: `${larguraVirtual}px`, height: `${altInterna}px`, border: 0, background: "#fff", transform: `scale(${escala})`, transformOrigin: "top left", opacity: carregou ? 1 : 0, transition: "opacity .4s" }}
+              style={{ position: "absolute", top: 0, left: 0, width: `${larguraVirtual}px`, height: `${altInterna}px`, border: 0, background: "#fff", transform: `scale(${escala})`, transformOrigin: "top left", pointerEvents: celular || interativo ? "auto" : "none", opacity: carregou ? 1 : 0, transition: "opacity .4s" }}
             />
           )}
           {celular && !tocou && !falhou && (
@@ -93,6 +94,18 @@ export default function SiteAoVivoPreview({ slug, titulo, dominio, url, embutirA
               style={{ position: "absolute", left: "50%", bottom: "18px", transform: "translateX(-50%)", cursor: "pointer", padding: "10px 18px", borderRadius: "999px", border: `1px solid ${VERDE}`, background: "rgba(10,10,10,0.85)", color: VERDE, fontFamily: "'Space Mono', monospace", fontSize: "11px", letterSpacing: "0.08em", textTransform: "uppercase", whiteSpace: "nowrap" }}
             >
               Toque para navegar
+            </button>
+          )}
+          {!celular && !interativo && mostraIframe && (
+            <button
+              type="button"
+              aria-label="Clique para navegar no site"
+              onClick={() => setInterativo(true)}
+              style={{ position: "absolute", inset: 0, cursor: "pointer", background: "transparent", border: 0, padding: 0 }}
+            >
+              <span style={{ position: "absolute", left: "50%", bottom: "18px", transform: "translateX(-50%)", padding: "8px 16px", borderRadius: "999px", border: `1px solid ${VERDE}`, background: "rgba(10,10,10,0.85)", color: VERDE, fontFamily: "'Space Mono', monospace", fontSize: "11px", letterSpacing: "0.08em", textTransform: "uppercase", whiteSpace: "nowrap" }}>
+                Clique para navegar
+              </span>
             </button>
           )}
           {montar && !carregou && !falhou && (
