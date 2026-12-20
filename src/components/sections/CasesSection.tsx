@@ -68,13 +68,10 @@ function useIsMobile() {
 function AnimResult({ value, label, active }: { value: string; label: string; active: boolean }) {
   const isMobile = useIsMobile()
   const [displayed, setDisplayed] = useState("")
-  const prev = useRef<string | null>(null)
 
   useEffect(() => {
     if (!active) return
     if (isMobile) { setDisplayed(value); return }
-    if (prev.current === value) return
-    prev.current = value
     let i = 0
     const chars = "0123456789+−×%kwk".split("")
     const target = value
@@ -96,13 +93,13 @@ function AnimResult({ value, label, active }: { value: string; label: string; ac
     <div style={{ textAlign:"center" }}>
       <div style={{
         fontFamily:"'Instrument Serif',serif",
-        fontSize:"clamp(48px,5vw,72px)",
+        fontSize:"clamp(30px,3vw,40px)", minHeight:"1em",
         fontWeight:"400",
         lineHeight:"1",
         color: active ? P.orange : "rgba(255,255,255,0.12)",
         textShadow: active ? `0 0 40px ${P.orange}55` : "none",
         fontStyle:"italic",
-        letterSpacing:"-2px",
+        letterSpacing:"-1px",
         transition:"color .6s ease, text-shadow .6s ease",
         fontVariantNumeric:"tabular-nums",
       }}>{active ? displayed : ""}</div>
@@ -111,7 +108,7 @@ function AnimResult({ value, label, active }: { value: string; label: string; ac
         fontSize:"9px",
         color: active ? "rgba(255,255,255,0.45)" : "rgba(255,255,255,0.12)",
         letterSpacing:"3px", textTransform:"uppercase",
-        marginTop:"8px",
+        marginTop:"4px",
         transition:"color .5s ease",
       }}>{label}</div>
     </div>
@@ -220,6 +217,12 @@ export function CasesSection() {
       @keyframes fadeSlideIn { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:translateX(0)} }
       @keyframes orb      { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-15px,-20px) scale(1.05)} }
 
+      @media (min-width: 1024px) {
+        .cases-main-grid { align-items: stretch !important; }
+        .cases-menu { display: flex; flex-direction: column; }
+        .cases-menu-item { flex: 1; margin-bottom: 0 !important; padding-top: 10px !important; padding-bottom: 10px !important; }
+        .cases-menu-item + .cases-menu-item { margin-top: 4px; }
+      }
       @media (max-width: 1023px) { .case-preview-scroll { height: auto !important; min-height: 240px; max-height: 420px; } .case-preview-scroll.case-preview-galeria { max-height: none; overflow-y: visible; } }
       .case-preview-scroll::-webkit-scrollbar { width: 8px; }
       .case-preview-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); border-radius: 4px; }
@@ -289,7 +292,7 @@ export function CasesSection() {
         {/* ══ HEADER ══ */}
         <div style={{
           display:"grid", gridTemplateColumns:"1fr auto",
-          alignItems:"end", marginBottom:"56px",
+          alignItems:"end", marginBottom: isMobile ? "32px" : "36px",
           gap:"32px",
           opacity:entered?1:0, animation:entered?"panelIn .7s ease both":"none",
         }}>
@@ -334,7 +337,7 @@ export function CasesSection() {
         <div className="cases-main-grid">
 
           {/* ─── LEFT: NUMBERED LIST ─── */}
-          <div style={{ position:"relative" }}>
+          <div className="cases-menu" style={{ position:"relative" }}>
             <div style={{ position:"absolute", left:"32px", top:"16px", bottom:"16px", width:"1px", background:"rgba(255,255,255,0.05)" }}/>
             <div style={{
               position:"absolute", left:"32px", top:"16px", width:"1px",
@@ -349,6 +352,7 @@ export function CasesSection() {
               return (
                 <div
                   key={item.id}
+                  className="cases-menu-item"
                   onClick={() => changeCase(i)}
                   style={{
                     position:"relative",
@@ -503,14 +507,14 @@ export function CasesSection() {
                 </div>
               </div>
 
-              <div style={{ padding:"32px 36px", flex:1, display:"flex", flexDirection:"column" }}>
-                <div style={{ display:"grid", gridTemplateColumns:"1fr auto", gap:"24px", alignItems:"start", marginBottom:"20px" }}>
+              <div style={{ padding: isMobile ? "20px 18px" : "16px 28px 18px", flex:1, display:"flex", flexDirection:"column" }}>
+                <div style={{ display:"grid", gridTemplateColumns:"1fr auto", gap:"16px", alignItems:"center", marginBottom:"10px" }}>
                   <div>
                     <h3 style={{
                       fontFamily:"'Instrument Serif',serif",
-                      fontSize:"clamp(22px,2.2vw,28px)",
+                      fontSize:"clamp(20px,1.9vw,24px)",
                       fontWeight:"400", letterSpacing:"-.5px", lineHeight:"1.1",
-                      color:P.warm, margin:"0 0 8px",
+                      color:P.warm, margin:"0 0 4px",
                     }}>{c.title}</h3>
 
                     <p style={{
@@ -526,24 +530,24 @@ export function CasesSection() {
                   </div>
                 </div>
 
-                <div style={{ height:"1px", background:`linear-gradient(90deg,${P.orange}55,rgba(255,255,255,0.04) 50%,transparent)`, marginBottom:"20px" }}/>
+                <div style={{ height:"1px", background:`linear-gradient(90deg,${P.orange}55,rgba(255,255,255,0.04) 50%,transparent)`, marginBottom:"10px" }}/>
 
                 <p style={{
                   fontFamily:"'DM Sans',sans-serif",
-                  fontSize:"14px", lineHeight:"1.75",
+                  fontSize:"13px", lineHeight:"1.55",
                   color:P.neutral,
-                  margin:"0 0 24px", flex:1,
+                  margin:"0 0 12px", flex:1,
                 }}>{resolvedDesc}</p>
 
-                <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", flexWrap:"wrap", gap:"12px" }}>
-                  <div style={{ display:"flex", gap:"7px", flexWrap:"wrap" }}>
+                <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", flexWrap:"wrap", gap:"8px 12px", marginTop:"auto" }}>
+                  <div style={{ display:"flex", gap:"6px", flexWrap:"wrap" }}>
                     {resolvedTags.map(t=>(
                       <span key={t} style={{
                         fontFamily:"'Space Mono',monospace",
                         fontSize:"9px", letterSpacing:"1px",
                         color:"rgba(255,255,255,0.3)",
                         border:"1px solid rgba(255,255,255,0.08)",
-                        padding:"3px 10px", borderRadius:"4px",
+                        padding:"2px 9px", borderRadius:"4px",
                       }}>{t}</span>
                     ))}
                   </div>
