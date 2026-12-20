@@ -183,7 +183,7 @@ export const CASE_PREVIEWS: CasePreviewMap = {
 
   /* ═══ 03. PLATAFORMAS SAAS — Multi-vertical ═══ */
   saas: [
-    { id: "saas-nooktrack-telas", clientName: "NookTrack", clientTagline: "SaaS de rastreamento — telas reais", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] },
+    { id: "saas-nooktrack-telas", clientName: "Rastreamento de frota", clientTagline: "SaaS de rastreamento — telas reais", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] },
     { id: "saas-licitacao-telas", clientName: "Sistema de licitação", clientTagline: "Funil de vitórias, notas de empenho e disputa", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] },
     {
       id: "saas-nooklead-crm",
