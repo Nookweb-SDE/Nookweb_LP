@@ -87,7 +87,7 @@ export default function SiteAoVivoPreview({ slug, titulo, dominio, url, embutirA
               style={{ position: "absolute", top: 0, left: 0, width: `${larguraVirtual}px`, height: `${altInterna}px`, border: 0, background: "#fff", transform: `scale(${escala})`, transformOrigin: "top left", opacity: carregou ? 1 : 0, transition: "opacity .4s" }}
             />
           )}
-          {celular && !tocou && (
+          {celular && !tocou && !falhou && (
             <button
               onClick={() => setTocou(true)}
               style={{ position: "absolute", left: "50%", bottom: "18px", transform: "translateX(-50%)", cursor: "pointer", padding: "10px 18px", borderRadius: "999px", border: `1px solid ${VERDE}`, background: "rgba(10,10,10,0.85)", color: VERDE, fontFamily: "'Space Mono', monospace", fontSize: "11px", letterSpacing: "0.08em", textTransform: "uppercase", whiteSpace: "nowrap" }}

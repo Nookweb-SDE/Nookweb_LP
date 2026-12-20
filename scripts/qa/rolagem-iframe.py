@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 
 URL = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:5175/"
 OUT = sys.argv[2] if len(sys.argv) > 2 else "/tmp"
-SITES = [("izai", "izai.dev"), ("impulsotech", "impulsotech.dev")]
+SITES = [("izai", "izai.dev"), ("impulsotech", "impulsotech.dev"), ("grupowr2", "grupowr2servicos.com.br")]
 falhas = 0
 
 def ok(c, m):
@@ -32,7 +32,8 @@ with sync_playwright() as p:
     page = ctx.new_page()
     abrir_sites(page)
     for i, (slug, dom) in enumerate(SITES):
-        if i > 0:
+        # variantes: izai, impulsotech, monosphera (pula), grupowr2
+        for _ in range(2 if slug == "grupowr2" else (1 if i > 0 else 0)):
             page.locator('#cases button[aria-label="→"]').first.click()
             page.wait_for_timeout(900)
         ifr = page.locator(f'#cases iframe[src*="{dom}"]')
@@ -51,13 +52,17 @@ with sync_playwright() as p:
         box = ifr.bounding_box()
         horiz = page.evaluate("document.documentElement.scrollWidth > innerWidth")
         page.mouse.move(box["x"] + box["width"] / 2, box["y"] + min(box["height"] / 2, 200))
-        for _ in range(5):
-            page.mouse.wheel(0, 400)
-            page.wait_for_timeout(150)
-        page.wait_for_timeout(600)
-        y1 = frame.evaluate("window.scrollY")
-        print(f"      {slug}: scrollY antes={y0} depois={y1}; barra horizontal na pagina={horiz}")
-        ok(y1 > y0, f"{slug}: roda do mouse rola dentro do iframe")
+        def giro(n):
+            for _ in range(n):
+                page.mouse.wheel(0, 400)
+                page.wait_for_timeout(150)
+            page.wait_for_timeout(1200)
+        giro(1); y1 = frame.evaluate("window.scrollY")
+        giro(3); y3 = frame.evaluate("window.scrollY")
+        maxy = frame.evaluate("document.documentElement.scrollHeight - innerHeight")
+        print(f"      {slug}: scrollY antes={y0} apos 1 giro={y1} apos 3 giros={y3} (maximo rolavel={maxy}); barra horizontal={horiz}")
+        ok(y1 > y0, f"{slug}: 1 giro aumenta o scrollY")
+        ok(y3 > y1, f"{slug}: 3 giros aumentam de novo")
         ok(not horiz, f"{slug}: sem barra horizontal")
         page.screenshot(path=os.path.join(OUT, f"rolagem-{slug}-1440.png"))
     ctx.close()
