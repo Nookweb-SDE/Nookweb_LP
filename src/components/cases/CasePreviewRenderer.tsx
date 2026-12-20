@@ -6,14 +6,10 @@
 
 import { CASE_PREVIEWS } from "@/data/casePreviews";
 import { LandingPreview } from "./previews/LandingPreview";
-import MonospheraPreview from "./previews/MonospheraPreview";
 import NookLeadPreview from "./previews/NookLeadPreview";
 import LatEmPreview from "./previews/LatEmPreview";
 import ContPixPreview from "./previews/ContPixPreview";
-import GrupoWR2Preview from "./previews/GrupoWR2Preview";
-import RevivazIframePreview from "./previews/RevivazIframePreview";
 import NookpetPreview from "./previews/NookpetPreview";
-import MonospheraDashboardPreview from "./previews/MonospheraDashboardPreview";
 import { FoodieWagonPreview } from "./previews/FoodieWagonPreview";
 import { MinimalAnimatedHeroPreview } from "./previews/MinimalAnimatedHeroPreview";
 import { AppPreview } from "./previews/AppPreview";
@@ -23,7 +19,6 @@ import { DashboardPreview } from "./previews/DashboardPreview";
 import { DesignShowcasePreview } from "./previews/DesignShowcasePreview";
 
 // Verticals 03–08 custom previews
-import BlackIceIframePreview from "./previews/BlackIceIframePreview";
 import NookleadCRMPreview from "./previews/NookleadCRMPreview";
 import MetricFlowPreview from "./previews/MetricFlowPreview";
 import EmplyPreview from "./previews/EmplyPreview";
@@ -54,24 +49,20 @@ export function CasePreviewRenderer({ caseType, variant }: Props) {
   // Sites (01) — Case 1 Brillance (GitHub case1_landingpage) + Foodie + Minimal
   const galeria = GALERIAS[data.id];
   if (galeria) return <GaleriaTelasPreview {...galeria} />;
-  if (data.id === "site-case1-brillance") return <MonospheraPreview />;
   if (data.id === "site-foodie") return <FoodieWagonPreview />;
   if (data.id === "site-minimal-hero") return <MinimalAnimatedHeroPreview />;
   if (data.id === "site-nooklead") return <NookLeadPreview />;
   if (data.id === "site-latem") return <LatEmPreview />;
   if (data.id === "site-contpix") return <ContPixPreview />;
-  if (data.id === "site-grupowr2") return <GrupoWR2Preview />;
 
   // Apps (02)
   if (data.id === "app-fitconnect") return <FitConnectPreview />;
   if (data.id === "app-sportconnect") return <SportConnectProPreview />;
-  if (data.id === "app-revivaz") return <RevivazIframePreview />;
 
   // SaaS (03)
   if (data.id === "saas-nooklead-crm") return <NookleadCRMPreview />;
   if (data.id === "saas-nookpet") return <NookpetPreview />;
   if (data.id === "saas-b") return <MetricFlowPreview />;
-  if (data.id === "saas-monosphera-dashboard") return <MonospheraDashboardPreview />;
   if (data.id === "saas-e") return <SmartDeskPreview />;
 
   // BaaS (04)
@@ -85,7 +76,6 @@ export function CasePreviewRenderer({ caseType, variant }: Props) {
   if (data.id === "n8n-c") return <N8nPortfolioPreview variant={2} />;
 
   // E-commerce (06)
-  if (data.id === "ecommerce-blackice") return <BlackIceIframePreview />;
 
   // Design / UI-UX (old 06 — kept for reference)
   if (data.id === "design-a") return <HealthBridgePreview />;

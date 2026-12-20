@@ -6,4 +6,8 @@ export const GALERIAS: Record<string, GaleriaTelasProps> = {
   "saas-nooktrack-telas": { slug: "nooktrack", titulo: "NookTrack", dominio: "nooktrack.com.br", telas: ["Site", "Login", "Visão geral", "Mapa", "Histórico", "Alertas"] },
   "saas-erp-telas": { slug: "erp-industrial", titulo: "ERP Industrial", dominio: "erp industrial", telas: ["Login", "Painel", "Produção", "Pedidos", "Expedição", "Motorista"] },
   "ecommerce-blackice-telas": { slug: "blackice", titulo: "Black Ice", dominio: "blackiceconfeccoes.com.br", telas: ["Início", "Coleção", "Produto", "Carrinho", "Login"] },
+  "app-revivaz": { slug: "revivaz", titulo: "Revivaz", dominio: "revivaz.vercel.app", aoVivo: "https://revivaz.vercel.app/", telas: ["Início", "Encontros", "Acolhimento", "Sua conta"] },
+  "site-grupowr2": { slug: "grupowr2", titulo: "Grupo WR2", dominio: "grupowr2servicos.com.br", aoVivo: "https://grupowr2servicos.com.br", telas: ["Início", "Por que a WR2", "Painel do cliente", "Comparativo"] },
+  "site-case1-brillance": { slug: "monosphera", titulo: "Monosphera", dominio: "monosphera-aegis.vercel.app", aoVivo: "https://monosphera-aegis.vercel.app/", telas: ["Início", "Recursos", "Soluções", "Planos"] },
+  "saas-monosphera-dashboard": { slug: "monosphera-painel", titulo: "Monosphera Aegis", dominio: "monosphera-aegis.vercel.app", aoVivo: "https://monosphera-aegis.vercel.app/dashboard-preview", telas: ["Painel"] },
 };

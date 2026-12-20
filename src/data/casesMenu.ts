@@ -81,7 +81,7 @@ export const CASES: CaseMenuItem[] = [
     id: 8, num: "08", cat: "ERP",
     title: "ERP Industrial",
     tagline: "Gestão de fábrica · Produção · Expedição",
-    result: "1", resultLabel: "Sistema para toda a fábrica",
+    result: "ERP", resultLabel: "Da coleta à expedição",
     desc: "ERP sob medida para operação industrial: produção, pedidos, expedição e app do motorista num só sistema, com painel de gestão em tempo real.",
     tags: ["React", "Node.js", "PostgreSQL", "Mobile"],
     visual: "erp",

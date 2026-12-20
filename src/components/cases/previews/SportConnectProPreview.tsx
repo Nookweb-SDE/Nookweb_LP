@@ -141,24 +141,36 @@ function MobileManagerSectionSport() {
     </section>
   );
 }
-const IMG_BASE = "https://d2xsxph8kpxj0f.cloudfront.net/310519663394078707/Zucnh7qKDDq8P2GnzDE2PE";
+/* As fotos hospedadas fora saíram do ar (403): capa local com emoji e degradê por esporte. */
+const CAPAS: Record<string, [string, string]> = {
+  "Futebol": ["⚽", "#166534"], "Basketball": ["🏀", "#9a3412"], "Surf": ["🏄", "#0e7490"], "Skate": ["🛹", "#6d28d9"],
+  "Airsoft": ["🎯", "#3f3f46"], "Paintball": ["🎨", "#be123c"], "Vôlei": ["🏐", "#a16207"], "Natação": ["🏊", "#1d4ed8"],
+};
+function Capa({ nome }: { nome: string }) {
+  const [emoji, cor] = CAPAS[nome] ?? ["🏅", "#1e3a8a"];
+  return (
+    <div role="img" aria-label={nome} style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "26px", background: `linear-gradient(135deg, ${cor}, #0f172a)` }}>
+      {emoji}
+    </div>
+  );
+}
 
 const sports = [
-  { name: "Futebol", members: 3421, events: 67, image: `${IMG_BASE}/sport-futebol-PVQvbFj6odbXhRf26CceGn.webp` },
-  { name: "Basketball", members: 2156, events: 45, image: `${IMG_BASE}/sport-basketball-evyDkXoyykP4KuC5BdMkF8.webp` },
-  { name: "Surf", members: 1876, events: 31, image: `${IMG_BASE}/sport-surf-9s5efDqDxm73vPnZaVNQBb.webp` },
-  { name: "Skate", members: 1654, events: 34, image: `${IMG_BASE}/sport-skate-dvvUgDCpwgQfuHy6R4zdfS.webp` },
-  { name: "Airsoft", members: 1243, events: 28, image: `${IMG_BASE}/sport-airsoft-ZJFZGJca2SUT4Q2RNV7UVi.webp` },
-  { name: "Paintball", members: 987, events: 22, image: `${IMG_BASE}/sport-paintball-9WQCkYd8vnMa3sqSbHVMV3.webp` },
-  { name: "Vôlei", members: 1432, events: 38, image: `${IMG_BASE}/sport-volei-Ch52mXaZwzy4mGdfobUpfU.webp` },
-  { name: "Natação", members: 856, events: 19, image: `${IMG_BASE}/sport-natacao-K6f9ZNXT9kMoNkrGLUAt6H.webp` },
+  { name: "Futebol", members: 3421, events: 67 },
+  { name: "Basketball", members: 2156, events: 45 },
+  { name: "Surf", members: 1876, events: 31 },
+  { name: "Skate", members: 1654, events: 34 },
+  { name: "Airsoft", members: 1243, events: 28 },
+  { name: "Paintball", members: 987, events: 22 },
+  { name: "Vôlei", members: 1432, events: 38 },
+  { name: "Natação", members: 856, events: 19 },
 ];
 
 const eventsData = [
-  { sport: "Futebol", title: "Pelada dos Campeões", date: "19 de jul. · 09:00", location: "Campo do Ibirapuera, São Paulo", participants: "18/22", level: "Todos os níveis", image: `${IMG_BASE}/sport-futebol-PVQvbFj6odbXhRf26CceGn.webp` },
-  { sport: "Basketball", title: "Torneio 3x3 de Rua", date: "21 de jul. · 14:00", location: "Quadra Central, São Paulo", participants: "24/32", level: "Intermediário", image: `${IMG_BASE}/sport-basketball-evyDkXoyykP4KuC5BdMkF8.webp` },
-  { sport: "Surf", title: "Surf Session Matinal", date: "24 de jul. · 06:00", location: "Praia do Rosa, Florianópolis", participants: "12/15", level: "Todos os níveis", image: `${IMG_BASE}/sport-surf-9s5efDqDxm73vPnZaVNQBb.webp` },
-  { sport: "Airsoft", title: "Operação Noturna", date: "26 de jul. · 19:00", location: "Campo Tático, Campinas", participants: "18/20", level: "Avançado", image: `${IMG_BASE}/sport-airsoft-ZJFZGJca2SUT4Q2RNV7UVi.webp` },
+  { sport: "Futebol", title: "Pelada dos Campeões", date: "19 de jul. · 09:00", location: "Campo do Ibirapuera, São Paulo", participants: "18/22", level: "Todos os níveis" },
+  { sport: "Basketball", title: "Torneio 3x3 de Rua", date: "21 de jul. · 14:00", location: "Quadra Central, São Paulo", participants: "24/32", level: "Intermediário" },
+  { sport: "Surf", title: "Surf Session Matinal", date: "24 de jul. · 06:00", location: "Praia do Rosa, Florianópolis", participants: "12/15", level: "Todos os níveis" },
+  { sport: "Airsoft", title: "Operação Noturna", date: "26 de jul. · 19:00", location: "Campo Tático, Campinas", participants: "18/20", level: "Avançado" },
 ];
 
 export function SportConnectProPreview() {
@@ -224,13 +236,9 @@ export function SportConnectProPreview() {
             height: "80px",
             borderRadius: "12px",
             overflow: "hidden",
+            background: "linear-gradient(135deg, #1e3a8a, #0f172a)",
           }}
         >
-          <img
-            src={`${IMG_BASE}/hero-athletes-XjFNam5askwHxnZxGLxGD8.png`}
-            alt="Banner"
-            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center" }}
-          />
           <div style={{ position: "absolute", inset: 0, background: "linear-gradient(to right, rgba(30,58,138,0.8) 0%, rgba(37,99,235,0.5) 50%, transparent 100%)" }} />
           <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "center", padding: "10px 12px" }}>
             <span style={{ fontSize: "7px", background: YELLOW, color: "#1e3a8a", padding: "2px 6px", borderRadius: "999px", fontWeight: 700, width: "fit-content", marginBottom: "4px" }}>🔥 Em destaque</span>
@@ -250,7 +258,7 @@ export function SportConnectProPreview() {
           {sports.map((s) => (
             <div key={s.name} style={{ flexShrink: 0, display: "flex", flexDirection: "column", alignItems: "center", gap: "4px" }}>
               <div style={{ width: "44px", height: "44px", borderRadius: "10px", overflow: "hidden", border: "2px solid transparent" }}>
-                <img src={s.image} alt={s.name} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }} />
+                <Capa nome={s.name} />
               </div>
               <span style={{ fontSize: "8px", fontWeight: 600, color: "#374151", whiteSpace: "nowrap" }}>{s.name}</span>
             </div>
@@ -282,7 +290,7 @@ export function SportConnectProPreview() {
               }}
             >
               <div style={{ width: "72px", height: "72px", flexShrink: 0 }}>
-                <img src={e.image} alt={e.title} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top" }} />
+                <Capa nome={e.sport} />
               </div>
               <div style={{ flex: 1, padding: "8px 10px", minWidth: 0, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
                 <div>

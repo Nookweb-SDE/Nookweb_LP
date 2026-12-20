@@ -7,13 +7,15 @@ export interface GaleriaTelasProps {
   dominio: string;
   telas: string[];
   aparelho?: "pc" | "celular";
+  /** Endereço do site no ar: mostra o link "ver ao vivo" na barra do navegador. */
+  aoVivo?: string;
 }
 
 const VERDE = "#3ECF8E";
 const ALTURA = 594;
 const TROCA_MS = 4200;
 
-export default function GaleriaTelasPreview({ slug, titulo, dominio, telas, aparelho = "pc" }: GaleriaTelasProps) {
+export default function GaleriaTelasPreview({ slug, titulo, dominio, telas, aparelho = "pc", aoVivo }: GaleriaTelasProps) {
   const [atual, setAtual] = useState(0);
   const [pausado, setPausado] = useState(false);
   const src = (i: number) => `/cases/telas/${slug}/${i + 1}.webp`;
@@ -60,6 +62,16 @@ export default function GaleriaTelasPreview({ slug, titulo, dominio, telas, apar
             <span style={{ marginLeft: "10px", fontFamily: "'Space Mono', monospace", fontSize: "10px", color: "rgba(255,255,255,0.45)" }}>
               {dominio}
             </span>
+            {aoVivo && (
+              <a
+                href={aoVivo}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ marginLeft: "auto", fontFamily: "'Space Mono', monospace", fontSize: "10px", letterSpacing: "0.06em", color: VERDE, textDecoration: "none", border: `1px solid rgba(62,207,142,0.3)`, borderRadius: "999px", padding: "2px 9px", whiteSpace: "nowrap" }}
+              >
+                ver ao vivo ↗
+              </a>
+            )}
           </div>
           <div style={{ flex: 1, minHeight: 0, overflowY: "auto", overscrollBehavior: "contain", scrollbarWidth: "thin" }} onWheel={e => e.stopPropagation()}>
             <img key={atual} src={src(atual)} alt={`${titulo}: ${telas[atual]}`} style={{ width: "100%", display: "block", animation: "galeriaFade .45s ease" }} />

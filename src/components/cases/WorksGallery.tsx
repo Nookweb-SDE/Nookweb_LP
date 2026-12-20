@@ -35,14 +35,6 @@ const projects = [
     thumbnail: "/tecnopano-ia-preview.webp",
     video: "",
   },
-  {
-    id: 5,
-    title: "LOW-CODE",
-    category: "MVP · NO-CODE",
-    year: "2024",
-    thumbnail: "/lowcode-preview.webp",
-    video: "",
-  },
 ]
 
 export function WorksGallery() {

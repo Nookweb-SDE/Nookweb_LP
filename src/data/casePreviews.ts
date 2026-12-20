@@ -387,15 +387,9 @@ export const CASE_PREVIEWS: CasePreviewMap = {
   /* ═══ 06b. E-COMMERCE ═══ */
   ecommerce: [
     { id: "ecommerce-blackice-telas", clientName: "Black Ice", clientTagline: "Loja virtual — telas reais", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] },
-    {
-      id: "ecommerce-blackice",
-      clientName: "Black Ice Confecções",
-      clientTagline: "E-commerce fashion — Medusa + Asaas",
-      template: "iframe",
-    },
   ],
 
-  /* ═══ 08. IA INTEGRADA ═══ */
+  /* ═══ IA INTEGRADA (legado, fora do menu: a 07 usa ai-corporativa) ═══ */
   ai: [
     {
       id: "ai-a",

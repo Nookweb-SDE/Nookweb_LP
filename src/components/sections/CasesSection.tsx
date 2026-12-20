@@ -8,6 +8,7 @@ const CasePreviewRenderer = lazy(
 );
 import { CASE_PREVIEWS } from "@/data/casePreviews";
 import { CASES } from "@/data/casesMenu";
+import { GALERIAS } from "@/data/galerias";
 
 /* ═══════════════════════════════════════════════
    CONCEITO: "INTELLIGENCE DOSSIER"
@@ -139,6 +140,29 @@ function ScanLine({ active }: { active: boolean }) {
   ) : null;
 }
 
+/* ─── ENCAIXE DO PREVIEW ─────────────────────────
+   Os previews foram desenhados para tela larga (cerca de 720px). Em palco mais
+   estreito (celular, tablet) renderiza nessa largura e reduz com zoom, em vez
+   de cortar o conteúdo. A galeria de telas já é fluida e fica de fora. */
+const LARGURA_PROJETO = 720
+
+function FitPreview({ scrollerRef, fit, children }: {
+  scrollerRef: React.RefObject<HTMLDivElement>; fit: boolean; children: React.ReactNode;
+}) {
+  const [zoom, setZoom] = useState(1)
+  useEffect(() => {
+    const sc = scrollerRef.current
+    if (!fit || !sc) { setZoom(1); return }
+    /* offsetWidth (sem depender da barra de rolagem) evita o laço zoom → barra some → zoom */
+    const medir = () => setZoom(Math.min(1, Math.round(((sc.offsetWidth - 12) / LARGURA_PROJETO) * 100) / 100))
+    medir()
+    const ro = new ResizeObserver(medir)
+    ro.observe(sc)
+    return () => ro.disconnect()
+  }, [fit, scrollerRef])
+  return <div style={{ zoom }}>{children}</div>
+}
+
 /* ─── MAIN COMPONENT ─────────────────────────── */
 export function CasesSection() {
   const { t } = useI18n()
@@ -177,6 +201,7 @@ export function CasesSection() {
       @keyframes fadeSlideIn { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:translateX(0)} }
       @keyframes orb      { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-15px,-20px) scale(1.05)} }
 
+      @media (max-width: 1023px) { .case-preview-scroll { height: auto !important; min-height: 240px; max-height: 420px; } }
       .case-preview-scroll::-webkit-scrollbar { width: 8px; }
       .case-preview-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); border-radius: 4px; }
       .case-preview-scroll::-webkit-scrollbar-thumb { background: rgba(62,207,142,0.4); border-radius: 4px; }
@@ -188,8 +213,11 @@ export function CasesSection() {
     return () => { document.head.removeChild(s); };
   }, []);
 
+  const stageRef = useRef<HTMLDivElement>(null);
   const changeCase = useCallback((idx: number) => {
     if (idx === active || transitioning) return;
+    /* No celular o menu empilha acima do preview: leva o visitante até ele */
+    if (window.innerWidth < 768) setTimeout(() => stageRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 200);
     setCaseVariant(0);
     setTransitioning(true);
     setTimeout(() => {
@@ -210,6 +238,7 @@ export function CasesSection() {
 
   return (
     <section
+      id="cases"
       ref={sectionRef}
       data-dark-section
       className="bg-hero-dark"
@@ -375,8 +404,9 @@ export function CasesSection() {
           </div>
 
           {/* ─── RIGHT: FEATURE STAGE ─── */}
-          <div style={{
+          <div ref={stageRef} style={{
             position:"relative",
+            scrollMarginTop:"72px",
             background:"rgba(255,255,255,0.025)",
             border:`1px solid ${P.border}`,
             borderRadius:"20px",
@@ -438,7 +468,9 @@ export function CasesSection() {
                   transition:"opacity .15s ease",
                 }}>
                   <Suspense fallback={<div style={{ width: "100%", height: "100%" }} />}>
-                    <CasePreviewRenderer caseType={c.visual} variant={caseVariant} />
+                    <FitPreview scrollerRef={previewScrollRef} fit={!GALERIAS[CASE_PREVIEWS[c.visual]?.[caseVariant]?.id ?? ""]}>
+                      <CasePreviewRenderer caseType={c.visual} variant={caseVariant} />
+                    </FitPreview>
                   </Suspense>
                 </div>
               </div>

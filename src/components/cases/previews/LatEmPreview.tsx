@@ -21,26 +21,26 @@ const BORDER = "#e5e7eb";
 
 /* ── Mock produtos ─────────────────────────────────────────────── */
 const PRODUCTS = [
-  { id:1, name:"Cimento CP II-E 50kg VOTORANTIM", cat:"Estrutura", price:"32,90", unit:"sc", img:"https://cdn.leroymerlin.com.br/products/cimento_votoran_obras_especiais_50kg_89869654_2f60_600x600.jpg", badge:"Mais vendido" },
-  { id:2, name:"Tijolo Cerâmico 6 furos (pct 50un)", cat:"Estrutura", price:"74,90", unit:"pct", img:"https://cdn.leroymerlin.com.br/products/tijolo_de_ceramica_6_furos_frisado_cepazzi_91799260_e68c_600x600.jpg", badge:null },
-  { id:3, name:"Furadeira de Impacto 750W Bosch", cat:"Ferramentas", price:"189,90", unit:"un", img:"https://cdn.leroymerlin.com.br/products/furadeira_bosch_750w_1_2_gsb_13_bivolt_92235570_be32_600x600.jpg", badge:"Destaque" },
-  { id:4, name:"Tinta Látex PVA Branco 18L Suvinil", cat:"Pintura", price:"89,90", unit:"gl", img:"https://cdn.leroymerlin.com.br/products/tinta_latex_fosca_classica_interior_exterior_neve_18l_85431353_f6de_600x600.jpg", badge:null },
-  { id:5, name:"Tubo PVC Esgoto 100mm × 6m", cat:"Hidráulica", price:"45,80", unit:"br", img:"https://cdn.leroymerlin.com.br/products/cano_pvc_para_esgoto_100mm_ou_4_3m_tigre_86009581_d937_600x600.jpeg", badge:null },
-  { id:6, name:"Vergalhão CA-50 Ø10mm × 12m", cat:"Estrutura", price:"67,50", unit:"br", img:"https://cdn.leroymerlin.com.br/products/vergalhao_ca_50_10mm__3_8__arcelormittal_90892823_0001_600x600.jpg", badge:null },
-  { id:7, name:"Piso Cerâmico 60×60 Portobello (m²)", cat:"Pisos", price:"39,90", unit:"m²", img:"https://cdn.leroymerlin.com.br/products/porc_esm_ac_ret_int_60x60_cetim_bianc_m2_90691356_000100_600x600.jpg", badge:"Oferta" },
-  { id:8, name:"Mangueira de Borracha ½\" × 50m", cat:"Hidráulica", price:"54,90", unit:"rl", img:"https://cdn.leroymerlin.com.br/products/mangueira_jardim_antitorcao_emborrachada_preta_1_2_50m_1567381320_c037_600x600.jpg", badge:null },
+  { id:1, name:"Cimento CP II-E 50kg VOTORANTIM", cat:"Estrutura", price:"32,90", unit:"sc", img:"/cases/assets/latem/cimento_votoran_obras_especiais_50kg.webp", badge:"Mais vendido" },
+  { id:2, name:"Tijolo Cerâmico 6 furos (pct 50un)", cat:"Estrutura", price:"74,90", unit:"pct", img:"/cases/assets/latem/tijolo_de_ceramica_6_furos_frisado_cepazzi.webp", badge:null },
+  { id:3, name:"Furadeira de Impacto 750W Bosch", cat:"Ferramentas", price:"189,90", unit:"un", img:"/cases/assets/latem/furadeira_bosch_750w_1_2_gsb_13_bivolt.webp", badge:"Destaque" },
+  { id:4, name:"Tinta Látex PVA Branco 18L Suvinil", cat:"Pintura", price:"89,90", unit:"gl", img:"/cases/assets/latem/tinta_latex_fosca_classica_interior_exterior_neve_18l.webp", badge:null },
+  { id:5, name:"Tubo PVC Esgoto 100mm × 6m", cat:"Hidráulica", price:"45,80", unit:"br", img:"/cases/assets/latem/cano_pvc_para_esgoto_100mm_ou_4_3m_tigre.webp", badge:null },
+  { id:6, name:"Vergalhão CA-50 Ø10mm × 12m", cat:"Estrutura", price:"67,50", unit:"br", img:"/cases/assets/latem/vergalhao_ca_50_10mm__3_8__arcelormittal.webp", badge:null },
+  { id:7, name:"Piso Cerâmico 60×60 Portobello (m²)", cat:"Pisos", price:"39,90", unit:"m²", img:"/cases/assets/latem/porc_esm_ac_ret_int_60x60_cetim_bianc_m2.webp", badge:"Oferta" },
+  { id:8, name:"Mangueira de Borracha ½\" × 50m", cat:"Hidráulica", price:"54,90", unit:"rl", img:"/cases/assets/latem/mangueira_jardim_antitorcao_emborrachada_preta_1_2_50m.webp", badge:null },
 ];
 
 const CATEGORIES = [
-  { icon:"https://img.icons8.com/3d-fluency/94/lightning-bolt.png", name:"Elétrica" },
-  { icon:"https://img.icons8.com/3d-fluency/94/water.png", name:"Hidráulica" },
-  { icon:"https://img.icons8.com/3d-fluency/94/maintenance.png", name:"Ferramentas" },
-  { icon:"https://img.icons8.com/3d-fluency/94/paint-bucket.png", name:"Pintura" },
-  { icon:"https://img.icons8.com/3d-fluency/94/brick-wall.png", name:"Estrutura" },
-  { icon:"https://img.icons8.com/3d-fluency/94/floor-plan.png", name:"Pisos" },
-  { icon:"https://img.icons8.com/3d-fluency/94/home.png", name:"Cobertura" },
-  { icon:"https://img.icons8.com/3d-fluency/94/screw.png", name:"Fixação" },
-  { icon:"https://img.icons8.com/3d-fluency/94/door.png", name:"Esquadrias" },
+  { icon:"/cases/assets/icons/lightning-bolt.webp", name:"Elétrica" },
+  { icon:"/cases/assets/icons/water.webp", name:"Hidráulica" },
+  { icon:"/cases/assets/icons/maintenance.webp", name:"Ferramentas" },
+  { icon:"/cases/assets/icons/paint-bucket.webp", name:"Pintura" },
+  { icon:"/cases/assets/icons/brick-wall.webp", name:"Estrutura" },
+  { icon:"/cases/assets/icons/floor-plan.webp", name:"Pisos" },
+  { icon:"/cases/assets/icons/home.webp", name:"Cobertura" },
+  { icon:"/cases/assets/icons/screw.webp", name:"Fixação" },
+  { icon:"/cases/assets/icons/door.webp", name:"Esquadrias" },
 ];
 
 /* ── Componente principal ──────────────────────────────────────── */
@@ -375,7 +375,7 @@ export default function LatEmPreview() {
               {/* Left — image mockup */}
               <div style={{ position:"relative" }}>
                 <div style={{ borderRadius:"16px", height:"160px", overflow:"hidden" }}>
-                  <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80" alt="Depósito de materiais" style={{ width:"100%", height:"100%", objectFit:"cover" }} />
+                  <img src="/cases/assets/latem/deposito.webp" alt="Depósito de materiais" style={{ width:"100%", height:"100%", objectFit:"cover" }} />
                 </div>
                 <div style={{ position:"absolute", bottom:"10px", right:"10px", background:NAVY, padding:"8px 12px", borderRadius:"10px", zIndex:2, boxShadow:"0 4px 12px rgba(0,0,0,0.3)" }}>
                   <div style={{ fontSize:"22px", fontWeight:900, color:YELLOW, fontFamily:"'Barlow',sans-serif", lineHeight:1 }}>15+</div>
