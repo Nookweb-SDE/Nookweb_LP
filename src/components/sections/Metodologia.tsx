@@ -20,7 +20,7 @@ export function Metodologia() {
         <SectionHeader
           label={t('metodologia', 'label')}
           title={t('metodologia', 'title')}
-          description="Do no-code ao código nativo: React, Python, Java, Node.js e mais. Escolhemos a stack certa para cada projeto."
+          description="Código de verdade: React, Next.js, Node.js, Python, PostgreSQL e mais. Escolhemos a stack certa para cada projeto."
         />
         <div className="grid sm:grid-cols-2 gap-6">
           {features.map((f, i) => (
