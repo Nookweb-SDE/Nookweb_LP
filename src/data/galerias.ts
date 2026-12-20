@@ -8,7 +8,7 @@ export const GALERIAS: Record<string, GaleriaTelasProps> = {
   "saas-erp-telas": { slug: "erp-industrial", titulo: "ERP Industrial", dominio: "erp industrial", telas: ["Login", "Painel", "Produção", "Pedidos", "Expedição", "Motorista", "Galpão 3D"] },
   "ecommerce-blackice-telas": { slug: "blackice", titulo: "Black Ice", dominio: "", telas: ["Login", "Início", "Produto", "Carrinho"] },
   "site-revivaz": { slug: "revivaz", titulo: "Revivaz", dominio: "revivaz.vercel.app", aoVivo: "https://revivaz.vercel.app/", telas: ["Início", "Encontros", "Acolhimento", "Sua conta"] },
-  "saas-monosphera-dashboard": { slug: "monosphera-painel", titulo: "Monosphera", dominio: "painel administrativo", aparelho: "pc", telas: ["Dashboard global", "Planos e preços"] },
+  "saas-monosphera-dashboard": { slug: "monosphera-painel", titulo: "Monosphera", dominio: "painel administrativo", aparelho: "pc", telas: ["Planos e preços"] },
   "seguranca-telas": { slug: "seguranca", titulo: "Segurança e Pentest", dominio: "pentest · ambiente de teste", aparelho: "pc", telas: ["Painel de segurança", "Relatório em português", "Falha em detalhe"] },
   "ai-nookstudio-telas": { slug: "nookstudio", titulo: "NookStudio, a IDE própria do grupo Nookweb", dominio: "nookstudio · ide", aparelho: "pc", telas: ["Escritório de agentes", "Conselho e equipe"] },
   "saas-licitacao-telas": { slug: "licitacao", titulo: "Sistema de licitação", dominio: "licitacoes · sistema", aparelho: "pc", telas: ["Vitórias e lucro", "Itens ganhos", "Disputa"] },
