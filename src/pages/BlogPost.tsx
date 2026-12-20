@@ -11,7 +11,7 @@ const posts: Record<string, { title: string; body: string; date: string }> = {
   'vibe-coding-na-pratica': {
     title: 'Vibe Coding na prática',
     date: '2026-02-18',
-    body: 'IA + no-code + código em um fluxo só.\n\nUsamos ferramentas como Cursor, Bubble e Supabase para entregar em semanas o que levaria meses.',
+    body: 'IA + no-code + código em um fluxo só.\n\nUsamos ferramentas como Bubble e Supabase para entregar em semanas o que levaria meses.',
   },
 }
 

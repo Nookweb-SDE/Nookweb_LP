@@ -10,7 +10,7 @@ const PILLAR_DATA = [
     num: '01',
     title: 'IA Corporativa Local',
     items: [
-      'LLM rodando localmente com Ollama',
+      'Modelo de linguagem rodando no servidor da empresa',
       'Zero API externa para dados sensíveis',
       'Gestão de acesso por perfil interno',
       'Chat corporativo para toda equipe via intranet',

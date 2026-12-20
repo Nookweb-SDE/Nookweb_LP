@@ -73,8 +73,8 @@ export const CASES: CaseMenuItem[] = [
     title: "IA Corporativa Local",
     tagline: "On-premise · RAG · Self-service",
     result: "100%", resultLabel: "Processamento local",
-    desc: "IA generativa dentro da empresa: LLM local (Ollama), base de conhecimento própria com RAG, relatórios em português que viram SQL e dashboard. Privacidade e controle operacional totais.",
-    tags: ["Ollama", "RAG", "Supabase", "LangChain"],
+    desc: "IA generativa dentro da empresa: modelo de linguagem rodando no servidor da empresa, base de conhecimento própria com RAG, relatórios em português que viram SQL e dashboard. Privacidade e controle operacional totais.",
+    tags: ["On-premise", "RAG", "Supabase", "Docker"],
     visual: "ai-corporativa",
   },
   {

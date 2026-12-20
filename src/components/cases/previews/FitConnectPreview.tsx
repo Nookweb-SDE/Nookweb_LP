@@ -26,7 +26,7 @@ interface Project {
 
 function MobileManagerSection() {
   const [projects, setProjects] = useState<Project[]>([
-    { id: 1, name: "IronBox Academy — App de Check-in e Treinos", client: "IronBox Academy", status: "Em Desenvolvimento", progress: 65, stack: ["Flutter", "Firebase", "Maps"], validation: "Semana 3/4", deadline: "2024-05-20" },
+    { id: 1, name: "IronBox Academy: App de Check-in e Treinos", client: "IronBox Academy", status: "Em Desenvolvimento", progress: 65, stack: ["Flutter", "Firebase", "Maps"], validation: "Semana 3/4", deadline: "2024-05-20" },
   ]);
   const [modalOpen, setModalOpen] = useState(false);
   const [form, setForm] = useState({ name: "", client: "", stack: "", deadline: "" });
@@ -224,7 +224,7 @@ export function FitConnectPreview() {
         <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", minHeight: "140px", gap: "8px" }}>
           <img
             src="/hero-phones-mockup.webp"
-            alt="FitConnect — 3 telas do app"
+            alt="FitConnect, 3 telas do app"
             loading="lazy"
             style={{ maxWidth: "220px", width: "85%", height: "auto", objectFit: "contain" }}
           />
@@ -284,7 +284,7 @@ export function FitConnectPreview() {
         <blockquote style={{ fontSize: "10px", color: "rgba(255,255,255,0.9)", fontStyle: "italic", marginBottom: "8px" }}>
           "Check-in por geolocalização e lembretes de treino aumentaram a frequência em 40%. Os alunos adoram."
         </blockquote>
-        <div style={{ fontSize: "9px", color: "rgba(255,255,255,0.6)", marginBottom: "8px" }}>— Paulo Costa, IronBox Academy</div>
+        <div style={{ fontSize: "9px", color: "rgba(255,255,255,0.6)", marginBottom: "8px" }}>Paulo Costa, IronBox Academy</div>
         <button style={{
           padding: "6px 14px",
           background: ACCENT,

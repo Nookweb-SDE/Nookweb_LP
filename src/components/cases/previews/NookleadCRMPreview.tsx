@@ -42,7 +42,7 @@ type Screen = "dashboard" | "leads" | "pipeline" | "campanhas" | "vendas"
 
 /* ─── Dashboard mock data ──────────────────────────────────── */
 const MOCK_STATS = [
-  { label: "Buscas de Lea...",    value: "22",      change: "— 219.978 cré...", up: null,  icon: Search,      iconBg: C.blueBg,   iconColor: C.blue   },
+  { label: "Buscas de Lea...",    value: "22",      change: "219.978 cré...", up: null,  icon: Search,      iconBg: C.blueBg,   iconColor: C.blue   },
   { label: "Leads Qualific...",   value: "1",       change: "↘ -99.3% vs p...", up: false, icon: Users,       iconBg: C.blueBg,   iconColor: C.blue   },
   { label: "Vendas Fecha...",     value: "0",       change: "↘ -100.0% vs p...",up: false, icon: BarChart3,   iconBg: C.greenBg,  iconColor: C.green  },
   { label: "Taxa Conversão",      value: "0.0%",    change: "↘ -0.7pp vs p...", up: false, icon: TrendingDown,iconBg: C.amberBg,  iconColor: C.amber  },

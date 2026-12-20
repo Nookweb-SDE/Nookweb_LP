@@ -67,7 +67,7 @@ function useIsMobile() {
 /* ─── ANIMATED RESULT NUMBER ─────────────────── */
 function AnimResult({ value, label, active }: { value: string; label: string; active: boolean }) {
   const isMobile = useIsMobile()
-  const [displayed, setDisplayed] = useState("—")
+  const [displayed, setDisplayed] = useState("")
   const prev = useRef<string | null>(null)
 
   useEffect(() => {
@@ -105,7 +105,7 @@ function AnimResult({ value, label, active }: { value: string; label: string; ac
         letterSpacing:"-2px",
         transition:"color .6s ease, text-shadow .6s ease",
         fontVariantNumeric:"tabular-nums",
-      }}>{active ? displayed : "—"}</div>
+      }}>{active ? displayed : ""}</div>
       <div style={{
         fontFamily:"'Space Mono',monospace",
         fontSize:"9px",

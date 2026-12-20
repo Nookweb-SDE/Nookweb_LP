@@ -23,7 +23,7 @@ interface Project {
 
 function MobileManagerSectionSport() {
   const [projects, setProjects] = useState<Project[]>([
-    { id: 1, name: "SportConnect Pro — Comunidades e Eventos Esportivos", client: "SportConnect", status: "Em Desenvolvimento", progress: 72, stack: ["Flutter", "Firebase", "Maps"], validation: "Semana 3/4", deadline: "2024-06-10" },
+    { id: 1, name: "SportConnect Pro: Comunidades e Eventos Esportivos", client: "SportConnect", status: "Em Desenvolvimento", progress: 72, stack: ["Flutter", "Firebase", "Maps"], validation: "Semana 3/4", deadline: "2024-06-10" },
   ]);
   const [modalOpen, setModalOpen] = useState(false);
   const [form, setForm] = useState({ name: "", client: "", stack: "", deadline: "" });
@@ -363,7 +363,7 @@ export function SportConnectProPreview() {
         <blockquote style={{ fontSize: "10px", color: "rgba(255,255,255,0.9)", fontStyle: "italic", marginBottom: "8px" }}>
           "Em 6 semanas tivemos 12 mil usuários e +800 eventos criados. O engajamento nas comunidades é incrível."
         </blockquote>
-        <div style={{ fontSize: "9px", color: "rgba(255,255,255,0.6)", marginBottom: "8px" }}>— Carlos Mendes, SportConnect</div>
+        <div style={{ fontSize: "9px", color: "rgba(255,255,255,0.6)", marginBottom: "8px" }}>Carlos Mendes, SportConnect</div>
         <button style={{
           padding: "6px 14px", background: YELLOW, color: "#1e3a8a", border: "none",
           borderRadius: "999px", fontSize: "10px", fontWeight: 700,
