@@ -34,6 +34,20 @@ export default defineConfig({
     }),
   ],
   resolve: { alias: { '@': path.resolve(__dirname, './src') } },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id: string) {
+          if (!id.includes('node_modules')) return undefined
+          if (/node_modules\/(react|react-dom|react-router|react-router-dom|scheduler)\//.test(id)) return 'react'
+          if (id.includes('framer-motion') || id.includes('motion-dom') || id.includes('motion-utils')) return 'framer-motion'
+          if (id.includes('@paper-design')) return 'shaders'
+          if (/node_modules\/(react-markdown|remark|rehype|micromark|mdast|hast|unified|unist|vfile|property-information|space-separated-tokens|comma-separated-tokens|decode-named-character-reference|character-entities|trim-lines|bail|is-plain-obj|trough|devlop|html-url-attributes|estree-util)/.test(id)) return 'markdown'
+          return undefined
+        },
+      },
+    },
+  },
   server: {
     port: 5174,
     open: true,
