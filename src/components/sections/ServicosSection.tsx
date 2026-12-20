@@ -480,6 +480,7 @@ export function ServicosSection() {
             }}
           >
             <div
+              className="serv-glow-blur"
               style={{
                 position: 'absolute',
                 top: '50%',

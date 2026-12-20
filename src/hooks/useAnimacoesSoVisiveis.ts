@@ -14,12 +14,20 @@ export function useAnimacoesSoVisiveis(raiz: React.RefObject<HTMLElement>) {
       if (paradores.has(sec)) return;
       paradores.set(sec, observarVisivel(sec, "100px", visivel => sec.classList.toggle("fora-da-tela", !visivel)));
     };
-    const varrer = () => el.querySelectorAll("section").forEach(registrar);
+    const varrer = () => {
+      el.querySelectorAll("section").forEach(registrar);
+      paradores.forEach((parar, sec) => {
+        if (!sec.isConnected) { parar(); paradores.delete(sec); }
+      });
+    };
     varrer();
-    const mo = new MutationObserver(varrer);
+    /* uma varredura por quadro, nao uma por mutacao */
+    let raf = 0;
+    const mo = new MutationObserver(() => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; varrer(); }); });
     mo.observe(el, { childList: true, subtree: true });
     return () => {
       mo.disconnect();
+      cancelAnimationFrame(raf);
       paradores.forEach(p => p());
     };
   }, [raiz]);

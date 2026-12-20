@@ -811,8 +811,8 @@ video {
   [style*="rocketSpin"], [style*="lightningSpin"], [style*="starSpin"],
   [style*="rotateCube"], [style*="rotateGem"], [style*="rotatePrism"], [style*="rotateRing"], [style*="rotateSphere"],
   [style*="pulseGlow"] { animation: none !important; }
-  [style*="blur(35px)"] { filter: none !important; }
-  [style*="blur(64px)"] {
+  .serv-glow-blur { filter: none !important; }
+  .depo-glow-blur {
     filter: none !important;
     -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 70%);
     mask-image: radial-gradient(circle, #000 0%, transparent 70%);

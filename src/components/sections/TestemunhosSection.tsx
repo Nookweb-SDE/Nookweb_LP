@@ -181,7 +181,7 @@ export function TestemunhosSection() {
       }}
     >
       {/* blob decorativo — igual ao iz.ai mas com orange */}
-      <div aria-hidden="true" style={{
+      <div aria-hidden="true" className="depo-glow-blur" style={{
         pointerEvents: 'none',
         position: 'absolute',
         left: -128, top: -128,

@@ -3,7 +3,8 @@ import { Link, useLocation } from 'react-router-dom'
 import { LiquidMetalButton } from '@/components/ui/LiquidMetalButton'
 import { useI18n, LANGUAGE_OPTIONS } from '@/lib/i18n'
 
-const NavbarMenuMovel = lazy(() => import('./NavbarMenuMovel'))
+const carregarMenu = () => import('./NavbarMenuMovel')
+const NavbarMenuMovel = lazy(carregarMenu)
 
 const SCROLL_THRESHOLD = 80
 const HEADER_HEIGHT = 64
@@ -14,6 +15,14 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [menuJaAbriu, setMenuJaAbriu] = useState(false)
   useEffect(() => { if (mobileOpen) setMenuJaAbriu(true) }, [mobileOpen])
+  /* O chunk do menu baixa quando o navegador esta ocioso: o 1o toque ja encontra o painel pronto */
+  useEffect(() => {
+    const temOcioso = typeof window.requestIdleCallback === 'function'
+    const id = temOcioso
+      ? window.requestIdleCallback(() => { void carregarMenu() }, { timeout: 4000 })
+      : window.setTimeout(() => { void carregarMenu() }, 2500)
+    return () => { if (temOcioso) window.cancelIdleCallback(id); else clearTimeout(id) }
+  }, [])
   const [langOpen, setLangOpen] = useState(false)
   const { pathname } = useLocation()
   const { lang, setLang, t } = useI18n()
@@ -146,6 +155,7 @@ export function Navbar() {
           className={`md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg font-sans transition-colors duration-300 ${
             textLight ? 'text-white hover:bg-white/10' : 'text-heavy hover:bg-heavy/5'
           }`}
+          onPointerDown={() => { void carregarMenu() }}
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
           aria-expanded={mobileOpen}
@@ -166,7 +176,7 @@ export function Navbar() {
       </nav>
 
       {menuJaAbriu && (
-        <Suspense fallback={null}>
+        <Suspense fallback={mobileOpen ? <div className="md:hidden" style={{ minHeight: 320 }} aria-hidden="true" /> : null}>
           <NavbarMenuMovel
             open={mobileOpen}
             textLight={textLight}

@@ -17,6 +17,9 @@ export function controlarShader(
   let geracao = 0;
   const desligar = () => {
     geracao++;
+    /* libera o contexto na hora (o limite do navegador e de uns 8 a 16 contextos vivos) */
+    const gl = (el.querySelector("canvas") as HTMLCanvasElement | null)?.getContext("webgl2") ?? (el.querySelector("canvas") as HTMLCanvasElement | null)?.getContext("webgl");
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
     ref.current?.dispose?.();
     ref.current = null;
   };

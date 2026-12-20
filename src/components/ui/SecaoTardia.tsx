@@ -9,6 +9,8 @@ interface Props {
   /** Mantem a faixa escura para a barra de navegacao enquanto a secao nao existe. */
   escura?: boolean;
   margem?: string;
+  /** Monta ja na primeira renderizacao (paginas curtas, onde a reserva ficaria visivel). */
+  imediata?: boolean;
   children: ReactNode;
 }
 
@@ -52,17 +54,18 @@ function usarPaginaPronta(): boolean {
 }
 
 /** Monta os filhos (normalmente um componente React.lazy) so quando a area chega perto da tela. */
-export function SecaoTardia({ minHeight, id, escura, margem = "600px", children }: Props) {
+export function SecaoTardia({ minHeight, id, escura, margem = "600px", imediata, children }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const visivel = useVisivel(ref, margem);
   const pronta = usarPaginaPronta();
   const [montada, setMontada] = useState(
-    () => typeof window !== "undefined" && !!id && window.location.hash === `#${id}`,
+    () => !!imediata || (typeof window !== "undefined" && !!id && window.location.hash === `#${id}`),
   );
   useEffect(() => {
     if (!visivel || !pronta) return;
     return naFila(() => setMontada(true));
   }, [visivel, pronta]);
+  useEffect(() => { if (imediata) setMontada(true); }, [imediata]);
   useEffect(() => {
     if (!id) return;
     const aoMudarHash = () => { if (window.location.hash === `#${id}`) setMontada(true); };
@@ -90,14 +93,20 @@ export function SecaoTardia({ minHeight, id, escura, margem = "600px", children 
   );
 }
 
-/** Depois que a secao carrega, se o endereco aponta para ela (#cases), reposiciona: o espaco reservado tinha altura estimada. */
+/** Depois que a secao carrega, se o endereco aponta para ela (#cases), reposiciona: o espaco reservado tinha altura estimada.
+    Repete enquanto as secoes acima montam, e para de vez no primeiro gesto do visitante (roda, toque, teclado). */
 function IrParaHash({ id }: { id: string }) {
   useEffect(() => {
     if (window.location.hash !== `#${id}`) return;
-    const ir = () => document.getElementById(id)?.scrollIntoView({ block: "start" });
+    let ativo = true;
+    const parar = () => { ativo = false; limpar(); };
+    const ir = () => { if (ativo) document.getElementById(id)?.scrollIntoView({ block: "start" }); };
+    const eventos = ["wheel", "touchstart", "keydown", "mousedown"] as const;
+    const limpar = () => eventos.forEach(e => window.removeEventListener(e, parar));
+    eventos.forEach(e => window.addEventListener(e, parar, { passive: true }));
     ir();
-    const t = setTimeout(ir, 400);
-    return () => clearTimeout(t);
+    const ts = [400, 1500, 3000].map(ms => setTimeout(ir, ms));
+    return () => { ativo = false; limpar(); ts.forEach(clearTimeout); };
   }, [id]);
   return null;
 }

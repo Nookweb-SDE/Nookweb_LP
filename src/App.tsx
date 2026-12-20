@@ -52,7 +52,7 @@ export default function App() {
         </Routes>
         </Suspense>
       </div>
-      {!isSuperAdminPreview && <SecaoTardia minHeight={[900, 600]} margem="300px"><Footer /></SecaoTardia>}
+      {!isSuperAdminPreview && <SecaoTardia minHeight={[900, 600]} margem="300px" imediata={!isHome}><Footer /></SecaoTardia>}
     </>
   )
 }
