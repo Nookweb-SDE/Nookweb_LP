@@ -32,6 +32,14 @@ services:
         - traefik.http.routers.nookweb-lp.entrypoints=websecure
         - traefik.http.routers.nookweb-lp.tls.certresolver=le
         - traefik.http.routers.nookweb-lp.priority=1
+        - "traefik.http.routers.nookweb-lp-www.rule=Host(`www.nookweb.com.br`)"
+        - traefik.http.routers.nookweb-lp-www.entrypoints=websecure
+        - traefik.http.routers.nookweb-lp-www.tls.certresolver=le
+        - traefik.http.routers.nookweb-lp-www.priority=2
+        - traefik.http.routers.nookweb-lp-www.middlewares=nookweb-www-para-raiz
+        - "traefik.http.middlewares.nookweb-www-para-raiz.redirectregex.regex=^https?://www\\.nookweb\\.com\\.br/(.*)"
+        - "traefik.http.middlewares.nookweb-www-para-raiz.redirectregex.replacement=https://nookweb.com.br/$${1}"
+        - traefik.http.middlewares.nookweb-www-para-raiz.redirectregex.permanent=true
         - traefik.http.services.nookweb-lp.loadbalancer.server.port=80
 
   # ── Orçamento ──
