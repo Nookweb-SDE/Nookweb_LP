@@ -29,7 +29,7 @@ export default function App() {
   return (
     <>
       <Helmet>
-        <title>Nookweb — Holding Digital | Sistema Certo, Na Hora Certa</title>
+        <title>Nookweb · Holding Digital | Sistema Certo, Na Hora Certa</title>
         <meta name="description" content="Apps inteligentes até 90% mais barato e 10x mais rápido. Sites, E-commerce, SaaS, ERP, IA." />
       </Helmet>
       {!isSuperAdminPreview && <Navbar />}

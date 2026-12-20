@@ -28,7 +28,7 @@ export default function NavbarMenuMovel({ open, textLight, fechar }: Props) {
                 { to: '/cases',    key: 'cases'    },
                 { to: '/sobre',    key: 'sobre'    },
                 { to: '/blog',     key: 'blog'     },
-                { to: '/contato',  key: 'contato'  },
+                { to: '/contato#formulario',  key: 'contato'  },
               ] as const).map((link) => (
                 <Link
                   key={link.to}
