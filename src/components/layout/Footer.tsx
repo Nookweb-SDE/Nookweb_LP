@@ -78,7 +78,7 @@ export function Footer() {
       <div
         className="footer-cta-block"
         style={{
-          maxWidth: '1280px',
+          maxWidth: "calc(1280px * var(--k))",
           margin: '0 auto',
           padding: '40px 16px 32px',
           textAlign: 'center',
@@ -217,7 +217,7 @@ export function Footer() {
 
       {/* ── Grid: Logo | Nav | Contato ── */}
       <div
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 lg:gap-12 max-w-[1280px] mx-auto px-4 sm:px-6 pb-8 sm:pb-12 pt-10 sm:pt-16"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 lg:gap-12 max-w-[calc(1280px*var(--k))] mx-auto px-4 sm:px-6 pb-8 sm:pb-12 pt-10 sm:pt-16"
         style={{ borderTop: `1px solid ${P.border}` }}
       >
         {/* Col 1: Logo + desc */}
@@ -385,7 +385,7 @@ export function Footer() {
           padding: '20px 16px 24px',
         }}
       >
-        <div className="max-w-[1280px] mx-auto flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 text-center sm:text-left px-4 sm:px-6">
+        <div className="max-w-[calc(1280px*var(--k))] mx-auto flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 text-center sm:text-left px-4 sm:px-6">
           <p
             style={{
               fontSize: '12px',

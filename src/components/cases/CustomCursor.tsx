@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react"
-import { cn } from "@/lib/utils"
+import { cn, zoomDaPagina } from "@/lib/utils"
 import { usaMovimentoLeve } from "@/hooks/usaMovimentoLeve"
 
 interface CustomCursorProps {
@@ -19,7 +19,8 @@ function CursorAtivo({ isActive }: CustomCursorProps) {
 
   useEffect(() => {
     const updatePosition = (e: MouseEvent) => {
-      positionRef.current = { x: e.clientX, y: e.clientY }
+      const z = zoomDaPagina()
+      positionRef.current = { x: e.clientX / z, y: e.clientY / z }
 
       if (rafRef.current) return
 

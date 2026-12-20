@@ -4,6 +4,7 @@
    ══════════════════════════════════════════════════════════════════ */
 
 import { useState, useEffect, useRef } from "react";
+import { zoomDaPagina } from "@/lib/utils";
 import {
   Star, Download, Search, Heart, ArrowRight, ChevronLeft, ChevronRight,
   Clock, MessageCircle, Smartphone, Video, Sparkles, Brain,
@@ -71,7 +72,7 @@ function HeroCanvas({ heroLines, heroIdx, openAgendar }: { heroLines: string[]; 
     const resize = () => {
       const rect = canvas.parentElement!.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = rect.width; h = rect.height;
+      w = rect.width / zoomDaPagina(); h = rect.height / zoomDaPagina();
       canvas.width = w * dpr; canvas.height = h * dpr;
       canvas.style.width = w + "px"; canvas.style.height = h + "px";
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -87,7 +88,7 @@ function HeroCanvas({ heroLines, heroIdx, openAgendar }: { heroLines: string[]; 
     let t = 0;
     const animate = () => {
       const rect = canvas.parentElement!.getBoundingClientRect();
-      if (Math.abs(rect.width - w) > 2 || Math.abs(rect.height - h) > 2) resize();
+      if (Math.abs(rect.width / zoomDaPagina() - w) > 2 || Math.abs(rect.height / zoomDaPagina() - h) > 2) resize();
       ctx.clearRect(0, 0, w, h);
 
       // BG gradient

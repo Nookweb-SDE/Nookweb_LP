@@ -304,7 +304,7 @@ export function ServicosSection() {
     <section
       ref={containerRef}
       onMouseMove={onMouseMove}
-      style={{ fontFamily: "'DM Sans',sans-serif", background: P.surface, minHeight: '100vh', position: 'relative', overflow: 'hidden' }}
+      style={{ fontFamily: "'DM Sans',sans-serif", background: P.surface, minHeight: 'var(--vh)', position: 'relative', overflow: 'hidden' }}
     >
       <style>{`
         @keyframes revealUp   { from{opacity:0;transform:translateY(36px)} to{opacity:1;transform:translateY(0)} }
@@ -445,7 +445,7 @@ export function ServicosSection() {
         <StackMarquee variant="light" />
       </div>
 
-      <div style={{ display: 'flex', maxWidth: 1180, margin: '0 auto', padding: '0 36px 48px', gap: 56, position: 'relative', zIndex: 2, minHeight: 520, flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', maxWidth: 'calc(1180px * var(--k))', margin: '0 auto', padding: '0 36px 48px', gap: 56, position: 'relative', zIndex: 2, minHeight: 520, flexWrap: 'wrap' }}>
         <div style={{ flex: '1 1 50%', minWidth: 300 }}>
           {SERVICES.map((s, i) => (
             <div key={s.id} style={{ opacity: entered ? 1 : 0, animation: entered ? `revealUp .6s cubic-bezier(.23,1,.32,1) ${0.85 + i * 0.09}s both` : 'none' }}>

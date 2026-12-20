@@ -17,6 +17,18 @@
   --font-mono: 'Space Mono', monospace;
 }
 
+/* Escala por tamanho de tela (monitores grandes).
+   --z: zoom da pagina (so a partir de 2400px de largura; o conteudo ganha tamanho em vez de ficar minusculo).
+   --k: fator dos containers (cresce a partir de 1536px). --vh/--dvh: altura da janela em px de layout (vh puro seria multiplicado pelo zoom). */
+:root { --z: 1; --k: 1; }
+@media (min-width: 1536px) { :root { --k: 1.125; } }
+@media (min-width: 1920px) { :root { --k: 1.25; } }
+@media (min-width: 2400px) and (min-height: 1100px) { :root { --z: 1.33; --k: 1.25; } }
+@media (min-width: 3200px) and (min-height: 1300px) { :root { --z: 1.75; --k: 1.3; } }
+@media (min-width: 3700px) and (min-height: 1900px) { :root { --z: 2; --k: 1.3; } }
+:root { --vh: calc(100vh / var(--z)); --dvh: calc(100dvh / var(--z)); }
+html { zoom: var(--z); }
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html {
   scroll-behavior: smooth;
@@ -28,8 +40,8 @@ body {
   background: var(--surface-main);
   color: var(--heavy);
   -webkit-font-smoothing: antialiased;
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: var(--vh);
+  min-height: var(--dvh);
   overflow-x: hidden;
 }
 

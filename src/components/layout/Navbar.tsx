@@ -78,7 +78,7 @@ export function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,box-shadow] duration-500 ease-out navbar-safe-top ${headerBg}`}
     >
-      <nav className="max-w-7xl mx-auto w-full px-4 sm:px-7 lg:px-10 h-16 sm:h-[72px] flex items-center justify-between gap-3">
+      <nav className="max-w-[calc(80rem*var(--k))] mx-auto w-full px-4 sm:px-7 lg:px-10 h-16 sm:h-[72px] flex items-center justify-between gap-3">
         <Link
           to="/"
           aria-label="NookWeb, página inicial"
@@ -94,7 +94,7 @@ export function Navbar() {
           </span>
         </Link>
 
-        <div className="hidden md:flex items-center gap-5 lg:gap-7 h-full">
+        <div className="hidden lg:flex items-center gap-5 lg:gap-7 h-full">
           {([
             { to: '/servicos', key: 'servicos' },
             { to: '/cases',    key: 'cases'    },
@@ -160,7 +160,7 @@ export function Navbar() {
         </div>
 
         <button
-          className={`md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg font-sans transition-colors duration-300 ${
+          className={`lg:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg font-sans transition-colors duration-300 ${
             textLight ? 'text-white hover:bg-white/10' : 'text-heavy hover:bg-heavy/5'
           }`}
           onPointerDown={() => { void carregarMenu() }}
@@ -184,7 +184,7 @@ export function Navbar() {
       </nav>
 
       {menuJaAbriu && (
-        <Suspense fallback={mobileOpen ? <div className="md:hidden" style={{ minHeight: 320 }} aria-hidden="true" /> : null}>
+        <Suspense fallback={mobileOpen ? <div className="lg:hidden" style={{ minHeight: 320 }} aria-hidden="true" /> : null}>
           <NavbarMenuMovel
             open={mobileOpen}
             textLight={textLight}

@@ -215,7 +215,7 @@ export function TestemunhosSection() {
       }} />
 
       {/* ── container max-w-5xl ── */}
-      <div style={{ position: 'relative', margin: '0 auto', maxWidth: 960, padding: '0 24px' }}>
+      <div style={{ position: 'relative', margin: '0 auto', maxWidth: 'calc(960px * var(--k))', padding: '0 24px' }}>
 
         {/* label row */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -405,7 +405,7 @@ export function TestemunhosSection() {
         padding: '56px 24px',
       }}>
         <div style={{
-          maxWidth: 960, margin: '0 auto',
+          maxWidth: 'calc(960px * var(--k))', margin: '0 auto',
           display: 'grid', gridTemplateColumns: '1fr 1fr',
           gap: 60, alignItems: 'start',
         }}>

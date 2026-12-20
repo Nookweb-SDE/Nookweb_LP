@@ -278,7 +278,7 @@ function Card({ card }: { card: CardData }) {
         position: 'relative',
         overflow: 'hidden',
         flex: '1 1 280px',
-        maxWidth: '360px',
+        maxWidth: 'calc(360px * var(--k))',
         background: hov ? `linear-gradient(145deg,#222224,${P.metalDark})` : P.metalDark,
         border: `1px solid ${hov ? P.orange + '55' : P.silverB}`,
         borderRadius: '20px',

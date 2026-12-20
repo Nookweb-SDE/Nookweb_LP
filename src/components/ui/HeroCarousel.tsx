@@ -3,6 +3,7 @@
 import { useRef, useEffect } from 'react'
 import { HERO_CAROUSEL_ITEMS } from '@/data/heroCarousel'
 import { observarVisivel } from '@/hooks/useVisivel'
+import { zoomDaPagina } from '@/lib/utils'
 
 const VERTICAL_RATIO = 1.9
 const RADIUS_BOOST = 0.75
@@ -29,7 +30,7 @@ export function HeroCarousel() {
     function recalcRadius() {
       if (!track) return
       const rect = track.getBoundingClientRect()
-      const size = Math.min(rect.width, rect.height)
+      const size = Math.min(rect.width, rect.height) / zoomDaPagina()
       radiusX = size * 0.24 * RADIUS_BOOST
       radiusY = radiusX * VERTICAL_RATIO
     }

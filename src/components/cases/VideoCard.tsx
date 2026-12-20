@@ -36,7 +36,7 @@ export function VideoCard({ project, isHovered, onHoverChange }: VideoCardProps)
         "group relative rounded-[2.5rem] overflow-hidden",
         "cursor-none",
         "transition-all duration-[800ms] ease-[cubic-bezier(0.4,0,0.2,1)]",
-        "h-[70vh] min-h-[400px] max-h-[600px] min-w-[120px] md:min-w-[180px]",
+        "h-[calc(var(--vh)*0.7)] min-h-[400px] max-h-[600px] min-w-[120px] md:min-w-[180px]",
         isHovered ? "flex-[2] shadow-2xl shadow-white/10" : "flex-[0.8] opacity-90",
       )}
       onMouseEnter={() => onHoverChange(true)}

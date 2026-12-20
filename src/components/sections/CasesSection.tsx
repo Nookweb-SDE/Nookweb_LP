@@ -219,7 +219,7 @@ export function CasesSection() {
 
       /* Palco dos prints e sites: usa a altura da janela (menos o menu, a faixa de texto do card e a margem), sem rolagem interna */
       @media (min-width: 1024px) {
-        :root { --cases-area: clamp(440px, calc(100vh - 322px), 700px); }
+        :root { --cases-area: clamp(440px, calc(var(--vh) - 322px), 860px); }
         .case-preview-scroll.case-preview-galeria { height: var(--cases-area) !important; overflow: hidden !important; }
       }
       @media (min-width: 1024px) {
@@ -282,7 +282,7 @@ export function CasesSection() {
         position:"relative",
         overflow:"hidden",
         fontFamily:"'DM Sans',sans-serif",
-        minHeight:"100vh",
+        minHeight:"var(--vh)",
         display:"flex",
         flexDirection:"column",
         justifyContent:"center",

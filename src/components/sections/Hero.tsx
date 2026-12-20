@@ -1,13 +1,26 @@
 import { HeroCarousel } from '@/components/ui/HeroCarousel'
 import { useI18n } from '@/lib/i18n'
 
+/* Quatro copias: cada metade do trilho (que anda -50%) tem de cobrir a tela inteira, mesmo em 4K sem zoom */
+const FAIXA = [
+  'Sites de Alto Impacto',
+  'Aplicativos Mobile',
+  'Plataformas SaaS',
+  'BaaS & Infraestrutura',
+  'Automações N8N',
+  'Pentest e Vulnerabilidades',
+  'UI/UX Design',
+  'Segurança Cibernética',
+  'Low-code',
+]
+
 export function Hero() {
   const { t, tArr } = useI18n()
   const words = tArr('hero', 'words')
   return (
     <section
       data-dark-section
-      className="relative min-h-screen min-h-[100dvh] flex flex-col overflow-hidden pb-20 sm:pb-24 md:pb-32 bg-hero-dark"
+      className="relative min-h-[var(--vh)] min-h-[var(--dvh)] flex flex-col overflow-hidden pb-20 sm:pb-24 md:pb-32 bg-hero-dark"
       style={{ paddingTop: 'clamp(48px, 12vw, 56px)' }}
     >
       <div
@@ -17,7 +30,7 @@ export function Hero() {
         }}
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-3 sm:px-6 lg:px-8 flex flex-col items-stretch min-h-[calc(100vh-64px)] min-h-[calc(100dvh-64px)] pb-4">
+      <div className="relative z-10 max-w-[calc(80rem*var(--k))] mx-auto w-full px-3 sm:px-6 lg:px-8 flex flex-col items-stretch min-h-[calc(var(--vh)-64px)] min-h-[calc(var(--dvh)-64px)] pb-4">
         <div className="hero-layout flex flex-col min-h-0 items-start">
           <div className="hero-left w-full">
             <div className="mb-4" style={{ animation: 'hero-fade .6s ease both' }}>
@@ -37,7 +50,7 @@ export function Hero() {
                 {words.map((word, i) => (
                   <span
                     key={word}
-                    className="block font-serif text-4xl sm:text-5xl lg:text-[4rem] font-normal leading-[0.9] tracking-tight overflow-hidden"
+                    className="block font-serif text-4xl sm:text-5xl lg:text-[4rem] 2xl:text-[calc(4rem*var(--k))] font-normal leading-[0.9] tracking-tight overflow-hidden"
                     style={
                       i === 2
                         ? {
@@ -69,7 +82,7 @@ export function Hero() {
                 className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6"
                 style={{ animation: 'hero-fade .6s ease .6s both' }}
               >
-                <p className="font-sans text-base text-white/50 leading-relaxed max-w-[420px]">
+                <p className="font-sans text-base text-white/50 leading-relaxed max-w-[calc(420px*var(--k))]">
                   {t('hero', 'sub')}
                 </p>
               </div>
@@ -86,28 +99,7 @@ export function Hero() {
           style={{ animation: 'hero-fade .3s ease 1s both' }}
         >
           <div className="flex gap-0 w-max animate-marquee-hero">
-            {[
-              'Sites de Alto Impacto',
-              'Aplicativos Mobile',
-              'Plataformas SaaS',
-              'BaaS & Infraestrutura',
-              'Automações N8N',
-              'Pentest e Vulnerabilidades',
-              'UI/UX Design',
-              'Segurança Cibernética',
-              'Low-code',
-            ]
-              .concat([
-                'Sites de Alto Impacto',
-                'Aplicativos Mobile',
-                'Plataformas SaaS',
-                'BaaS & Infraestrutura',
-                'Automações N8N',
-                'Pentest e Vulnerabilidades',
-                'UI/UX Design',
-                'Segurança Cibernética',
-                'Low-code',
-              ])
+            {[...FAIXA, ...FAIXA, ...FAIXA, ...FAIXA]
               .map((item, i) => (
                 <div
                   key={`${item}-${i}`}

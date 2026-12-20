@@ -20,7 +20,7 @@ export default function NavbarMenuMovel({ open, textLight, fechar }: Props) {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className={`md:hidden border-t ${textLight ? 'bg-heavy border-white/10' : 'bg-pure border-heavy/5'}`}
+            className={`lg:hidden border-t ${textLight ? 'bg-heavy border-white/10' : 'bg-pure border-heavy/5'}`}
           >
             <div className="px-4 py-4 flex flex-col gap-1 font-sans">
               {([

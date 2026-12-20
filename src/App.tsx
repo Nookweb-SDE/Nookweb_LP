@@ -24,7 +24,7 @@ export default function App() {
   const location = useLocation()
   const isSuperAdminPreview = location.pathname.startsWith('/superadmin-preview')
   const isHome = location.pathname === '/'
-  const mainClass = `min-h-screen min-h-[100dvh] flex flex-col${isHome ? '' : ' main-safe-top'}`
+  const mainClass = `min-h-[var(--vh)] min-h-[var(--dvh)] flex flex-col${isHome ? '' : ' main-safe-top'}`
 
   return (
     <>
