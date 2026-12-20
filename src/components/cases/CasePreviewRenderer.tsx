@@ -4,33 +4,34 @@
    e renderiza o template correto com os dados corretos
 ═══════════════════════════════════════════════ */
 
+import { lazy, Suspense } from "react";
 import { CASE_PREVIEWS } from "@/data/casePreviews";
-import { LandingPreview } from "./previews/LandingPreview";
-import NookLeadPreview from "./previews/NookLeadPreview";
-import LatEmPreview from "./previews/LatEmPreview";
-import ContPixPreview from "./previews/ContPixPreview";
-import NookpetPreview from "./previews/NookpetPreview";
-import { FoodieWagonPreview } from "./previews/FoodieWagonPreview";
-import { MinimalAnimatedHeroPreview } from "./previews/MinimalAnimatedHeroPreview";
-import { AppPreview } from "./previews/AppPreview";
-import { FitConnectPreview } from "./previews/FitConnectPreview";
-import { SportConnectProPreview } from "./previews/SportConnectProPreview";
-import { DashboardPreview } from "./previews/DashboardPreview";
-import { DesignShowcasePreview } from "./previews/DesignShowcasePreview";
+import { GALERIAS } from "@/data/galerias";
+const LandingPreview = lazy(() => import("./previews/LandingPreview").then(m => ({ default: m.LandingPreview })))
+const NookLeadPreview = lazy(() => import("./previews/NookLeadPreview"))
+const LatEmPreview = lazy(() => import("./previews/LatEmPreview"))
+const ContPixPreview = lazy(() => import("./previews/ContPixPreview"))
+const NookpetPreview = lazy(() => import("./previews/NookpetPreview"))
+const FoodieWagonPreview = lazy(() => import("./previews/FoodieWagonPreview").then(m => ({ default: m.FoodieWagonPreview })))
+const MinimalAnimatedHeroPreview = lazy(() => import("./previews/MinimalAnimatedHeroPreview").then(m => ({ default: m.MinimalAnimatedHeroPreview })))
+const AppPreview = lazy(() => import("./previews/AppPreview").then(m => ({ default: m.AppPreview })))
+const FitConnectPreview = lazy(() => import("./previews/FitConnectPreview").then(m => ({ default: m.FitConnectPreview })))
+const SportConnectProPreview = lazy(() => import("./previews/SportConnectProPreview").then(m => ({ default: m.SportConnectProPreview })))
+const DashboardPreview = lazy(() => import("./previews/DashboardPreview").then(m => ({ default: m.DashboardPreview })))
+const DesignShowcasePreview = lazy(() => import("./previews/DesignShowcasePreview").then(m => ({ default: m.DesignShowcasePreview })))
 
 // Verticals 03–08 custom previews
-import NookleadCRMPreview from "./previews/NookleadCRMPreview";
-import MetricFlowPreview from "./previews/MetricFlowPreview";
-import EmplyPreview from "./previews/EmplyPreview";
-import PayGuardPreview from "./previews/PayGuardPreview";
-import VaultAPIPreview from "./previews/VaultAPIPreview";
-import HealthBridgePreview from "./previews/HealthBridgePreview";
-import EduFlowPreview from "./previews/EduFlowPreview";
-import SmartDeskPreview from "./previews/SmartDeskPreview";
-import InsightAIPreview from "./previews/InsightAIPreview";
-import IACorporativaPreview from "./previews/IACorporativaPreview";
-import GaleriaTelasPreview from "./previews/GaleriaTelasPreview";
-import { GALERIAS } from "@/data/galerias";
+const NookleadCRMPreview = lazy(() => import("./previews/NookleadCRMPreview"))
+const MetricFlowPreview = lazy(() => import("./previews/MetricFlowPreview"))
+const EmplyPreview = lazy(() => import("./previews/EmplyPreview"))
+const PayGuardPreview = lazy(() => import("./previews/PayGuardPreview"))
+const VaultAPIPreview = lazy(() => import("./previews/VaultAPIPreview"))
+const HealthBridgePreview = lazy(() => import("./previews/HealthBridgePreview"))
+const EduFlowPreview = lazy(() => import("./previews/EduFlowPreview"))
+const SmartDeskPreview = lazy(() => import("./previews/SmartDeskPreview"))
+const InsightAIPreview = lazy(() => import("./previews/InsightAIPreview"))
+const IACorporativaPreview = lazy(() => import("./previews/IACorporativaPreview"))
+const GaleriaTelasPreview = lazy(() => import("./previews/GaleriaTelasPreview"))
 
 
 
@@ -39,7 +40,16 @@ interface Props {
   variant: number;    // 0 ou 1
 }
 
-export function CasePreviewRenderer({ caseType, variant }: Props) {
+/* Cada preview e um chunk: so baixa o que o visitante abre */
+export function CasePreviewRenderer(props: Props) {
+  return (
+    <Suspense fallback={<div style={{ minHeight: 240 }} aria-busy="true" />}>
+      <Preview {...props} />
+    </Suspense>
+  );
+}
+
+function Preview({ caseType, variant }: Props) {
   const cases = CASE_PREVIEWS[caseType];
   if (!cases) return null;
 

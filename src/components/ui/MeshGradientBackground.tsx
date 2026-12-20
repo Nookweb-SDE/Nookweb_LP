@@ -1,6 +1,13 @@
 'use client'
 
-import { MeshGradient } from '@paper-design/shaders-react'
+import { lazy, Suspense, useRef } from 'react'
+import { useVisivel } from '@/hooks/useVisivel'
+import { usaMovimentoLeve } from '@/hooks/usaMovimentoLeve'
+
+/* O WebGL so entra no desktop: o chunk dos shaders nem baixa no celular */
+const MeshGradient = lazy(() =>
+  import('@paper-design/shaders-react').then((m) => ({ default: m.MeshGradient })),
+)
 
 interface MeshGradientBackgroundProps {
   speed?: number
@@ -8,24 +15,46 @@ interface MeshGradientBackgroundProps {
   className?: string
 }
 
+const CORES = ['#000000', '#1a1a1a', '#333333', '#ffffff']
+
 export function MeshGradientBackground({
   speed = 1.0,
   staticMode = false,
   className = '',
 }: MeshGradientBackgroundProps) {
-  const pulseClass = staticMode ? '' : 'animate-pulse'
-  const overlayStyle = staticMode ? undefined : (dur: number, delay = 0) => ({
+  const ref = useRef<HTMLDivElement>(null)
+  const visivel = useVisivel(ref, '200px')
+  /* celular, toque ou "reduzir movimento": imagem fixa com o mesmo visual */
+  const leve = usaMovimentoLeve()
+  const parado = staticMode || leve
+
+  const pulseClass = parado ? '' : 'animate-pulse'
+  const overlayStyle = parado ? undefined : (dur: number, delay = 0) => ({
     animationDuration: `${dur}s`,
     ...(delay ? { animationDelay: `${delay}s` } : {}),
   })
 
   return (
     <>
-      <MeshGradient
-        className={`w-full h-full absolute inset-0 ${className}`.trim()}
-        colors={['#000000', '#1a1a1a', '#333333', '#ffffff']}
-        speed={staticMode ? 0 : speed}
-      />
+      <div ref={ref} className="absolute inset-0 overflow-hidden" aria-hidden="true">
+        <img
+          src="/stats-fundo.webp"
+          alt=""
+          width={1440}
+          height={900}
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        {!leve && (
+          <Suspense fallback={null}>
+            <MeshGradient
+              className={`w-full h-full absolute inset-0 ${className}`.trim()}
+              colors={CORES}
+              speed={staticMode || !visivel ? 0 : speed}
+            />
+          </Suspense>
+        )}
+      </div>
       <div className="absolute inset-0 pointer-events-none">
         <div
           className={`absolute top-1/4 left-1/3 w-32 h-32 bg-gray-800/5 rounded-full blur-3xl ${pulseClass}`}

@@ -135,6 +135,8 @@ function FitPreview({ scrollerRef, fit, children }: {
   scrollerRef: React.RefObject<HTMLDivElement>; fit: boolean; children: React.ReactNode;
 }) {
   const [zoom, setZoom] = useState(1)
+  const [altura, setAltura] = useState(0)
+  const internoRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const sc = scrollerRef.current
     if (!fit || !sc) { setZoom(1); return }
@@ -145,7 +147,26 @@ function FitPreview({ scrollerRef, fit, children }: {
     ro.observe(sc)
     return () => ro.disconnect()
   }, [fit, scrollerRef])
-  return <div style={{ zoom }}>{children}</div>
+  /* transform nao muda o espaco ocupado: a altura do conteudo reduzido e reservada aqui.
+     So o conteudo interno e observado (a altura dele nao depende da reservada), sem laco. */
+  const reduzido = zoom < 1
+  useEffect(() => {
+    const el = internoRef.current
+    if (!reduzido || !el) return
+    const medirAltura = () => setAltura(el.offsetHeight)
+    medirAltura()
+    const ro = new ResizeObserver(medirAltura)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [reduzido])
+  if (!reduzido) return <div>{children}</div>
+  return (
+    <div style={{ height: altura ? altura * zoom : undefined, overflow: "hidden" }}>
+      <div ref={internoRef} style={{ width: `${100 / zoom}%`, transform: `scale(${zoom})`, transformOrigin: "top left" }}>
+        {children}
+      </div>
+    </div>
+  )
 }
 
 /* ─── MAIN COMPONENT ─────────────────────────── */
@@ -185,7 +206,7 @@ export function CasesSection() {
       @keyframes fadeSlideIn { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:translateX(0)} }
       @keyframes orb      { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-15px,-20px) scale(1.05)} }
 
-      @media (max-width: 1023px) { .case-preview-scroll { height: auto !important; min-height: 240px; max-height: 420px; } }
+      @media (max-width: 1023px) { .case-preview-scroll { height: auto !important; min-height: 240px; max-height: 420px; } .case-preview-scroll.case-preview-galeria { max-height: none; overflow-y: visible; } }
       .case-preview-scroll::-webkit-scrollbar { width: 8px; }
       .case-preview-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); border-radius: 4px; }
       .case-preview-scroll::-webkit-scrollbar-thumb { background: rgba(62,207,142,0.4); border-radius: 4px; }
@@ -198,10 +219,15 @@ export function CasesSection() {
   }, []);
 
   const stageRef = useRef<HTMLDivElement>(null);
+  const rolarTimer = useRef<number>();
+  useEffect(() => () => window.clearTimeout(rolarTimer.current), []);
   const changeCase = useCallback((idx: number) => {
     if (idx === active || transitioning) return;
-    /* No celular o menu empilha acima do preview: leva o visitante até ele */
-    if (window.innerWidth < 768) setTimeout(() => stageRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 200);
+    /* Abaixo de 768px o grid empilha (globals.css .cases-main-grid): o menu fica acima do preview e leva o visitante até ele */
+    if (window.matchMedia("(max-width: 767px)").matches) {
+      window.clearTimeout(rolarTimer.current);
+      rolarTimer.current = window.setTimeout(() => stageRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 200);
+    }
     setCaseVariant(0);
     setTransitioning(true);
     setTimeout(() => {
@@ -410,7 +436,7 @@ export function CasesSection() {
               {/* ─── PREVIEW MODE: scrollable case preview (sempre visível) ─── */}
               <div
                 ref={previewScrollRef}
-                className="case-preview-scroll"
+                className={`case-preview-scroll${GALERIAS[CASE_PREVIEWS[c.visual]?.[caseVariant]?.id ?? ""] ? " case-preview-galeria" : ""}`}
                 style={{
                   height:"420px",
                   overflowY:"auto",

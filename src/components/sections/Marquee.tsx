@@ -1,13 +1,11 @@
-import { motion } from 'framer-motion'
 import { marqueeTools } from '@/data/marquee'
 
 export function Marquee() {
   return (
     <section className="py-12 border-y border-heavy/10 overflow-hidden">
-      <motion.div
+      <div
         className="flex gap-12 sm:gap-16 w-max"
-        animate={{ x: [0, -1440] }}
-        transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
+        style={{ animation: 'marquee-tools 30s linear infinite' }}
       >
         {[...marqueeTools, ...marqueeTools, ...marqueeTools].map((tool, i) => (
           <span
@@ -17,7 +15,7 @@ export function Marquee() {
             {tool}
           </span>
         ))}
-      </motion.div>
+      </div>
     </section>
   )
 }

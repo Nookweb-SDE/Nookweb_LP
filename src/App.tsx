@@ -1,21 +1,23 @@
+import { lazy, Suspense } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { Navbar } from './components/layout/Navbar'
-import { Footer } from './components/layout/Footer'
+import { SecaoTardia } from './components/ui/SecaoTardia'
+const Footer = lazy(() => import('./components/layout/Footer').then(m => ({ default: m.Footer })))
 import { Home } from './pages/Home'
-import SuperAdminMonospheraCopy from './superadmin-monosphera/SuperAdminApp'
-import { ServicosIndex } from './pages/ServicosIndex'
-import { ServicosPreview } from './pages/ServicosPreview'
-import { ServicoDetalhe } from './pages/ServicoDetalhe'
-import { CasesIndex } from './pages/CasesIndex'
-import { CaseDetalhe } from './pages/CaseDetalhe'
-import { Sobre } from './pages/Sobre'
-import { BlogIndex } from './pages/BlogIndex'
-import { BlogPost } from './pages/BlogPost'
-import { Contato } from './pages/Contato'
-import { PoliticaPrivacidade } from './pages/PoliticaPrivacidade'
-import { Termos } from './pages/Termos'
-import { NotFound } from './pages/NotFound'
+const SuperAdminMonospheraCopy = lazy(() => import('./superadmin-monosphera/SuperAdminApp'))
+const ServicosIndex = lazy(() => import('./pages/ServicosIndex').then(m => ({ default: m.ServicosIndex })))
+const ServicosPreview = lazy(() => import('./pages/ServicosPreview').then(m => ({ default: m.ServicosPreview })))
+const ServicoDetalhe = lazy(() => import('./pages/ServicoDetalhe').then(m => ({ default: m.ServicoDetalhe })))
+const CasesIndex = lazy(() => import('./pages/CasesIndex').then(m => ({ default: m.CasesIndex })))
+const CaseDetalhe = lazy(() => import('./pages/CaseDetalhe').then(m => ({ default: m.CaseDetalhe })))
+const Sobre = lazy(() => import('./pages/Sobre').then(m => ({ default: m.Sobre })))
+const BlogIndex = lazy(() => import('./pages/BlogIndex').then(m => ({ default: m.BlogIndex })))
+const BlogPost = lazy(() => import('./pages/BlogPost').then(m => ({ default: m.BlogPost })))
+const Contato = lazy(() => import('./pages/Contato').then(m => ({ default: m.Contato })))
+const PoliticaPrivacidade = lazy(() => import('./pages/PoliticaPrivacidade').then(m => ({ default: m.PoliticaPrivacidade })))
+const Termos = lazy(() => import('./pages/Termos').then(m => ({ default: m.Termos })))
+const NotFound = lazy(() => import('./pages/NotFound').then(m => ({ default: m.NotFound })))
 
 export default function App() {
   const location = useLocation()
@@ -31,6 +33,7 @@ export default function App() {
       </Helmet>
       {!isSuperAdminPreview && <Navbar />}
       <div className={mainClass}>
+        <Suspense fallback={null}>
         <Routes>
           <Route path="/superadmin-preview/*" element={<SuperAdminMonospheraCopy />} />
           <Route path="/" element={<Home />} />
@@ -47,8 +50,9 @@ export default function App() {
           <Route path="/termos" element={<Termos />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
       </div>
-      {!isSuperAdminPreview && <Footer />}
+      {!isSuperAdminPreview && <SecaoTardia minHeight={[900, 600]} margem="300px"><Footer /></SecaoTardia>}
     </>
   )
 }

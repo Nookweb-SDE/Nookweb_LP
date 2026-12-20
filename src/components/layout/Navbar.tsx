@@ -1,8 +1,9 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, lazy, Suspense } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
 import { LiquidMetalButton } from '@/components/ui/LiquidMetalButton'
 import { useI18n, LANGUAGE_OPTIONS } from '@/lib/i18n'
+
+const NavbarMenuMovel = lazy(() => import('./NavbarMenuMovel'))
 
 const SCROLL_THRESHOLD = 80
 const HEADER_HEIGHT = 64
@@ -11,6 +12,8 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [overDarkSection, setOverDarkSection] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [menuJaAbriu, setMenuJaAbriu] = useState(false)
+  useEffect(() => { if (mobileOpen) setMenuJaAbriu(true) }, [mobileOpen])
   const [langOpen, setLangOpen] = useState(false)
   const { pathname } = useLocation()
   const { lang, setLang, t } = useI18n()
@@ -21,15 +24,12 @@ export function Navbar() {
   const isSolid = scrolled
   const overDark = overDarkSection || onHero
 
+  /* Um unico listener de scroll, no maximo uma leitura de layout por quadro */
   useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > SCROLL_THRESHOLD)
-    handler()
-    window.addEventListener('scroll', handler, { passive: true })
-    return () => window.removeEventListener('scroll', handler)
-  }, [])
-
-  useEffect(() => {
-    const checkOverDark = () => {
+    let raf = 0
+    const medir = () => {
+      raf = 0
+      setScrolled(window.scrollY > SCROLL_THRESHOLD)
       const els = document.querySelectorAll('[data-dark-section]')
       const anyUnderHeader = Array.from(els).some((el) => {
         const rect = el.getBoundingClientRect()
@@ -37,12 +37,14 @@ export function Navbar() {
       })
       setOverDarkSection(anyUnderHeader)
     }
-    checkOverDark()
-    const t = setTimeout(checkOverDark, 100)
-    window.addEventListener('scroll', checkOverDark, { passive: true })
+    const aoRolar = () => { if (!raf) raf = requestAnimationFrame(medir) }
+    medir()
+    const t = setTimeout(medir, 100)
+    window.addEventListener('scroll', aoRolar, { passive: true })
     return () => {
       clearTimeout(t)
-      window.removeEventListener('scroll', checkOverDark)
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', aoRolar)
     }
   }, [pathname])
 
@@ -93,14 +95,11 @@ export function Navbar() {
               <span className="nav-link-text inline-block">
                 {t('nav', link.key)}
               </span>
-              <motion.span
-                className="absolute left-0 bottom-0 h-[2px] w-full block origin-left"
+              <span
+                className="absolute left-0 bottom-0 h-[2px] w-full block origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out"
                 style={{
                   background: textLight ? 'var(--hero-orange, #3ECF8E)' : 'var(--accent-primary, currentColor)',
                 }}
-                initial={{ scaleX: 0 }}
-                whileHover={{ scaleX: 1 }}
-                transition={{ duration: 0.3, ease: 'easeOut' }}
               />
             </Link>
           ))}
@@ -166,61 +165,15 @@ export function Navbar() {
         </button>
       </nav>
 
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className={`md:hidden border-t ${textLight ? 'bg-heavy border-white/10' : 'bg-pure border-heavy/5'}`}
-          >
-            <div className="px-4 py-4 flex flex-col gap-1 font-sans">
-              {([
-                { to: '/servicos', key: 'servicos' },
-                { to: '/cases',    key: 'cases'    },
-                { to: '/sobre',    key: 'sobre'    },
-                { to: '/blog',     key: 'blog'     },
-                { to: '/contato',  key: 'contato'  },
-              ] as const).map((link) => (
-                <Link
-                  key={link.to}
-                  to={link.to}
-                  className={`min-h-[44px] flex items-center px-3 rounded-lg ${textLight ? 'text-white hover:text-[#3ECF8E] hover:bg-white/10' : 'text-heavy hover:text-accent-primary hover:bg-heavy/5'}`}
-                  onClick={() => setMobileOpen(false)}
-                >
-                  {t('nav', link.key)}
-                </Link>
-              ))}
-              <LiquidMetalButton
-                label={t('nav', 'ctaMobile')}
-                to="/contato"
-                onClick={() => setMobileOpen(false)}
-              />
-              <div className="pt-2 mt-2 border-t border-white/10">
-                <label className={`block text-[10px] font-mono uppercase tracking-[0.12em] mb-2 ${textLight ? 'text-white/60' : 'text-heavy/60'}`}>
-                  {t('nav', 'idioma')}
-                </label>
-                <div className="flex flex-wrap gap-2">
-                  {languageOptions.map((opt) => (
-                    <button
-                      key={opt.value}
-                      type="button"
-                      onClick={() => setLang(opt.value)}
-                      className={`px-3 py-2 rounded-md border text-xs font-mono ${
-                        lang === opt.value
-                          ? 'text-white bg-white/10 border-white/25'
-                          : 'text-white/75 border-white/15 hover:bg-white/10'
-                      }`}
-                    >
-                      {opt.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {menuJaAbriu && (
+        <Suspense fallback={null}>
+          <NavbarMenuMovel
+            open={mobileOpen}
+            textLight={textLight}
+            fechar={() => setMobileOpen(false)}
+          />
+        </Suspense>
+      )}
     </header>
   )
 }

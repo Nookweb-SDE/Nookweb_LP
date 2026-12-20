@@ -2,6 +2,7 @@
 
 import { useRef, useEffect } from 'react'
 import { HERO_CAROUSEL_ITEMS } from '@/data/heroCarousel'
+import { observarVisivel } from '@/hooks/useVisivel'
 
 const VERTICAL_RATIO = 1.9
 const RADIUS_BOOST = 0.75
@@ -43,6 +44,7 @@ export function HeroCarousel() {
       }
     }
 
+    let raf = 0
     function tick(now: number) {
       const dt = (now - lastTime) / 1000
       lastTime = now
@@ -51,19 +53,26 @@ export function HeroCarousel() {
       const mag = Math.hypot(vx, vy) || 1
       phase = (phase + (SPEED_PX_PER_SEC * dt) / mag) % (Math.PI * 2)
       render()
-      requestAnimationFrame(tick)
+      raf = requestAnimationFrame(tick)
     }
 
     recalcRadius()
     window.addEventListener('resize', recalcRadius)
     render()
-    const frame = requestAnimationFrame((t) => {
-      lastTime = t
-      tick(t)
+    /* Roda so enquanto o carrossel esta na tela */
+    const parar = observarVisivel(track, '100px', (visivel) => {
+      cancelAnimationFrame(raf)
+      raf = 0
+      if (!visivel) return
+      raf = requestAnimationFrame((t) => {
+        lastTime = t
+        tick(t)
+      })
     })
     return () => {
       window.removeEventListener('resize', recalcRadius)
-      cancelAnimationFrame(frame)
+      parar()
+      cancelAnimationFrame(raf)
     }
   }, [])
 
@@ -79,8 +88,9 @@ export function HeroCarousel() {
                     src={item.image}
                     alt=""
                     className="hero-orbit-item-img"
-                    loading="eager"
-                    fetchPriority="high"
+                    loading={i < 2 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    fetchPriority={i === 0 ? 'high' : 'low'}
                   />
                   <span className="hero-orbit-item-label">
                     <span className="hero-orbit-dot" />

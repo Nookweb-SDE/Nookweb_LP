@@ -73,8 +73,8 @@ export default function GaleriaTelasPreview({ slug, titulo, dominio, telas, apar
               </a>
             )}
           </div>
-          <div style={{ flex: 1, minHeight: 0, overflowY: "auto", overscrollBehavior: "contain", scrollbarWidth: "thin" }} onWheel={e => e.stopPropagation()}>
-            <img key={atual} src={src(atual)} alt={`${titulo}: ${telas[atual]}`} style={{ width: "100%", display: "block", animation: "galeriaFade .45s ease" }} />
+          <div style={{ flex: 1, minHeight: 0, overflowY: "auto", scrollbarWidth: "thin" }}>
+            <img key={atual} src={src(atual)} width={1440} height={813} loading="lazy" decoding="async" alt={`${titulo}: ${telas[atual]}`} style={{ width: "100%", display: "block", animation: "galeriaFade .45s ease" }} />
           </div>
         </div>
       ) : (
@@ -94,7 +94,7 @@ export default function GaleriaTelasPreview({ slug, titulo, dominio, telas, apar
                   boxShadow: centro ? "0 20px 50px rgba(62,207,142,0.18)" : "none",
                 }}
               >
-                <img src={src(i)} alt={`${titulo}: ${telas[i]}`} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+                <img src={src(i)} width={780} height={1688} loading="lazy" decoding="async" alt={`${titulo}: ${telas[i]}`} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
               </button>
             );
           })}

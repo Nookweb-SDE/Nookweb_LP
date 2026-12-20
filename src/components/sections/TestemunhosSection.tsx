@@ -129,6 +129,7 @@ export function TestemunhosSection() {
   const startTimer = useCallback(() => {
     if (timerRef.current) clearInterval(timerRef.current)
     timerRef.current = setInterval(() => {
+      if (document.hidden || document.getElementById('depoimentos')?.classList.contains('fora-da-tela')) return
       setActiveIdx(prev => (prev + 1) % depoimentos.length)
     }, 5200)
   }, [depoimentos.length])

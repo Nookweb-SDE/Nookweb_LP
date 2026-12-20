@@ -1,11 +1,18 @@
 import { useEffect, useRef } from "react"
 import { cn } from "@/lib/utils"
+import { usaMovimentoLeve } from "@/hooks/usaMovimentoLeve"
 
 interface CustomCursorProps {
   isActive: boolean
 }
 
 export function CustomCursor({ isActive }: CustomCursorProps) {
+  /* Em tela de toque (ou movimento reduzido) nao existe cursor para seguir */
+  if (usaMovimentoLeve()) return null
+  return <CursorAtivo isActive={isActive} />
+}
+
+function CursorAtivo({ isActive }: CustomCursorProps) {
   const cursorRef = useRef<HTMLDivElement>(null)
   const positionRef = useRef({ x: 0, y: 0 })
   const rafRef = useRef<number>()

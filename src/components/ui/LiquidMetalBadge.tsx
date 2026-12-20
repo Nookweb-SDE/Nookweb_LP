@@ -1,6 +1,8 @@
 'use client'
 
 import { useRef, useEffect } from 'react'
+import { controlarShader } from '@/hooks/pausaForaDaTela'
+import { usaMovimentoLeve } from '@/hooks/usaMovimentoLeve'
 
 interface LiquidMetalBadgeProps {
   label: string
@@ -11,11 +13,15 @@ const HEIGHT = 46
 const INNER_WIDTH = 126
 const INNER_HEIGHT = 42
 
+/* Fundo metalico em CSS: e o que aparece no celular (sem WebGL) e antes do shader carregar */
+const METAL_ESTATICO = 'linear-gradient(115deg, #d8d8d8 0%, #6e6e6e 22%, #f2f2f2 45%, #7c7c7c 68%, #cfcfcf 100%)'
+
 export function LiquidMetalBadge({ label }: LiquidMetalBadgeProps) {
   const shaderRef = useRef<HTMLDivElement>(null)
   const shaderMount = useRef<{ dispose: () => void; setSpeed?: (n?: number) => void } | null>(null)
 
   useEffect(() => {
+    let pararObservacao = () => {}
     const styleId = 'shader-canvas-style-nookweb'
     if (!document.getElementById(styleId)) {
       const style = document.createElement('style')
@@ -34,43 +40,17 @@ export function LiquidMetalBadge({ label }: LiquidMetalBadgeProps) {
       document.head.appendChild(style)
     }
 
-    const loadShader = async () => {
-      try {
-        const { liquidMetalFragmentShader, ShaderMount } = await import('@paper-design/shaders')
-
-        if (shaderRef.current) {
-          if (shaderMount.current?.dispose) shaderMount.current.dispose()
-
-          shaderMount.current = new ShaderMount(
-            shaderRef.current,
-            liquidMetalFragmentShader,
-            {
-              u_repetition: 4,
-              u_softness: 0.5,
-              u_shiftRed: 0.3,
-              u_shiftBlue: 0.3,
-              u_distortion: 0,
-              u_contour: 0,
-              u_angle: 45,
-              u_scale: 8,
-              u_shape: 1,
-              u_offsetX: 0.1,
-              u_offsetY: -0.1,
-            },
-            undefined,
-            0.6
-          )
-        }
-      } catch (e) {
-        console.warn('[Nookweb] Shader badge unavailable, using fallback:', e)
-      }
+    if (!usaMovimentoLeve()) {
+      pararObservacao = controlarShader(
+        shaderRef.current,
+        shaderMount,
+        { u_repetition: 4, u_softness: 0.5, u_shiftRed: 0.3, u_shiftBlue: 0.3, u_distortion: 0, u_contour: 0, u_angle: 45, u_scale: 8, u_shape: 1, u_offsetX: 0.1, u_offsetY: -0.1, },
+        0.6,
+      )
     }
 
-    loadShader()
-
     return () => {
-      shaderMount.current?.dispose?.()
-      shaderMount.current = null
+      pararObservacao()
     }
   }, [])
 
@@ -165,6 +145,7 @@ export function LiquidMetalBadge({ label }: LiquidMetalBadgeProps) {
               ref={shaderRef}
               className="shader-container-nookweb"
               style={{
+                background: METAL_ESTATICO,
                 borderRadius: '100px',
                 overflow: 'hidden',
                 position: 'relative',
