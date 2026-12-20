@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════
-   CASE PREVIEWS DATA — 16 cases (2 por vertical)
+   CASE PREVIEWS DATA · 16 cases (2 por vertical)
    Usado pelo CasePreviewRenderer na CasesSection
 ═══════════════════════════════════════════════ */
 
@@ -151,7 +151,7 @@ export const CASE_PREVIEWS: CasePreviewMap = {
     const minimal: CasePreviewData = {
       id: "site-minimal-hero",
       clientName: "Marketplace de Arte",
-      clientTagline: "Hero de alta conversão — marketplaces",
+      clientTagline: "Hero de alta conversão · marketplaces",
       template: "landing",
       palette: { bg: "#050506", accent: "#6366f1", accentSoft: "rgba(99,102,241,0.15)", text: "#fafafa", textMuted: "#a1a1aa", card: "#18181b", border: "rgba(255,255,255,0.08)" },
       sections: [],
@@ -162,11 +162,11 @@ export const CASE_PREVIEWS: CasePreviewMap = {
 
   /* ═══ 02. APLICATIVOS MOBILE ═══ */
   app: [
-    { id: "app-nookpet-telas", clientName: "Nookpet", clientTagline: "Marketplace pet — telas reais", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] },
+    { id: "app-nookpet-telas", clientName: "Nookpet", clientTagline: "Marketplace pet · telas reais", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] },
     {
       id: "app-sportconnect",
       clientName: "AppConnect Pro",
-      clientTagline: "App mobile — comunidades, eventos e estatísticas",
+      clientTagline: "App mobile · comunidades, eventos e estatísticas",
       template: "app",
       palette: { bg: "#ffffff", accent: "#2563EB", accentSoft: "rgba(37,99,235,0.15)", text: "#1e3a8a", textMuted: "#64748b", card: "#f8fafc", border: "rgba(37,99,235,0.2)" },
       sections: [],
@@ -174,7 +174,7 @@ export const CASE_PREVIEWS: CasePreviewMap = {
     {
       id: "app-fitconnect",
       clientName: "ConnectApp",
-      clientTagline: "App social — 50k usuários em 4 semanas",
+      clientTagline: "App social · 50k usuários em 4 semanas",
       template: "app",
       palette: { bg: "#0f172a", accent: "#EAB308", accentSoft: "rgba(234,179,8,0.15)", text: "#FFFFFF", textMuted: "#94a3b8", card: "#1e293b", border: "rgba(234,179,8,0.2)" },
       sections: [],
@@ -183,7 +183,7 @@ export const CASE_PREVIEWS: CasePreviewMap = {
 
   /* ═══ 03. PLATAFORMAS SAAS — Multi-vertical ═══ */
   saas: [
-    { id: "saas-nooktrack-telas", clientName: "Rastreamento de frota", clientTagline: "SaaS de rastreamento — telas reais", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] },
+    { id: "saas-nooktrack-telas", clientName: "Rastreamento de frota", clientTagline: "SaaS de rastreamento · telas reais", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] },
     { id: "saas-licitacao-telas", clientName: "Sistema de licitação", clientTagline: "Funil de vitórias, notas de empenho e disputa", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] },
     {
       id: "saas-nooklead-crm",
@@ -229,7 +229,7 @@ export const CASE_PREVIEWS: CasePreviewMap = {
     {
       id: "baas-emply",
       clientName: "Emply",
-      clientTagline: "Plataforma fintech PIX — gestão de cobranças e PDV",
+      clientTagline: "Plataforma fintech PIX · gestão de cobranças e PDV",
       template: "dashboard",
       palette: { bg: "#F8F9FA", accent: "#09AA29", accentSoft: "#E8F8EC", text: "#1F2937", textMuted: "#6B7280", card: "#FFFFFF", border: "#CBD5E1" },
       sections: [],
@@ -243,8 +243,8 @@ export const CASE_PREVIEWS: CasePreviewMap = {
       sections: [
         { type: "nav", logo: "PayGuard", links: ["Dashboard", "Transações", "KYC", "Compliance"] },
         { type: "kpi", items: [{ label: "Uptime", value: "99.97%", changeColor: "#10B981" }, { label: "Transações/dia", value: "48.2k", change: "+12%", changeColor: "#10B981" }, { label: "KYC Aprovados", value: "94.8%" }, { label: "Latência P99", value: "187ms" }] },
-        { type: "table", title: "Transações PIX — Tempo Real", headers: ["ID", "De → Para", "Valor", "Status"], rows: [{ cells: ["TX-8F3A", "João → Maria", "R$2.450", "✓ Concluído"], status: "✓", statusColor: "#10B981" }, { cells: ["TX-9C4D", "Empresa X → Pedro", "R$18.900", "⏳ Processando"], status: "⏳", statusColor: "#F59E0B" }, { cells: ["TX-7B2E", "Ana → Carlos", "R$890", "✓ Concluído"], status: "✓", statusColor: "#10B981" }, { cells: ["TX-5A1F", "Lucas → Bia", "R$3.200", "✓ Concluído"], status: "✓", statusColor: "#10B981" }] },
-        { type: "code", title: "KYC Pipeline — Auto-aprovado", lines: [{ text: "✓ Documentos recebidos (CPF + RG)", color: "#10B981" }, { text: "✓ Validação facial — match 99.2%", color: "#10B981" }, { text: "✓ Consulta bureau — Score 847", color: "#10B981" }, { text: "✓ Aprovação automática — 8.7s", color: "#10B981" }] },
+        { type: "table", title: "Transações PIX · Tempo Real", headers: ["ID", "De → Para", "Valor", "Status"], rows: [{ cells: ["TX-8F3A", "João → Maria", "R$2.450", "✓ Concluído"], status: "✓", statusColor: "#10B981" }, { cells: ["TX-9C4D", "Empresa X → Pedro", "R$18.900", "⏳ Processando"], status: "⏳", statusColor: "#F59E0B" }, { cells: ["TX-7B2E", "Ana → Carlos", "R$890", "✓ Concluído"], status: "✓", statusColor: "#10B981" }, { cells: ["TX-5A1F", "Lucas → Bia", "R$3.200", "✓ Concluído"], status: "✓", statusColor: "#10B981" }] },
+        { type: "code", title: "KYC Pipeline · Auto-aprovado", lines: [{ text: "✓ Documentos recebidos (CPF + RG)", color: "#10B981" }, { text: "✓ Validação facial · match 99.2%", color: "#10B981" }, { text: "✓ Consulta bureau · Score 847", color: "#10B981" }, { text: "✓ Aprovação automática · 8.7s", color: "#10B981" }] },
       ],
     },
     {
@@ -257,7 +257,7 @@ export const CASE_PREVIEWS: CasePreviewMap = {
         { type: "nav", logo: "> VaultAPI", links: ["monitoring", "webhooks", "sla"] },
         { type: "kpi", items: [{ label: "Uptime", value: "99.9%", changeColor: "#22C55E" }, { label: "P99 Latency", value: "187ms" }, { label: "Error Rate", value: "0.03%" }, { label: "Regions", value: "3" }] },
         { type: "chart", title: "Response Time (P50/P95/P99)", chartType: "line", data: [45, 52, 48, 55, 42, 50, 47, 53], labels: ["00h", "03h", "06h", "09h", "12h", "15h", "18h", "21h"] },
-        { type: "code", title: "Webhook Stream — LIVE", lines: [{ text: "[14:32:18] POST /webhook ✓ 200 23ms", color: "#22C55E" }, { text: "[14:32:15] POST /webhook ✓ 200 18ms", color: "#22C55E" }, { text: "[14:32:12] POST /webhook ✗ 500 retry", color: "#EF4444" }, { text: "[14:32:08] POST /webhook ✓ 200 12ms", color: "#22C55E" }, { text: "[14:31:55] POST /webhook ✓ 200 8ms", color: "#22C55E" }] },
+        { type: "code", title: "Webhook Stream · LIVE", lines: [{ text: "[14:32:18] POST /webhook ✓ 200 23ms", color: "#22C55E" }, { text: "[14:32:15] POST /webhook ✓ 200 18ms", color: "#22C55E" }, { text: "[14:32:12] POST /webhook ✗ 500 retry", color: "#EF4444" }, { text: "[14:32:08] POST /webhook ✓ 200 12ms", color: "#22C55E" }, { text: "[14:31:55] POST /webhook ✓ 200 8ms", color: "#22C55E" }] },
         { type: "metrics", items: [{ value: "AWS", label: "Lambda" }, { value: "RDS", label: "Database" }, { value: "CF", label: "CDN" }, { value: "S3", label: "Storage" }] },
       ],
     },
@@ -273,7 +273,7 @@ export const CASE_PREVIEWS: CasePreviewMap = {
     {
       id: "design-a",
       clientName: "HealthApp",
-      clientTagline: "Design system — app com telemedicina",
+      clientTagline: "Design system · app com telemedicina",
       template: "showcase",
       palette: { bg: "#FAFAFA", accent: "#0D9488", accentSoft: "rgba(13,148,136,0.08)", text: "#1E293B", textMuted: "#64748B", card: "#FFFFFF", border: "#E2E8F0" },
       sections: [
@@ -286,7 +286,7 @@ export const CASE_PREVIEWS: CasePreviewMap = {
     {
       id: "design-b",
       clientName: "EduFlow",
-      clientTagline: "UI/UX — plataforma de aprendizado",
+      clientTagline: "UI/UX · plataforma de aprendizado",
       template: "showcase",
       palette: { bg: "#FFFFFF", accent: "#EAB308", accentSoft: "rgba(234,179,8,0.1)", text: "#1E293B", textMuted: "#64748B", card: "#F8FAFC", border: "#E2E8F0" },
       sections: [
@@ -300,8 +300,8 @@ export const CASE_PREVIEWS: CasePreviewMap = {
 
   /* ═══ 06b. E-COMMERCE ═══ */
   ecommerce: [
-    { id: "ecommerce-blackice-telas", clientName: "Black Ice", clientTagline: "Loja virtual — telas reais", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] },
-    { id: "ecommerce-latem-telas", clientName: "Lá Tem", clientTagline: "Catálogo de atacado — telas reais", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] },
+    { id: "ecommerce-blackice-telas", clientName: "Black Ice", clientTagline: "Loja virtual · telas reais", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] },
+    { id: "ecommerce-latem-telas", clientName: "Lá Tem", clientTagline: "Catálogo de atacado · telas reais", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] },
   ],
 
   /* ═══ IA INTEGRADA (legado, fora do menu: a 07 usa ai-corporativa) ═══ */
@@ -328,8 +328,8 @@ export const CASE_PREVIEWS: CasePreviewMap = {
       sections: [
         { type: "nav", logo: "InsightAI", links: ["Dashboard", "Previsões", "Relatórios"] },
         { type: "kpi", items: [{ label: "Leads processados", value: "247", change: "+18%", changeColor: "#10B981" }, { label: "Conversão", value: "34%", changeColor: "#F59E0B" }, { label: "Ticket médio", value: "R$2.8k", change: "+12%", changeColor: "#10B981" }, { label: "Precisão", value: "92.4%" }] },
-        { type: "code", title: "Relatório Semanal — Gerado por IA", lines: [{ text: "→ 247 leads processados (+18% vs anterior)", color: "#10B981" }, { text: "→ Taxa conversão: 34% (meta: 30% ✓)", color: "#10B981" }, { text: "→ Ticket médio: R$2.840 (+12%)", color: "#10B981" }, { text: "⚠ Onboarding D+3: queda 22% engajamento", color: "#F59E0B" }, { text: "⚠ Follow-up pós-demo: 38% sem resposta", color: "#F59E0B" }, { text: "1. Ativar follow-up D+2 (+15% conversão)", color: "#FFFFFF" }, { text: "2. A/B test onboarding: simplificar etapa 3", color: "#FFFFFF" }] },
-        { type: "chart", title: "Previsão de Leads — 7 dias", chartType: "line", data: [32, 38, 42, 35, 45, 48, 52], labels: ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"] },
+        { type: "code", title: "Relatório Semanal · Gerado por IA", lines: [{ text: "→ 247 leads processados (+18% vs anterior)", color: "#10B981" }, { text: "→ Taxa conversão: 34% (meta: 30% ✓)", color: "#10B981" }, { text: "→ Ticket médio: R$2.840 (+12%)", color: "#10B981" }, { text: "⚠ Onboarding D+3: queda 22% engajamento", color: "#F59E0B" }, { text: "⚠ Follow-up pós-demo: 38% sem resposta", color: "#F59E0B" }, { text: "1. Ativar follow-up D+2 (+15% conversão)", color: "#FFFFFF" }, { text: "2. A/B test onboarding: simplificar etapa 3", color: "#FFFFFF" }] },
+        { type: "chart", title: "Previsão de Leads · 7 dias", chartType: "line", data: [32, 38, 42, 35, 45, 48, 52], labels: ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"] },
       ],
     },
     {
@@ -343,7 +343,7 @@ export const CASE_PREVIEWS: CasePreviewMap = {
   ],
   /* ═══ 08. ERP INDUSTRIAL ═══ */
   erp: [
-    { id: "saas-erp-telas", clientName: "ERP Industrial", clientTagline: "Gestão de fábrica — telas reais", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] },
+    { id: "saas-erp-telas", clientName: "ERP Industrial", clientTagline: "Gestão de fábrica · telas reais", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] },
   ],
   "ai-corporativa": [
     { id: "ai-nookstudio-telas", clientName: "NookStudio, a IDE própria do grupo Nookweb", clientTagline: "Agentes de IA trabalhando em equipe, rodando local", template: "showcase", palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] },

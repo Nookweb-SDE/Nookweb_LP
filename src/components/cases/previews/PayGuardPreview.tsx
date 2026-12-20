@@ -32,7 +32,7 @@ const PayGuardPreview: React.FC = () => {
         {/* ASCII-style header */}
         <div style={{ fontSize: 9, color: "#22C55E", marginBottom: 12, lineHeight: 1.4, opacity: 0.7 }}>
           {"╔══════════════════════════════════════════════╗"}<br/>
-          {"║  PAYGUARD v3.2.1 — Payment Gateway Monitor   ║"}<br/>
+          {"║  PAYGUARD v3.2.1 · Payment Gateway Monitor   ║"}<br/>
           {"╚══════════════════════════════════════════════╝"}
         </div>
 
