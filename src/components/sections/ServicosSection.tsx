@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { LiquidMetalButton } from '@/components/ui/LiquidMetalButton'
+import { StackMarquee } from '@/components/ui/StackMarquee'
 
 /* ════════════════════════════════
    PALETA NOOKWEB
@@ -441,16 +442,7 @@ export function ServicosSection() {
       </div>
 
       <div style={{ overflow: 'hidden', padding: '18px 0 28px', opacity: entered ? 1 : 0, transition: 'opacity 1s ease .75s', position: 'relative', zIndex: 2 }}>
-        <div style={{ display: 'flex', animation: 'marquee 42s linear infinite', width: 'max-content' }}>
-          {[...Array(2)].map((_, si) =>
-            ['React', 'TypeScript', 'Python', 'Node.js', 'Flutter', 'Next.js', 'Supabase', 'AWS', 'Docker', 'GraphQL', 'Bubble', 'N8N'].map((t, i) => (
-              <span key={`${si}-${i}`} style={{ fontFamily: "'Space Mono',monospace", fontSize: 11, color: P.label, padding: '0 20px', opacity: 0.85, whiteSpace: 'nowrap', letterSpacing: '.1em', textTransform: 'uppercase' }}>
-                {t}
-                <span style={{ margin: '0 14px', color: P.silver, opacity: 0.4 }}>·</span>
-              </span>
-            ))
-          )}
-        </div>
+        <StackMarquee variant="light" />
       </div>
 
       <div style={{ display: 'flex', maxWidth: 1180, margin: '0 auto', padding: '0 36px 48px', gap: 56, position: 'relative', zIndex: 2, minHeight: 520, flexWrap: 'wrap' }}>

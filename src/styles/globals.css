@@ -860,7 +860,6 @@ video {
 @keyframes hero-rise { from { opacity: 0; transform: translateY(100%) } to { opacity: 1; transform: none } }
 @keyframes hero-line { from { transform: scaleX(0) } to { transform: scaleX(1) } }
 @media (prefers-reduced-motion: reduce) { [style*="hero-rise"], [style*="hero-fade"], [style*="hero-line"] { animation-duration: .01ms !important; animation-delay: 0s !important; } }
-@keyframes marquee-tools { from { transform: translateX(0) } to { transform: translateX(-1440px) } }
 
 /* retorno visual de toque em botões que já estavam no estado pedido */
 @keyframes toque-pulso { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
@@ -885,4 +884,17 @@ video {
 }
 @media (max-width: 767px) {
   .whatsapp-flutuante { width: 52px; height: 52px; }
+}
+
+/* Faixa de stacks: loop sem buraco (2 grupos idênticos, -50%) */
+@keyframes stack-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.stack-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: stack-marquee 140s linear infinite;
+  will-change: transform;
+}
+.stack-marquee-group { display: flex; flex-shrink: 0; align-items: center; }
+@media (prefers-reduced-motion: reduce) {
+  .stack-marquee-track { animation: none; }
 }

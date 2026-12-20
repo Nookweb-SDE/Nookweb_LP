@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Mail, ArrowRight, Sparkles } from 'lucide-react'
 import { LiquidMetalButton } from '@/components/ui/LiquidMetalButton'
-import { marqueeTools } from '@/data/marquee'
+import { StackMarquee } from '@/components/ui/StackMarquee'
 import { useI18n } from '@/lib/i18n'
 
 /* ═══════════════════════════════════════════════
@@ -71,29 +71,7 @@ export function Footer() {
           overflow: 'hidden',
         }}
       >
-        <div
-          className="animate-marquee-hero flex gap-16"
-          style={{
-            width: 'max-content',
-            willChange: 'transform',
-          }}
-        >
-          {[...marqueeTools, ...marqueeTools].map((tool, i) => (
-            <span
-              key={`${tool}-${i}`}
-              style={{
-                fontFamily: "'Space Mono', monospace",
-                fontSize: '12px',
-                letterSpacing: '0.25em',
-                color: P.silver,
-                textTransform: 'uppercase',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              {tool}
-            </span>
-          ))}
-        </div>
+        <StackMarquee variant="dark" />
       </div>
 
       {/* ── CTA Block: "Pronto para construir?" ── */}
