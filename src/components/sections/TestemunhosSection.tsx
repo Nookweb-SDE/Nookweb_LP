@@ -32,6 +32,14 @@ const FALLBACK: Depoimento[] = [
     resultado: 'Site no ar',
     rating: 5,
   },
+  {
+    id: 'f3',
+    nome: 'Mitchell',
+    cargo: 'Monosphera',
+    texto: "We wanted to give parents peace of mind without making them tech experts. They got it from the first call, and the dashboard turned out simple to use.",
+    resultado: 'App + painel',
+    rating: 5,
+  },
 ]
 
 function getInitials(name: string) {
