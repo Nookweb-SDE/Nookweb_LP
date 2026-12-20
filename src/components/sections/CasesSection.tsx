@@ -10,6 +10,7 @@ import { CASE_PREVIEWS } from "@/data/casePreviews";
 import { CASES } from "@/data/casesMenu";
 import { GALERIAS } from "@/data/galerias";
 import { SITES_AO_VIVO } from "@/data/sitesAoVivo";
+import { proximaPosicao, contador } from "@/data/navegacaoCases";
 
 /* Galerias e sites em iframe têm quadro próprio: não passam pelo ajuste de escala */
 const quadroFixo = (id: string) => !!(GALERIAS[id] || SITES_AO_VIVO[id]);
@@ -181,11 +182,20 @@ export function CasesSection() {
   const [entered, setEntered] = useState(false);
   const [transitioning, setTransitioning] = useState(false);
   const [caseVariant, setCaseVariant] = useState(0);
+  const [caseTela, setCaseTela] = useState(0);
   const [previewFading, setPreviewFading] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const previewScrollRef = useRef<HTMLDivElement>(null);
   const c = CASES[active];
   const variantCount = CASE_PREVIEWS[c.visual]?.length ?? 2;
+  const telasPorVariante = Array.from({ length: variantCount }, (_, i) => {
+    const id = CASE_PREVIEWS[c.visual]?.[i]?.id ?? "";
+    return GALERIAS[id] && !SITES_AO_VIVO[id] ? GALERIAS[id].telas.length : 0;
+  });
+  const nav = { variante: caseVariant, tela: caseTela, telasPorVariante };
+  const posVoltar = proximaPosicao(nav, "voltar");
+  const posAvancar = proximaPosicao(nav, "avancar");
+  const { atual: contAtual, total: contTotal } = contador(nav);
   const resolvedDesc = c.desc;
   const resolvedTags = c.tags;
 
@@ -233,6 +243,7 @@ export function CasesSection() {
       rolarTimer.current = window.setTimeout(() => stageRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 200);
     }
     setCaseVariant(0);
+    setCaseTela(0);
     setTransitioning(true);
     setTimeout(() => {
       setActive(idx);
@@ -240,11 +251,14 @@ export function CasesSection() {
     }, 160);
   }, [active, transitioning]);
 
-  const switchVariant = useCallback((v: number) => {
-    if (v === caseVariant || v < 0 || v >= variantCount) return;
+  const irPara = useCallback((pos: { variante: number; tela: number } | null) => {
+    if (!pos) return;
+    if (pos.variante === caseVariant) { setCaseTela(pos.tela); return; }
+    if (pos.variante < 0 || pos.variante >= variantCount) return;
     setPreviewFading(true);
     setTimeout(() => {
-      setCaseVariant(v);
+      setCaseVariant(pos.variante);
+      setCaseTela(pos.tela);
       if (previewScrollRef.current) previewScrollRef.current.scrollTop = 0;
       setTimeout(() => setPreviewFading(false), 50);
     }, 150);
@@ -473,7 +487,7 @@ export function CasesSection() {
                     fontFamily:"'Space Mono',monospace",
                     fontSize:"8px", letterSpacing:"1px",
                     color:"rgba(255,255,255,0.4)",
-                  }}>{caseVariant + 1}/{variantCount}</span>
+                  }}>{contAtual}/{contTotal}</span>
                 </div>
 
                 {/* Preview content with fade transition */}
@@ -483,7 +497,7 @@ export function CasesSection() {
                 }}>
                   <Suspense fallback={<div style={{ width: "100%", height: "100%" }} />}>
                     <FitPreview scrollerRef={previewScrollRef} fit={!quadroFixo(CASE_PREVIEWS[c.visual]?.[caseVariant]?.id ?? "")}>
-                      <CasePreviewRenderer caseType={c.visual} variant={caseVariant} />
+                      <CasePreviewRenderer caseType={c.visual} variant={caseVariant} tela={caseTela} onTela={setCaseTela} />
                     </FitPreview>
                   </Suspense>
                 </div>
@@ -539,18 +553,20 @@ export function CasesSection() {
                       fontFamily:"'Space Mono',monospace",
                       fontSize:"9px", color:"rgba(255,255,255,0.35)",
                       letterSpacing:"1px", padding:"0 2px",
-                    }}>{caseVariant + 1}/{variantCount}</span>
+                    }}>{contAtual}/{contTotal}</span>
                     <LiquidMetalIconButton
                       label="←"
-                      onClick={()=>switchVariant((caseVariant - 1 + variantCount) % variantCount)}
-                      disabled={caseVariant === 0}
-                      highlighted={caseVariant === 0}
+                      ariaLabel="Tela anterior"
+                      onClick={()=>irPara(posVoltar)}
+                      disabled={!posVoltar}
+                      highlighted={!posVoltar}
                     />
                     <LiquidMetalIconButton
                       label="→"
-                      onClick={()=>switchVariant((caseVariant + 1) % variantCount)}
-                      disabled={caseVariant === variantCount - 1}
-                      highlighted={caseVariant === variantCount - 1}
+                      ariaLabel="Próxima tela"
+                      onClick={()=>irPara(posAvancar)}
+                      disabled={!posAvancar}
+                      highlighted={!posAvancar}
                     />
                   </div>
                 </div>

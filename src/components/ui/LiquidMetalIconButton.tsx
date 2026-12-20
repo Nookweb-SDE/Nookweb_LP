@@ -9,6 +9,7 @@ interface LiquidMetalIconButtonProps {
   onClick?: () => void
   disabled?: boolean
   highlighted?: boolean
+  ariaLabel?: string
 }
 
 /* Fundo metalico em CSS: e o que aparece no celular (sem WebGL) e antes do shader carregar */
@@ -19,6 +20,7 @@ export function LiquidMetalIconButton({
   onClick,
   disabled = false,
   highlighted = false,
+  ariaLabel,
 }: LiquidMetalIconButtonProps) {
   const SIZE = 36
   const INNER = 32
@@ -197,7 +199,7 @@ export function LiquidMetalIconButton({
           onMouseUp={() => setIsPressed(false)}
           onClick={handleClick}
           disabled={disabled}
-          aria-label={label}
+          aria-label={ariaLabel ?? label}
           style={{
             position: 'absolute',
             top: 0, left: 0,

@@ -37,6 +37,8 @@ const GaleriaTelasPreview = lazy(() => import("./previews/GaleriaTelasPreview"))
 interface Props {
   caseType: string;   // "site" | "app" | "saas" | "baas" | "seguranca" | "design" | "ai" | "erp"
   variant: number;    // 0 ou 1
+  tela?: number;      // tela ativa da galeria (controlada pelas setas)
+  onTela?: (i: number) => void;
 }
 
 /* Cada preview e um chunk: so baixa o que o visitante abre */
@@ -48,7 +50,7 @@ export function CasePreviewRenderer(props: Props) {
   );
 }
 
-function Preview({ caseType, variant }: Props) {
+function Preview({ caseType, variant, tela, onTela }: Props) {
   const cases = CASE_PREVIEWS[caseType];
   if (!cases) return null;
 
@@ -58,7 +60,7 @@ function Preview({ caseType, variant }: Props) {
   const galeria = GALERIAS[data.id];
   const aoVivo = SITES_AO_VIVO[data.id];
   if (aoVivo) return <SiteAoVivoPreview key={data.id} {...aoVivo} />;
-  if (galeria) return <GaleriaTelasPreview key={data.id} {...galeria} />;
+  if (galeria) return <GaleriaTelasPreview key={data.id} {...galeria} telaAtual={tela} onTela={onTela} />;
   if (data.id === "site-minimal-hero") return <MinimalAnimatedHeroPreview />;
   if (data.id === "site-nooklead") return <NookLeadPreview />;
   if (data.id === "site-contpix") return <ContPixPreview />;

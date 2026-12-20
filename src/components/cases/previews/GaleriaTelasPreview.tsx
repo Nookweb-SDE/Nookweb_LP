@@ -9,14 +9,23 @@ export interface GaleriaTelasProps {
   aparelho?: "pc" | "celular";
   /** Endereço do site no ar: mostra o link "ver ao vivo" na barra do navegador. */
   aoVivo?: string;
+  /** Tela ativa controlada de fora (setas do case). Sem isto, a galeria cuida da propria tela. */
+  telaAtual?: number;
+  onTela?: (i: number) => void;
 }
 
 const VERDE = "#3ECF8E";
 const ALTURA = 594;
 const TROCA_MS = 4200;
 
-export default function GaleriaTelasPreview({ slug, titulo, dominio, telas, aparelho = "pc", aoVivo }: GaleriaTelasProps) {
-  const [atual, setAtual] = useState(0);
+export default function GaleriaTelasPreview({ slug, titulo, dominio, telas, aparelho = "pc", aoVivo, telaAtual, onTela }: GaleriaTelasProps) {
+  const [interno, setInterno] = useState(0);
+  const controlado = telaAtual !== undefined && !!onTela;
+  const atual = controlado ? Math.min(telaAtual, telas.length - 1) : interno;
+  const setAtual = (v: number | ((a: number) => number)) => {
+    const prox = typeof v === "function" ? v(atual) : v;
+    if (controlado) onTela!(prox); else setInterno(prox);
+  };
   const [pausado, setPausado] = useState(false);
   const src = (i: number) => `/cases/telas/${slug}/${i + 1}.webp`;
 
@@ -59,9 +68,11 @@ export default function GaleriaTelasPreview({ slug, titulo, dominio, telas, apar
             {["#FF5F57", "#FEBC2E", "#28C840"].map(c => (
               <span key={c} style={{ width: "8px", height: "8px", borderRadius: "50%", background: c, opacity: 0.8 }} />
             ))}
-            <span style={{ marginLeft: "10px", fontFamily: "'Space Mono', monospace", fontSize: "10px", color: "rgba(255,255,255,0.45)" }}>
-              {dominio}
-            </span>
+            {dominio && (
+              <span style={{ marginLeft: "10px", fontFamily: "'Space Mono', monospace", fontSize: "10px", color: "rgba(255,255,255,0.45)" }}>
+                {dominio}
+              </span>
+            )}
             {aoVivo && (
               <a
                 href={aoVivo}
