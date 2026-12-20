@@ -417,7 +417,7 @@ export function TestemunhosSection() {
               fontFamily: 'var(--font-sans)', fontSize: 15,
               color: 'rgba(28,26,22,0.5)', lineHeight: 1.6,
             }}>
-              Compartilhe sua experiência. Depoimentos são revisados pela equipe e publicados em até 24h.
+              Compartilhe sua experiência.
             </p>
           </div>
 
