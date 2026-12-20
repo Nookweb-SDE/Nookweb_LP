@@ -37,3 +37,6 @@ Thumbs.db
 public/sites/node_modules/
 
 .vercel
+
+# Ledger interno de trabalho
+.superpowers/
