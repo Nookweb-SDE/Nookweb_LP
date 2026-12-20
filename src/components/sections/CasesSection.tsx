@@ -217,6 +217,11 @@ export function CasesSection() {
       @keyframes fadeSlideIn { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:translateX(0)} }
       @keyframes orb      { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-15px,-20px) scale(1.05)} }
 
+      /* Palco dos prints e sites: usa a altura da janela (menos o menu, a faixa de texto do card e a margem), sem rolagem interna */
+      @media (min-width: 1024px) {
+        :root { --cases-area: clamp(440px, calc(100vh - 322px), 700px); }
+        .case-preview-scroll.case-preview-galeria { height: var(--cases-area) !important; overflow: hidden !important; }
+      }
       @media (min-width: 1024px) {
         .cases-main-grid { align-items: stretch !important; }
         .cases-menu { display: flex; flex-direction: column; }
@@ -469,8 +474,8 @@ export function CasesSection() {
                   scrollbarColor:"rgba(62,207,142,0.3) transparent",
                 }}
               >
-                {/* Sticky top bar: category badge + variant indicator */}
-                <div style={{
+                {/* Sticky top bar: category badge + variant indicator (galerias e sites ficam sem ela: o espaço vai para a tela) */}
+                {!quadroFixo(CASE_PREVIEWS[c.visual]?.[caseVariant]?.id ?? "") && <div style={{
                   position:"sticky", top:0, zIndex:5,
                   display:"flex", justifyContent:"space-between", alignItems:"center",
                   padding:"6px 12px",
@@ -492,7 +497,7 @@ export function CasesSection() {
                     fontSize:"8px", letterSpacing:"1px",
                     color:"rgba(255,255,255,0.4)",
                   }}>{contAtual}/{contTotal}</span>
-                </div>
+                </div>}
 
                 {/* Preview content with fade transition */}
                 <div style={{
@@ -507,7 +512,7 @@ export function CasesSection() {
                 </div>
               </div>
 
-              <div style={{ padding: isMobile ? "20px 18px" : "16px 28px 18px", flex:1, display:"flex", flexDirection:"column" }}>
+              <div style={{ padding: isMobile ? "20px 18px 24px" : "18px 28px 28px", flex:1, display:"flex", flexDirection:"column" }}>
                 <div style={{ display:"grid", gridTemplateColumns:"1fr auto", gap:"16px", alignItems:"center", marginBottom:"10px" }}>
                   <div>
                     <h3 style={{

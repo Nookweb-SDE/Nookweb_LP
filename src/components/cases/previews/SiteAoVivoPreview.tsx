@@ -2,8 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import type { SiteAoVivo } from "@/data/sitesAoVivo";
 
 const VERDE = "#3ECF8E";
-const ALTURA = 594;
-const LARGURA_VIRTUAL = 1280;
+/* Altura do palco: em tela larga vem da CSS (--cases-area); fora dela, 594 fixo */
+const ALTURA = "var(--cases-area, 594px)";
+/* Janela virtual de desktop: a primeira dobra do site aparece inteira, reduzida para caber */
+const LARGURA_VIRTUAL = 1440;
+const ALTURA_VIRTUAL = 900;
+const LARGURA_MAX = 1920;
 const LIMITE_MS = 8000;
 const BARRA = 32;
 
@@ -14,8 +18,8 @@ export default function SiteAoVivoPreview({ slug, titulo, dominio, url, embutirA
   const [interativo, setInterativo] = useState(false);
   const [carregou, setCarregou] = useState(false);
   const [falhou, setFalhou] = useState(() => !!embutirApenasEm && typeof window !== "undefined" && !embutirApenasEm.includes(window.location.hostname));
-  const [largura, setLargura] = useState(0);
-  const quadro = useRef<HTMLDivElement>(null);
+  const [caixa, setCaixa] = useState({ w: 0, h: 0 });
+  const raiz = useRef<HTMLDivElement>(null);
   const carregouRef = useRef(false);
 
   useEffect(() => {
@@ -26,11 +30,12 @@ export default function SiteAoVivoPreview({ slug, titulo, dominio, url, embutirA
   }, []);
 
   useEffect(() => {
-    const el = quadro.current;
+    const el = raiz.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => setLargura(el.clientWidth));
+    const medir = () => setCaixa({ w: el.clientWidth, h: el.clientHeight });
+    const ro = new ResizeObserver(medir);
     ro.observe(el);
-    setLargura(el.clientWidth);
+    medir();
     return () => ro.disconnect();
   }, []);
 
@@ -43,16 +48,24 @@ export default function SiteAoVivoPreview({ slug, titulo, dominio, url, embutirA
     return () => clearTimeout(t);
   }, [montar, falhou]);
 
-  /* celular: o site usa o próprio layout de 390 px, sem reduzir; desktop: 1280 px virtuais reduzidos para caber */
-  const larguraVirtual = celular ? Math.max(largura, 320) : LARGURA_VIRTUAL;
-  const escala = celular ? 1 : largura > 0 ? largura / LARGURA_VIRTUAL : 0.5;
-  const altInterna = (ALTURA - 12 - BARRA - 12) / escala;
+  /* desktop: janela virtual de 1440x900 (ou mais larga, se a caixa for) reduzida para caber inteira, sem sobra de altura.
+     celular: o site usa o próprio layout de 390 px, sem reduzir. */
+  const dispW = Math.max(caixa.w - 24 - 2, 0);
+  const dispH = Math.max(caixa.h - 24 - BARRA - 2, 0);
+  const escalaDesk = dispW > 0 && dispH > 0 ? Math.min(dispW / LARGURA_VIRTUAL, dispH / ALTURA_VIRTUAL) : 0.5;
+  /* a janela virtual toma a proporção da caixa (nunca menor que 1440x900): a tela preenche o bloco, sem faixa vazia */
+  const larguraVirtual = celular ? Math.max(caixa.w - 26, 320) : Math.min(LARGURA_MAX, dispW > 0 ? dispW / escalaDesk : LARGURA_VIRTUAL);
+  const alturaVirtual = dispH > 0 && dispW > 0 ? dispH / escalaDesk : ALTURA_VIRTUAL;
+  const escala = celular ? 1 : escalaDesk;
+  const altInterna = celular ? (594 - 12 - BARRA - 12) : alturaVirtual;
+  const telaW = celular ? undefined : Math.round(larguraVirtual * escala);
+  const telaH = celular ? undefined : Math.round(alturaVirtual * escala);
   const mostraIframe = montar && !falhou;
   const capa = `/cases/sites/${slug}/capa.webp`;
 
   return (
-    <div style={{ width: "100%", height: `${ALTURA}px`, overflow: "hidden", background: "#0a0a0a", display: "flex", flexDirection: "column", padding: "12px" }}>
-      <div style={{ flex: 1, minHeight: 0, borderRadius: "10px", overflow: "hidden", border: "1px solid rgba(255,255,255,0.1)", display: "flex", flexDirection: "column", background: "#111" }}>
+    <div ref={raiz} style={{ width: "100%", height: ALTURA, overflow: "hidden", background: "#0a0a0a", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: celular ? "flex-start" : "center", padding: "12px", boxSizing: "border-box" }}>
+      <div style={{ ...(celular ? { flex: 1, minHeight: 0, width: "100%" } : { width: telaW ? `${telaW + 2}px` : "100%", flexShrink: 0 }), borderRadius: "10px", overflow: "hidden", border: "1px solid rgba(255,255,255,0.1)", display: "flex", flexDirection: "column", background: "#111" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "6px", padding: "7px 10px", height: `${BARRA}px`, boxSizing: "border-box", background: "#161616", borderBottom: "1px solid rgba(255,255,255,0.06)", flexShrink: 0 }}>
           {["#FF5F57", "#FEBC2E", "#28C840"].map(c => (
             <span key={c} style={{ width: "8px", height: "8px", borderRadius: "50%", background: c, opacity: 0.8 }} />
@@ -67,7 +80,7 @@ export default function SiteAoVivoPreview({ slug, titulo, dominio, url, embutirA
             ver ao vivo ↗
           </a>
         </div>
-        <div ref={quadro} onMouseLeave={() => { if (!celular) setInterativo(false); }} style={{ position: "relative", flex: 1, minHeight: 0, overflow: "hidden", background: "#0a0a0a" }}>
+        <div onMouseLeave={() => { if (!celular) setInterativo(false); }} style={{ position: "relative", ...(celular ? { flex: 1, minHeight: 0 } : { width: "100%", height: telaH ? `${telaH}px` : "300px" }), overflow: "hidden", background: "#0a0a0a" }}>
           <img
             src={capa}
             width={1440}
