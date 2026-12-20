@@ -19,7 +19,7 @@ const ROWS = [
   { criterion: 'Cibersegurança', nookweb: 'Pentest e relatório', trad: 'Terceirizada', free: 'Raramente' },
   { criterion: 'Flexibilidade de stack', nookweb: 'Total', trad: 'Restrita', free: 'Parcial' },
   { criterion: 'Documentação técnica', nookweb: 'Completa', trad: 'Parcial', free: 'Nenhuma' },
-  { criterion: 'Ferramenta própria de gestão', nookweb: 'Impulso Studio', trad: 'Terceiros', free: 'Nenhuma' },
+  { criterion: 'Ferramenta própria de gestão', nookweb: 'NookStudio', trad: 'Terceiros', free: 'Nenhuma' },
 ]
 
 const GRID_COLS = 'minmax(160px, 200px) 1fr 1fr 1fr'
@@ -194,7 +194,10 @@ export function Comparativo() {
                     }}
                   >
                     {r.criterion === 'Ferramenta própria de gestão' ? (
-                      <img src="https://studio.impulsotech.dev/impulso-studio-logo.png" alt="Impulso Studio" className="h-6 w-auto object-contain" />
+                      <span className="inline-flex items-center gap-2">
+                        <img src="/nookstudio-icone.webp" alt="" width={24} height={24} className="h-6 w-6 rounded-md" loading="lazy" decoding="async" />
+                        <span className="text-[11px] font-semibold text-heavy" style={FONT_SPACE_MONO}>NookStudio</span>
+                      </span>
                     ) : (
                       <span className="text-[9px] font-medium uppercase text-heavy" style={FONT_SPACE_MONO}>
                         {r.nookweb}
