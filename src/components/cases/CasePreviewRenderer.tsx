@@ -27,6 +27,7 @@ const HealthBridgePreview = lazy(() => import("./previews/HealthBridgePreview"))
 const EduFlowPreview = lazy(() => import("./previews/EduFlowPreview"))
 const InsightAIPreview = lazy(() => import("./previews/InsightAIPreview"))
 const SiteAoVivoPreview = lazy(() => import("./previews/SiteAoVivoPreview"))
+const NookpetVideo = lazy(() => import("./previews/NookpetVideo"))
 const GaleriaTelasPreview = lazy(() => import("./previews/GaleriaTelasPreview"))
 
 
@@ -57,6 +58,7 @@ function Preview({ caseType, variant, tela, onTela }: Props) {
   const galeria = GALERIAS[data.id];
   const aoVivo = SITES_AO_VIVO[data.id];
   if (aoVivo) return <SiteAoVivoPreview key={data.id} {...aoVivo} />;
+  if (galeria?.video === "nookpet") return <NookpetVideo key={data.id} titulo={galeria.titulo} />;
   if (galeria) return <GaleriaTelasPreview key={data.id} {...galeria} telaAtual={tela} onTela={onTela} />;
   if (data.id === "site-minimal-hero") return <MinimalAnimatedHeroPreview />;
   if (data.id === "site-nooklead") return <NookLeadPreview />;

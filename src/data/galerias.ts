@@ -2,7 +2,7 @@ import type { GaleriaTelasProps } from "../components/cases/previews/GaleriaTela
 
 export const GALERIAS: Record<string, GaleriaTelasProps> = {
   "ecommerce-latem-telas": { slug: "latem", titulo: "Lá Tem", dominio: "latematacadista.com.br", telas: ["Início", "Catálogo", "Produto", "Login", "Área do cliente", "Painel de gestão"] },
-  "app-nookpet-telas": { slug: "nookpet", titulo: "Nookpet", dominio: "nookpet", aparelho: "celular", telas: ["Início", "Destaques", "Serviços", "Mais serviços", "Contato"] },
+  "app-nookpet-telas": { slug: "nookpet", titulo: "Nookpet", dominio: "nookpet", aparelho: "celular", video: "nookpet", telas: ["App rolando"] },
   "saas-nooktrack-telas": { slug: "rastreamento", titulo: "Rastreamento de frota", dominio: "", telas: ["Visão geral", "Histórico", "Cercas"] },
   "site-nooktrack-telas": { slug: "nooktrack-site", titulo: "NookTrack", dominio: "nooktrack.com.br", aoVivo: "https://nooktrack.com.br", telas: ["Início", "O que é", "Ponta a ponta"] },
   "saas-erp-telas": { slug: "erp-industrial", titulo: "ERP Industrial", dominio: "erp industrial", telas: ["Login", "Galpão 3D", "Painel", "Produção", "Pedidos", "Expedição", "Motorista"] },

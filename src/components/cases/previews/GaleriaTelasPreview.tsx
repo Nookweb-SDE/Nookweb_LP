@@ -7,6 +7,8 @@ export interface GaleriaTelasProps {
   dominio: string;
   telas: string[];
   aparelho?: "pc" | "celular";
+  /** Troca a galeria por um vídeo único (ex.: "nookpet": um iPhone com a tela rolando). */
+  video?: "nookpet";
   /** Endereço do site no ar: mostra o link "ver ao vivo" na barra do navegador. */
   aoVivo?: string;
   /** Tela alta (página inteira): rola na vertical dentro do bloco, só depois de um clique. */
