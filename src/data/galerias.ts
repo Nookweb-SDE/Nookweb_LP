@@ -11,5 +11,5 @@ export const GALERIAS: Record<string, GaleriaTelasProps> = {
   "saas-monosphera-dashboard": { slug: "monosphera-painel", titulo: "Monosphera", dominio: "painel do responsável", aparelho: "pc", telas: ["Mapa em tempo real"] },
   "seguranca-telas": { slug: "seguranca", titulo: "Segurança e Pentest", dominio: "pentest · ambiente de teste", aparelho: "pc", telas: ["Painel de segurança", "Relatório em português", "Falha em detalhe"] },
   "ai-nookstudio-telas": { slug: "nookstudio", titulo: "NookStudio, a IDE própria do grupo Nookweb", dominio: "nookstudio · ide", aparelho: "pc", telas: ["Escritório de agentes", "Conselho e equipe"] },
-  "saas-licitacao-telas": { slug: "licitacao", titulo: "Sistema de licitação", dominio: "licitacoes · sistema", aparelho: "pc", telas: ["Vitórias e lucro", "Itens ganhos", "Disputa"] },
+  "saas-licitacao-telas": { slug: "licitacao", titulo: "Sistema de licitação", dominio: "licitacoes · sistema", aparelho: "pc", rolagem: true, telas: ["Vitórias e notas de empenho"] },
 };

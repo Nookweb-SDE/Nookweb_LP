@@ -9,6 +9,8 @@ export interface GaleriaTelasProps {
   aparelho?: "pc" | "celular";
   /** Endereço do site no ar: mostra o link "ver ao vivo" na barra do navegador. */
   aoVivo?: string;
+  /** Tela alta (página inteira): rola na vertical dentro do bloco, só depois de um clique. */
+  rolagem?: boolean;
   /** Tela ativa controlada de fora (setas do case). Sem isto, a galeria cuida da propria tela. */
   telaAtual?: number;
   onTela?: (i: number) => void;
@@ -21,7 +23,7 @@ const BARRA = 30;
 const RAZAO_PADRAO = 1440 / 813;
 const TROCA_MS = 4200;
 
-export default function GaleriaTelasPreview({ slug, titulo, dominio, telas, aparelho = "pc", aoVivo, telaAtual, onTela }: GaleriaTelasProps) {
+export default function GaleriaTelasPreview({ slug, titulo, dominio, telas, aparelho = "pc", aoVivo, rolagem, telaAtual, onTela }: GaleriaTelasProps) {
   const [interno, setInterno] = useState(0);
   const controlado = telaAtual !== undefined && !!onTela;
   const atual = controlado ? Math.min(telaAtual, telas.length - 1) : interno;
@@ -30,6 +32,7 @@ export default function GaleriaTelasPreview({ slug, titulo, dominio, telas, apar
     if (controlado) onTela!(prox); else setInterno(prox);
   };
   const [pausado, setPausado] = useState(false);
+  const [rolando, setRolando] = useState(false);
   /* proporção real de cada print: o quadro se ajusta a ela, sem rolagem interna nem tarja */
   const [razoes, setRazoes] = useState<Record<number, number>>({});
   const [amplo, setAmplo] = useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches);
@@ -59,7 +62,7 @@ export default function GaleriaTelasPreview({ slug, titulo, dominio, telas, apar
   const src = (i: number) => `/cases/telas/${slug}/${i + 1}.webp`;
 
   useEffect(() => {
-    if (pausado) return;
+    if (pausado || telas.length < 2) return;
     const t = setTimeout(() => setAtual(a => (a + 1) % telas.length), TROCA_MS);
     return () => clearTimeout(t);
   }, [atual, pausado, telas.length]);
@@ -114,6 +117,38 @@ export default function GaleriaTelasPreview({ slug, titulo, dominio, telas, apar
                 </a>
               )}
             </div>
+            {rolagem ? (
+              <div onMouseLeave={() => setRolando(false)} style={{ position: "relative", width: "100%", ...(amplo ? { flex: 1, minHeight: 0 } : { height: "480px", flexShrink: 0 }), background: "#0a0a0a" }}>
+                <div style={{ position: "absolute", inset: 0, overflowY: rolando ? "auto" : "hidden", overflowX: "hidden", overscrollBehavior: "contain", scrollbarWidth: "thin" }}>
+                  <img
+                    key={atual}
+                    src={src(atual)}
+                    width={1440}
+                    height={Math.round(1440 / razao)}
+                    loading="lazy"
+                    decoding="async"
+                    alt={`${titulo}: ${telas[atual]}`}
+                    onLoad={e => {
+                      const r = e.currentTarget.naturalWidth / e.currentTarget.naturalHeight;
+                      if (r && Math.abs((razoes[atual] ?? 0) - r) > 0.0001) setRazoes(v => ({ ...v, [atual]: r }));
+                    }}
+                    style={{ width: "100%", height: "auto", display: "block" }}
+                  />
+                </div>
+                {!rolando && (
+                  <button
+                    type="button"
+                    aria-label="Clique para rolar a página"
+                    onClick={() => setRolando(true)}
+                    style={{ position: "absolute", inset: 0, cursor: "pointer", background: "transparent", border: 0, padding: 0 }}
+                  >
+                    <span style={{ position: "absolute", left: "50%", bottom: "18px", transform: "translateX(-50%)", padding: "8px 16px", borderRadius: "999px", border: `1px solid ${VERDE}`, background: "rgba(10,10,10,0.85)", color: VERDE, fontFamily: "'Space Mono', monospace", fontSize: "11px", letterSpacing: "0.08em", textTransform: "uppercase", whiteSpace: "nowrap" }}>
+                      Clique para navegar
+                    </span>
+                  </button>
+                )}
+              </div>
+            ) : (
             <div style={amplo ? { width: "100%", flex: 1, minHeight: 0, overflow: "hidden" } : { width: "100%", height: imgH ? `${imgH}px` : "auto", aspectRatio: imgH ? undefined : `${razao}`, overflow: "hidden" }}>
               <img
                 key={atual}
@@ -130,6 +165,7 @@ export default function GaleriaTelasPreview({ slug, titulo, dominio, telas, apar
                 style={{ width: "100%", height: "100%", objectFit: "contain", display: "block", animation: "galeriaFade .45s ease" }}
               />
             </div>
+            )}
           </div>
         </div>
       ) : (
