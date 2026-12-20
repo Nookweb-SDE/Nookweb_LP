@@ -119,8 +119,13 @@ export default function GaleriaTelasPreview({ slug, titulo, dominio, telas, apar
                 </a>
               )}
             </div>
-            {rolagem ? (
-              <div onMouseLeave={() => setRolando(false)} style={{ position: "relative", width: "100%", ...(amplo ? { flex: 1, minHeight: 0 } : { height: "480px", flexShrink: 0 }), background: "#0a0a0a" }}>
+            {rolagem && !amplo ? (
+              /* celular e tablet: a página inteira fica pequena; mostra só o topo, sem rolagem interna nem trava do toque */
+              <div style={{ position: "relative", width: "100%", height: "min(62vw, 360px)", overflow: "hidden", background: "#0a0a0a", flexShrink: 0 }}>
+                <img src={src(atual)} width={1440} height={Math.round(1440 / razao)} loading="lazy" decoding="async" alt={`${titulo}: ${telas[atual]}`} style={{ width: "100%", height: "auto", display: "block" }} />
+              </div>
+            ) : rolagem ? (
+              <div onMouseLeave={() => setRolando(false)} style={{ position: "relative", width: "100%", flex: 1, minHeight: 0, background: "#0a0a0a" }}>
                 <div style={{ position: "absolute", inset: 0, overflowY: rolando ? "auto" : "hidden", overflowX: "hidden", overscrollBehavior: "contain", scrollbarWidth: "thin" }}>
                   <img
                     key={atual}
