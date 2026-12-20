@@ -28,7 +28,6 @@ const HealthBridgePreview = lazy(() => import("./previews/HealthBridgePreview"))
 const EduFlowPreview = lazy(() => import("./previews/EduFlowPreview"))
 const SmartDeskPreview = lazy(() => import("./previews/SmartDeskPreview"))
 const InsightAIPreview = lazy(() => import("./previews/InsightAIPreview"))
-const IACorporativaPreview = lazy(() => import("./previews/IACorporativaPreview"))
 const SiteAoVivoPreview = lazy(() => import("./previews/SiteAoVivoPreview"))
 const GaleriaTelasPreview = lazy(() => import("./previews/GaleriaTelasPreview"))
 
@@ -88,7 +87,6 @@ function Preview({ caseType, variant, tela, onTela }: Props) {
   // IA (08)
   if (data.id === "ai-a") return <SmartDeskPreview />;
   if (data.id === "ai-b") return <InsightAIPreview />;
-  if (data.id === "ai-corporativa") return <IACorporativaPreview />;
 
   // Generic fallbacks
   switch (data.template) {
