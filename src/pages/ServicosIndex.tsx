@@ -172,7 +172,7 @@ export function ServicosIndex() {
             <p className="text-[#1C1A16]/50 text-sm">{t('servicos', 'medida')}</p>
           </div>
           <Link
-            to="/contato"
+            to="/contato#formulario"
             className="inline-flex items-center gap-2 px-6 py-3 bg-[#3ECF8E] text-[#161616] text-sm font-mono uppercase tracking-widest rounded-lg hover:bg-[#00C573] transition-colors duration-200"
           >
             {t('servicos', 'cta')}

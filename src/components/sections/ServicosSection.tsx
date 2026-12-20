@@ -543,7 +543,7 @@ export function ServicosSection() {
       </div>
 
       <div style={{ textAlign: 'center', paddingBottom: 64, opacity: entered ? 1 : 0, transition: 'opacity 1.2s ease 1.8s', position: 'relative', zIndex: 2 }}>
-        <LiquidMetalButton label="Agendar Diagnóstico" to="/contato" size="large" />
+        <LiquidMetalButton label="Agendar Diagnóstico" to="/contato#formulario" size="large" />
       </div>
     </section>
   )

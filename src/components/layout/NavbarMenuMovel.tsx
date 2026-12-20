@@ -41,7 +41,7 @@ export default function NavbarMenuMovel({ open, textLight, fechar }: Props) {
               ))}
               <LiquidMetalButton
                 label={t('nav', 'ctaMobile')}
-                to="/contato"
+                to="/contato#formulario"
                 onClick={() => fechar()}
               />
               <div className="pt-2 mt-2 border-t border-white/10">

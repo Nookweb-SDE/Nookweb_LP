@@ -32,7 +32,7 @@ export function ServicoDetalhe() {
               ))}
             </ul>
           )}
-          <Link to="/contato" className="mt-8 inline-block">
+          <Link to="/contato#formulario" className="mt-8 inline-block">
             <Button variant="primary">Falar com a gente</Button>
           </Link>
         </div>

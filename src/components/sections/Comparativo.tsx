@@ -237,7 +237,7 @@ export function Comparativo() {
                 <span className="font-mono text-[9px] font-medium tracking-[0.2em] uppercase text-neutral">Próximo passo</span>
               </div>
               <div className="flex flex-col items-center justify-center gap-2 px-6 py-5 text-center" style={{ borderRight: '1px solid rgba(184,134,11,0.2)', borderLeft: '1px solid rgba(184,134,11,0.2)', borderTop: BORDER, background: 'rgba(249,249,244,0.6)' }}>
-                <LiquidMetalButton label="Agendar Diagnóstico Gratuito" to="/contato" size="large" />
+                <LiquidMetalButton label="Agendar Diagnóstico Gratuito" to="/contato#formulario" size="large" />
                 <span className="text-[9px] text-neutral uppercase" style={FONT_SPACE_MONO}>Sem compromisso · 24h de resposta</span>
               </div>
               <div className="flex flex-col items-center justify-center gap-1 px-6 py-5 text-center opacity-70" style={{ borderRight: BORDER, borderTop: BORDER, background: 'linear-gradient(180deg, rgba(232,226,221,0.25) 0%, rgba(232,226,221,0.12) 100%)' }}>

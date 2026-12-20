@@ -186,7 +186,7 @@ export function Footer() {
         >
           <LiquidMetalButton
             label="Agendar Diagnóstico Gratuito"
-            to="/contato"
+            to="/contato#formulario"
             size="large"
           />
         </motion.div>

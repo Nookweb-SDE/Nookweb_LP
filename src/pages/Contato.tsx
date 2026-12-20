@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -24,6 +25,19 @@ export function Contato() {
   const [sent, setSent] = useState(false)
   const [error, setError] = useState('')
   const { t, tArr, lang } = useI18n()
+  const location = useLocation()
+
+  /* CTA vindo de qualquer página: rola até o formulário e põe o foco no primeiro campo */
+  useEffect(() => {
+    if (location.hash !== '#formulario') return
+    const id = window.setTimeout(() => {
+      const form = document.getElementById('formulario')
+      if (!form) return
+      form.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      form.querySelector<HTMLInputElement>('input')?.focus({ preventScroll: true })
+    }, 120)
+    return () => window.clearTimeout(id)
+  }, [location.hash, location.key, sent])
 
   const schema = z.object({
     name:        z.string().min(2, t('contato', 'erroCurto')),
@@ -73,7 +87,7 @@ export function Contato() {
           title={t('contato', 'title')}
           subtitle={t('contato', 'subtitle')}
         />
-        <form onSubmit={handleSubmit(onSubmit)} className="mx-auto max-w-xl space-y-4 w-full">
+        <form id="formulario" onSubmit={handleSubmit(onSubmit)} className="mx-auto max-w-xl scroll-mt-28 space-y-4 w-full">
           {error && <p className="text-accent-danger">{error}</p>}
 
           <div>

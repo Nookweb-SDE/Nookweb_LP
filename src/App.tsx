@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { Navbar } from './components/layout/Navbar'
+import { WhatsAppFlutuante } from './components/ui/WhatsAppFlutuante'
 import { SecaoTardia } from './components/ui/SecaoTardia'
 const Footer = lazy(() => import('./components/layout/Footer').then(m => ({ default: m.Footer })))
 import { Home } from './pages/Home'
@@ -32,6 +33,7 @@ export default function App() {
         <meta name="description" content="Apps inteligentes até 90% mais barato e 10x mais rápido. Sites, E-commerce, SaaS, ERP, IA." />
       </Helmet>
       {!isSuperAdminPreview && <Navbar />}
+      {!isSuperAdminPreview && <WhatsAppFlutuante />}
       <div className={mainClass}>
         <Suspense fallback={null}>
         <Routes>

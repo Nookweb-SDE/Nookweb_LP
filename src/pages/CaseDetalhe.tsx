@@ -31,7 +31,7 @@ export function CaseDetalhe() {
           {caseItem.results && (
             <p className="mt-4 font-medium text-accent">{caseItem.results}</p>
           )}
-          <Link to="/contato" className="mt-8 inline-block">
+          <Link to="/contato#formulario" className="mt-8 inline-block">
             <Button variant="primary">Quero um resultado assim</Button>
           </Link>
         </div>

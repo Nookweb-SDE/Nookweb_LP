@@ -155,7 +155,7 @@ export function Navbar() {
             )}
           </div>
           <div className="ml-8 lg:ml-10 pl-4 border-l border-white/20">
-            <LiquidMetalButton label={t('nav', 'cta')} to="/contato" textStyle="mono" />
+            <LiquidMetalButton label={t('nav', 'cta')} to="/contato#formulario" textStyle="mono" />
           </div>
         </div>
 

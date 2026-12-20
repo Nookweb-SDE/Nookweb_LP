@@ -22,7 +22,7 @@ const SIZES = {
 
 export function LiquidMetalButton({
   label = 'Iniciar Projeto',
-  to = '/contato',
+  to = '/contato#formulario',
   href,
   onClick,
   size = 'default',
