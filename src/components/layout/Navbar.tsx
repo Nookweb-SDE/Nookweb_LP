@@ -81,9 +81,17 @@ export function Navbar() {
       <nav className="max-w-7xl mx-auto w-full px-4 sm:px-7 lg:px-10 h-16 sm:h-[72px] flex items-center justify-between gap-3">
         <Link
           to="/"
-          className={`font-mono text-sm md:text-[15px] font-semibold uppercase tracking-[0.08em] transition-colors duration-500 ${textLight ? 'text-white' : 'text-heavy'}`}
+          aria-label="NookWeb, página inicial"
+          className="flex items-center gap-2 shrink-0"
         >
-          NOOKWEB®
+          <img src="/marca/texugo.svg" alt="" width={36} height={35} className="h-8 w-auto sm:h-9" decoding="async" />
+          <span
+            className={`text-[19px] sm:text-[21px] leading-none tracking-[-0.02em] transition-colors duration-500 ${textLight ? 'text-[#F4F7F5]' : 'text-heavy'}`}
+            style={{ fontFamily: "'DM Sans', sans-serif" }}
+          >
+            <span style={{ fontWeight: 800 }}>Nook</span>
+            <span style={{ fontWeight: 500, color: '#10B981' }}>Web</span>
+          </span>
         </Link>
 
         <div className="hidden md:flex items-center gap-5 lg:gap-7 h-full">
