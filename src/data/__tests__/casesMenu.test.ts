@@ -31,7 +31,7 @@ describe("menu de cases", () => {
   });
   test("sites na ordem, sem hambúrguer e sem tela repetida entre etiquetas", () => {
     const ids = (k: string) => CASE_PREVIEWS[k].map(p => p.id);
-    expect(ids("site").slice(0, 6)).toEqual(["site-izai","site-impulsotech","site-monosphera","site-grupowr2","site-nooktrack-telas","site-revivaz"]);
+    expect(ids("site").slice(0, 5)).toEqual(["site-izai","site-impulsotech","site-grupowr2","site-nooktrack-telas","site-revivaz"]);
     expect(ids("site")).not.toContain("site-foodie");
     expect(ids("ecommerce")).toEqual(["ecommerce-blackice-telas","ecommerce-latem-telas"]);
     expect(ids("app")).not.toContain("app-revivaz");

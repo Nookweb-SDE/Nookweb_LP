@@ -144,7 +144,6 @@ export const CASE_PREVIEWS: CasePreviewMap = {
     const base = { template: "landing" as const, palette: { bg: "#0a0a0a", accent: "#3ECF8E", accentSoft: "rgba(62,207,142,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#111111", border: "rgba(255,255,255,0.08)" }, sections: [] };
     const izai: CasePreviewData = { ...base, id: "site-izai", clientName: "izai.dev", clientTagline: "Engenharia digital" };
     const impulsotech: CasePreviewData = { ...base, id: "site-impulsotech", clientName: "Impulsotech", clientTagline: "Site, automação e painel com preço fechado" };
-    const monosphera: CasePreviewData = { ...base, id: "site-monosphera", clientName: "Monosphera", clientTagline: "Proteção inteligente para sua família" };
     const grupowr2: CasePreviewData = { ...base, id: "site-grupowr2", clientName: "Grupo WR2 Serviços", clientTagline: "Serviços especializados de alta performance" };
     const nooktrack: CasePreviewData = { ...base, id: "site-nooktrack-telas", template: "showcase", clientName: "NookTrack", clientTagline: "Site do NookTrack" };
     const revivaz: CasePreviewData = { ...base, id: "site-revivaz", template: "app", clientName: "Revivaz", clientTagline: "Saúde mental solidária" };
@@ -157,7 +156,7 @@ export const CASE_PREVIEWS: CasePreviewMap = {
       sections: [],
     };
     // contpix e nooklead: sites fora do ar (iframe quebrado), fora da rotação
-    return [izai, impulsotech, monosphera, grupowr2, nooktrack, revivaz, minimal];
+    return [izai, impulsotech, grupowr2, nooktrack, revivaz, minimal];
   })(),
 
   /* ═══ 02. APLICATIVOS MOBILE ═══ */
@@ -212,14 +211,6 @@ export const CASE_PREVIEWS: CasePreviewMap = {
       clientTagline: "Monitoramento e controle remoto V3.0",
       template: "dashboard",
       palette: { bg: "#0a0e14", accent: "#14B8A6", accentSoft: "rgba(20,184,166,0.12)", text: "#FFFFFF", textMuted: "#94A3B8", card: "#1E293B", border: "rgba(255,255,255,0.06)" },
-      sections: [],
-    },
-    {
-      id: "saas-e",
-      clientName: "SmartDesk Pro",
-      clientTagline: "Workspace e produtividade",
-      template: "dashboard",
-      palette: { bg: "#F8FAFC", accent: "#7C3AED", accentSoft: "rgba(124,58,237,0.12)", text: "#0F172A", textMuted: "#64748B", card: "#FFFFFF", border: "#E2E8F0" },
       sections: [],
     },
   ],
@@ -306,19 +297,6 @@ export const CASE_PREVIEWS: CasePreviewMap = {
 
   /* ═══ IA INTEGRADA (legado, fora do menu: a 07 usa ai-corporativa) ═══ */
   ai: [
-    {
-      id: "ai-a",
-      clientName: "SmartDesk",
-      clientTagline: "Atendimento com IA",
-      template: "dashboard",
-      palette: { bg: "#111827", accent: "#8B5CF6", accentSoft: "rgba(139,92,246,0.12)", text: "#FFFFFF", textMuted: "#9CA3AF", card: "#1F2937", border: "rgba(255,255,255,0.06)" },
-      sections: [
-        { type: "nav", logo: "SmartDesk", links: ["Tickets", "IA Chat", "CRM"] },
-        { type: "kpi", items: [{ label: "Tickets/dia", value: "247" }, { label: "IA resolveu", value: "73%", changeColor: "#8B5CF6" }, { label: "Tempo médio", value: "1.8s", changeColor: "#10B981" }, { label: "Satisfação", value: "4.8★" }] },
-        { type: "chat", messages: [{ from: "user", text: "Qual o prazo de entrega do meu pedido?", time: "14:30" }, { from: "ai", text: "Seu pedido #4821 está em transporte. Previsão: amanhã até 18h. Posso ajudar com mais algo?", time: "14:30" }, { from: "user", text: "Posso trocar o endereço?", time: "14:31" }, { from: "ai", text: "Claro! Seu endereço atual é Rua Augusta, 1200 - SP. Qual seria o novo endereço? 📍", time: "14:31" }] },
-        { type: "metrics", items: [{ value: "−70%", label: "Tickets manuais" }, { value: "24/7", label: "Disponível" }, { value: "1.8s", label: "Resposta IA" }] },
-      ],
-    },
     {
       id: "ai-b",
       clientName: "InsightAI",

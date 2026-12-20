@@ -26,7 +26,6 @@ const PayGuardPreview = lazy(() => import("./previews/PayGuardPreview"))
 const VaultAPIPreview = lazy(() => import("./previews/VaultAPIPreview"))
 const HealthBridgePreview = lazy(() => import("./previews/HealthBridgePreview"))
 const EduFlowPreview = lazy(() => import("./previews/EduFlowPreview"))
-const SmartDeskPreview = lazy(() => import("./previews/SmartDeskPreview"))
 const InsightAIPreview = lazy(() => import("./previews/InsightAIPreview"))
 const SiteAoVivoPreview = lazy(() => import("./previews/SiteAoVivoPreview"))
 const GaleriaTelasPreview = lazy(() => import("./previews/GaleriaTelasPreview"))
@@ -71,7 +70,6 @@ function Preview({ caseType, variant, tela, onTela }: Props) {
   // SaaS (03)
   if (data.id === "saas-nooklead-crm") return <NookleadCRMPreview />;
   if (data.id === "saas-b") return <MetricFlowPreview />;
-  if (data.id === "saas-e") return <SmartDeskPreview />;
 
   // BaaS (04)
   if (data.id === "baas-emply") return <EmplyPreview />;
@@ -85,7 +83,6 @@ function Preview({ caseType, variant, tela, onTela }: Props) {
   if (data.id === "design-b") return <EduFlowPreview />;
 
   // IA (08)
-  if (data.id === "ai-a") return <SmartDeskPreview />;
   if (data.id === "ai-b") return <InsightAIPreview />;
 
   // Generic fallbacks

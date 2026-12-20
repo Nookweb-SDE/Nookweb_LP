@@ -3,8 +3,8 @@
  * Para usar imagem: coloque o arquivo em public/sites/ e defina image: '/sites/nome-do-arquivo.webp'
  * Imagens dos cards: 900x420 (3x do card de 300x140).
  */
-export const HERO_CAROUSEL_ITEMS: { label: string; image?: string }[] = [
-  { label: 'Sites de Alto Impacto', image: '/sites/hero-sites.webp' },
+export const HERO_CAROUSEL_ITEMS: { label: string; image?: string; image2x?: string }[] = [
+  { label: 'Sites de Alto Impacto', image: '/sites/hero-sites.webp', image2x: '/sites/hero-sites@2x.webp' },
   { label: 'Aplicativos Mobile', image: '/sites/hero-app.webp' },
   { label: 'Plataformas SaaS', image: '/sites/hero-saas.webp' },
   { label: 'Apps de Proteção', image: '/sites/hero-monosphera.webp' },

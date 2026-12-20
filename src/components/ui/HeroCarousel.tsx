@@ -86,6 +86,7 @@ export function HeroCarousel() {
                 <>
                   <img
                     src={item.image}
+                    srcSet={item.image2x ? `${item.image} 1x, ${item.image2x} 2x` : undefined}
                     alt=""
                     className="hero-orbit-item-img"
                     loading={i < 2 ? 'eager' : 'lazy'}
