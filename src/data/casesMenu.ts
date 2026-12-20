@@ -37,7 +37,7 @@ export const CASES: CaseMenuItem[] = [
     title: "Plataformas SaaS",
     tagline: "Fintech, logística, educação, saúde, B2B",
     result: "12k",   resultLabel: "Usuários/mês",
-    desc: "SaaS para múltiplos segmentos — fintech, logística, educação, saúde, marketplaces B2B, CRM interno, automação de vendas e painéis operacionais. Arquitetura multi-tenant, billing white-label e analytics em tempo real. Do conceito à escala em 8 semanas.",
+    desc: "SaaS para múltiplos segmentos — fintech, logística, educação, saúde, marketplaces B2B, CRM interno, automação de vendas e painéis operacionais. Arquitetura multi-tenant, billing white-label e analytics em tempo real. Do conceito à escala em 8 semanas. Inclui um sistema de licitação com funil de vitórias, notas de empenho e disputa.",
     tags: ["Next.js", "Supabase", "Stripe", "AWS"],
     visual: "saas",
   },
