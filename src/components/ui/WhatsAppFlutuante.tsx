@@ -1,4 +1,4 @@
-const NUMERO = '5511980406582'
+const NUMERO = '5511943301708'
 
 /** Botão fixo no canto inferior direito, em todas as páginas. Abaixo do cabeçalho (z-50), então não cobre o menu móvel aberto. */
 export function WhatsAppFlutuante() {

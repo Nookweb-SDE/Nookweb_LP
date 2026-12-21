@@ -30,7 +30,7 @@ Branch `feat/cases-seguranca` → merge na `main` → deploy (script do dono).
 | 18 | TODO botão funciona e dá retorno visível | varredura de cliques em todas as rotas, 1440 e 390: zero "sem efeito" sem justificativa |
 | 19 | Botão de chamada (Agendar Diagnóstico, Iniciar Projeto, Fale conosco etc.) leva ao formulário | abre /contato já rolado até o formulário (âncora `#formulario`), com o primeiro campo em foco; na própria /contato só rola |
 | 20 | Formulários: enviar vazio mostra o erro do campo; enviar válido mostra sucesso | testado com a requisição interceptada (sem lead real) |
-| 21 | Botão flutuante de WhatsApp no canto inferior direito | símbolo oficial do WhatsApp, fundo verde da paleta (#10b981), link `https://wa.me/5511980406582`, abre em nova aba, `aria-label`, não cobre o menu móvel nem o rodapé, visível em todas as páginas, respeita safe-area no iPhone |
+| 21 | Botão flutuante de WhatsApp no canto inferior direito | símbolo oficial do WhatsApp, fundo verde da paleta (#10b981), link `https://wa.me/5511943301708`, abre em nova aba, `aria-label`, não cobre o menu móvel nem o rodapé, visível em todas as páginas, respeita safe-area no iPhone |
 
 ## Fora deste site
 - NookPostiz: texugo vetorial no BrandMark e no ícone da aba (23c76a1, push feito). Deploy pelo roteiro `deploy/README.md` (backup, build, script do grupo, db push, stack).
